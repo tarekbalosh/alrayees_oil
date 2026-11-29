@@ -58,9 +58,14 @@ const AGRI_REGIONS = [
 /* ═══════════════════════════════════════════════════════════
    initGlobe — main entry point
 ═══════════════════════════════════════════════════════════ */
+let globeBooted = false;
 function initGlobe() {
+  if (globeBooted) return;
   const canvas = document.getElementById('globe-canvas');
   if (!canvas || typeof THREE === 'undefined') return;
+  // Skip WebGL setup when the globe container is hidden on mobile/tablet
+  if (window.innerWidth <= 1024 || canvas.clientWidth === 0 || canvas.clientHeight === 0) return;
+  globeBooted = true;
 
   /* ── Renderer ── */
   const scene    = new THREE.Scene();
@@ -467,3 +472,4 @@ if (document.readyState === 'loading') {
 } else {
   initGlobe();
 }
+window.addEventListener('resize', initGlobe, { passive: true });

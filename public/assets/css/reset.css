@@ -12,7 +12,7 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   font-size: 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -23,7 +23,7 @@ body {
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── Neon Page Frame ──────────────────────────────── */
@@ -55,7 +55,7 @@ body::after {
 #page-loader {
   position: fixed;
   inset: 0;
-  /* Premium deep navy gradient with subtle shift */
+  /* Premium deep forest gradient */
   background: linear-gradient(160deg,
     #0a2619 0%,
     #0d3b2a 30%,
@@ -68,69 +68,47 @@ body::after {
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
   border-bottom: 4px solid var(--gold-500);
   overflow: hidden;
 }
-#page-loader::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15) 0%, transparent 70%),
-              radial-gradient(circle at 70% 70%, rgba(232,163,23,0.08) 0%, transparent 70%);
-  pointer-events: none;
-  animation: loaderShimmer 3s ease-in-out infinite;
-}
-@keyframes loaderShimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-/* Chrome-highlight sweep across the loader */
+/* Subtle ambient sheen across the loader */
 #page-loader::before {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.55) 0%, transparent 60%),
-    radial-gradient(ellipse at 50% 40%, rgba(232,163,23,0.06) 0%, transparent 65%);
+    radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 40%, rgba(232,163,23,0.08) 0%, transparent 65%);
   pointer-events: none;
-  animation: silverSheen 3s ease-in-out infinite;
-}
-@keyframes silverSheen {
-  0%,100% { opacity: 0.8; }
-  50%      { opacity: 1;   }
 }
 #page-loader.hidden {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 .loader-logo {
-  width: 180px;
+  width: min(180px, 48vw);
   margin-bottom: var(--space-8);
-  animation: loaderPulse 2s ease-in-out infinite, logoSpin 8s linear infinite;
   position: relative;
   z-index: 1;
 }
-@keyframes logoSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
 .loader-bar-track {
-  width: 260px;
+  width: min(260px, 70vw);
   height: 4px;
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-full);
   overflow: hidden;
   position: relative;
   z-index: 1;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.15);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
 }
 .loader-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gold-500), var(--gold-600), var(--gold-500));
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300), var(--gold-500));
   background-size: 200% 100%;
   border-radius: var(--radius-full);
-  animation: barFlow 1.8s var(--ease-out) forwards;
+  animation: barFlow 0.4s var(--ease-out) forwards;
 }
 @keyframes barFlow {
   from { background-position: 0% 0; width: 0; }
@@ -141,19 +119,12 @@ body::after {
   font-family: var(--font-display);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-widest);
-  /* Deep forest green on ivory background */
-  color: var(--navy-700);
+  color: var(--gold-300);
   text-transform: uppercase;
   position: relative;
   z-index: 1;
-}
-@keyframes loaderPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(0.97); }
-}
-@keyframes loaderFill {
-  from { width: 0; }
-  to { width: 100%; }
+  text-align: center;
+  padding-inline: var(--space-4);
 }
 
 /* ── Typography ── */
@@ -163,10 +134,10 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-primary);
   letter-spacing: var(--tracking-tight);
 }
-h1 { font-size: clamp(var(--text-4xl), 6vw, var(--text-7xl)); font-weight: 700; }
-h2 { font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl)); font-weight: 600; }
-h3 { font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl)); font-weight: 600; }
-h4 { font-size: clamp(var(--text-xl),  2vw, var(--text-2xl)); font-weight: 500; }
+h1 { font-size: clamp(1.85rem, 5.5vw, var(--text-7xl)); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3.8vw, var(--text-5xl)); font-weight: 600; }
+h3 { font-size: clamp(1.25rem, 2.8vw, var(--text-4xl)); font-weight: 600; }
+h4 { font-size: clamp(1.125rem, 2vw, var(--text-2xl)); font-weight: 500; }
 h5 { font-size: var(--text-lg); font-weight: 500; }
 h6 { font-size: var(--text-base); font-weight: 500; }
 
@@ -318,6 +289,15 @@ svg { display: block; }
 }
 .btn-lg { padding: 1rem 2.5rem; font-size: var(--text-base); }
 .btn-sm { padding: 0.5rem 1.25rem; font-size: var(--text-xs); }
+@media (max-width: 480px) {
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+  .btn-lg { padding: 0.85rem 1.5rem; font-size: 0.9375rem; }
+}
 
 /* ── Cards ── */
 .card {

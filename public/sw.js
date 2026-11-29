@@ -9,7 +9,7 @@
    ============================================================ */
 'use strict';
 
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const STATIC_CACHE  = `alrayees-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `alrayees-runtime-${CACHE_VERSION}`;
 const FONT_CACHE    = `alrayees-fonts-${CACHE_VERSION}`;
@@ -73,6 +73,14 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Never cache admin pages, admin APIs, or live API endpoints
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/css/admin.css'))
+  ) {
+    return;
+  }
 
   // 1) Page navigations → network-first, then cache, then offline page
   if (request.mode === 'navigate') {

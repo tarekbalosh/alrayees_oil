@@ -486,7 +486,7 @@ export default function Page() {
           </div>
         </div>
         <div className="ssm-doc-preview reveal reveal-right">
-          <img src="/assets/images/al_rayess_ssm.png" alt="Al Rayees SDN BHD company registration document from SSM Malaysia" loading="lazy" />
+          <img src="/assets/images/al_rayess_ssm_preview.webp" alt="Al Rayees SDN BHD company registration document from SSM Malaysia" loading="lazy" decoding="async" />
           <div className="ssm-doc-overlay">
             <a href="/assets/images/al_rayess_ssm.png" target="_blank" rel="noopener" className="btn btn-primary">
               View Full Document
@@ -518,10 +518,10 @@ export default function Page() {
             </svg>
           </div>
           <h3>
-            Complete Your Payment
+            Shop &amp; Pay Online via Fiuu
           </h3>
           <p>
-            قم بإتمام عملية الدفع الخاصة بك بأمان تام وسرية عالية. نحن نستخدم أحدث تقنيات التشفير لضمان حماية بياناتك.
+            Browse our wholesale products, add quantities to your cart, and complete payment securely in Malaysian Ringgit (MYR) via Fiuu Hosted Payment Page (Cards, FPX &amp; E-Wallets).
           </p>
           <PaymentButton />
         </div>

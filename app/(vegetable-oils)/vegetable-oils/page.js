@@ -1,3 +1,12 @@
+import CartProvider from '../../../components/store/CartProvider';
+import CategoryCatalogProvider from '../../../components/category/CategoryCatalogContext';
+import CategoryCardFooter from '../../../components/category/CategoryCardFooter';
+import { getCategoryProductMap } from '../../../lib/categoryProducts';
+
+export const revalidate = 60;
+
+const OIL_SLUGS = ['soybean-oil', 'palm-oil', 'sunflower-oil', 'corn-oil', 'canola-oil', 'olive-oil'];
+
 export const metadata = {
   title: "Vegetable Oils | Al Rayees SDN BHD — Palm Oil, Soybean Oil, Sunflower Oil",
   description: "Al Rayees SDN BHD exports premium vegetable oils: Palm Oil, Soybean Oil, Sunflower Oil, Corn Oil, Canola Oil, and Olive Oil. International quality standards.",
@@ -18,7 +27,8 @@ export const viewport = {
   themeColor: "#123c29",
 };
 
-export default function Page() {
+export default async function Page() {
+  const productMap = await getCategoryProductMap(OIL_SLUGS);
   return (
     <>
     <div id="page-loader" role="status" aria-label="Loading">
@@ -61,7 +71,7 @@ export default function Page() {
     <header className="page-hero page-hero--motion" aria-labelledby="page-h1">
       <div className="hero-motion" aria-hidden="true">
         <div className="hero-layer hero-layer-bg" data-depth="0.45">
-          <img src="/assets/images/vegetable_oils_bg.png" alt="" className="page-hero-bg" loading="eager" />
+          <img src="/assets/images/vegetable_oils_bg.webp" alt="" className="page-hero-bg" loading="eager" fetchPriority="high" />
         </div>
         <div className="hero-layer hero-layer-fx" data-depth="1">
           {/* drifting olive leaves */}
@@ -147,6 +157,8 @@ export default function Page() {
       </div>
     </header>
     {/* PRODUCTS */}
+    <CartProvider>
+      <CategoryCatalogProvider initialProducts={productMap} slugs={OIL_SLUGS}>
     <main className="products-section section" id="main-content">
       <div className="container">
         <div className="product-section-header reveal">
@@ -243,15 +255,7 @@ export default function Page() {
                 </span>
                 {"Bulk Tankers | 200L Drums | 20L & 5L Cans | IBC Tanks"}
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  ISO 9001 Certified
-                </span>
-                {" "}
-                <a href="/contact?product=soybean-oil" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="soybean-oil" certification="ISO 9001 Certified" />
             </div>
           </article>
           {/* Palm Oil */}
@@ -339,15 +343,7 @@ export default function Page() {
                 </span>
                 Bulk Vessels | Flexi-bags | 200L Drums | ISO Tanks
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  MSPO / RSPO Available
-                </span>
-                {" "}
-                <a href="/contact?product=palm-oil" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="palm-oil" certification="MSPO / RSPO Available" />
             </div>
           </article>
           {/* Sunflower Oil */}
@@ -432,15 +428,7 @@ export default function Page() {
                 </span>
                 Bulk Tankers | 1L-5L Bottles | 20L Cans | 200L Drums
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  EU Food Grade
-                </span>
-                {" "}
-                <a href="/contact?product=sunflower-oil" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="sunflower-oil" certification="EU Food Grade" />
             </div>
           </article>
           {/* Corn Oil */}
@@ -525,19 +513,11 @@ export default function Page() {
                 </span>
                 Bulk Tankers | 20L Cans | 200L Drums | Flexi-bags
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  CODEX Alimentarius
-                </span>
-                {" "}
-                <a href="/contact?product=corn-oil" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="corn-oil" certification="CODEX Alimentarius" />
             </div>
           </article>
           {/* Canola Oil */}
-          <article className="product-card reveal mid-card" data-delay="100" aria-labelledby="prod-canola" style={{ gridColumn: "2" }}>
+          <article className="product-card reveal" data-delay="100" aria-labelledby="prod-canola">
             <div className="product-card-image">
               <img src="/assets/images/canola.jpg" alt="Canola flowers in a field" loading="lazy" />
               {" "}
@@ -618,19 +598,11 @@ export default function Page() {
                 </span>
                 Bulk Tankers | 1L-5L PET Bottles | 20L Cans | IBC Tanks
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  Canadian Grade A
-                </span>
-                {" "}
-                <a href="/contact?product=canola-oil" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="canola-oil" certification="Canadian Grade A" />
             </div>
           </article>
           {/* Olive Oil */}
-          <article className="product-card reveal mid-card" data-delay="200" aria-labelledby="prod-olive" style={{ gridColumn: "3" }}>
+          <article className="product-card reveal" data-delay="200" aria-labelledby="prod-olive">
             <div className="product-card-image">
               <img src="/assets/images/olives.jpg" alt="Olive oil with olives" loading="lazy" />
               {" "}
@@ -711,21 +683,15 @@ export default function Page() {
                 </span>
                 Bulk Tankers | 1L-5L Glass/PET | 200L Drums | Tin Cans
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  IOC Certified
-                </span>
-                {" "}
-                <a href="/contact?product=olive-oil" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="olive-oil" certification="IOC Certified" />
             </div>
           </article>
         </div>
         {/* /products-grid */}
       </div>
     </main>
+      </CategoryCatalogProvider>
+    </CartProvider>
     {/* Advantages of Our Vegetable Oils */}
     <section className="advantages-section section" aria-labelledby="advantages-heading">
       <div className="container">

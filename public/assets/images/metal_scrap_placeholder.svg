@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Metal scrap placeholder">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a35"/><stop offset="1" stop-color="#123c29"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g fill="#8d9894" stroke="#c9d1ce" stroke-width="3">
+    <polygon points="120,420 300,330 420,400 260,470"/>
+    <polygon points="320,380 520,300 640,380 440,450"/>
+    <polygon points="200,340 360,270 470,330 310,400"/>
+    <polygon points="440,320 600,250 700,320 540,380"/>
+  </g>
+  <text x="400" y="530" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#e8a317">Metal Scrap — placeholder image</text>
+</svg>

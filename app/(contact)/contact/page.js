@@ -498,7 +498,7 @@ export default function Page() {
         </div>
         <div className="office-map-grid">
           <figure className="office-photo-card reveal reveal-left">
-            <img src="/assets/images/office_building.png" alt="Al Rayees SDN BHD offices — branded interior, entrance, and headquarters building" loading="lazy" />
+            <img src="/assets/images/office_building.webp" alt="Al Rayees SDN BHD offices — branded interior, entrance, and headquarters building" loading="lazy" decoding="async" />
             <figcaption>
               <h5>
                 Al Rayees SDN BHD — Headquarters

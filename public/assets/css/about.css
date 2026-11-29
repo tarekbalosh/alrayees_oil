@@ -158,3 +158,8 @@
   .ceo-portrait-wrap { position: relative; top: 0; max-width: 260px; margin: 0 auto; }
   .ceo-quote { padding-left: var(--space-6); }
 }
+@media (max-width: 640px) {
+  .vm-card { padding: var(--space-6); }
+  .ceo-quote { padding-left: 0; padding-top: var(--space-6); }
+  .ceo-quote::before { font-size: 5rem; left: 0; top: -16px; }
+}

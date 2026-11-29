@@ -6,18 +6,29 @@
 'use strict';
 
 /* ── Loader ─────────────────────────────────────────── */
-window.addEventListener('load', () => {
+function hidePageLoader() {
   const loader = document.getElementById('page-loader');
-  if (loader) {
-    setTimeout(() => loader.classList.add('hidden'), 1800);
+  if (loader && !loader.classList.contains('hidden')) {
+    loader.classList.add('hidden');
   }
-});
+}
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  requestAnimationFrame(hidePageLoader);
+} else {
+  document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(hidePageLoader), { once: true });
+}
+window.addEventListener('load', hidePageLoader, { once: true });
 
-/* ── Navbar ─────────────────────────────────────────── */
-const navbar    = document.getElementById('navbar');
-const hamburger = document.getElementById('nav-hamburger');
-const mobileNav = document.getElementById('nav-mobile');
-let lastScroll  = 0;
+/* ── Navbar & Slide-Out Mobile Drawer ───────────────── */
+const navbar        = document.getElementById('navbar');
+const hamburger     = document.getElementById('nav-hamburger');
+const mobileNav     = document.getElementById('nav-mobile');
+const mobileBackdrop = document.getElementById('nav-mobile-backdrop');
+const mobileClose   = document.getElementById('nav-mobile-close');
+const mobileProdBtn = document.getElementById('nav-mobile-products-toggle');
+const mobileProdList = document.getElementById('nav-mobile-products-list');
+const menuTabBtn    = document.querySelector('#bottom-nav [data-action="menu"]');
+let lastScroll      = 0;
 
 function handleNavScroll() {
   const y = window.scrollY;
@@ -37,25 +48,71 @@ function handleNavScroll() {
 window.addEventListener('scroll', handleNavScroll, { passive: true });
 handleNavScroll(); // run on load
 
+function setMobileNavOpen(open) {
+  if (!mobileNav) return;
+  if (open) {
+    // Close products bottom sheet if open so drawers never overlap
+    const sheet = document.getElementById('products-sheet');
+    const scrim = document.getElementById('pwa-sheet-scrim');
+    if (sheet && sheet.classList.contains('open')) {
+      sheet.classList.remove('open');
+      scrim?.classList.remove('open');
+      document.querySelector('#bottom-nav [data-action="products"]')?.setAttribute('aria-expanded', 'false');
+      setTimeout(() => { sheet.hidden = true; if (scrim) scrim.hidden = true; }, 260);
+    }
+  }
+  hamburger?.classList.toggle('open', open);
+  mobileNav.classList.toggle('open', open);
+  mobileBackdrop?.classList.toggle('open', open);
+  hamburger?.setAttribute('aria-expanded', String(open));
+  menuTabBtn?.setAttribute('aria-expanded', String(open));
+  mobileNav.setAttribute('aria-hidden', String(!open));
+  mobileBackdrop?.setAttribute('aria-hidden', String(!open));
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (open) {
+    mobileClose?.focus({ preventScroll: true });
+  }
+}
+
 // Hamburger toggle
 if (hamburger && mobileNav) {
   hamburger.addEventListener('click', () => {
-    const open = hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+    setMobileNavOpen(!mobileNav.classList.contains('open'));
+  });
+}
+
+mobileClose?.addEventListener('click', () => setMobileNavOpen(false));
+mobileBackdrop?.addEventListener('click', () => setMobileNavOpen(false));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileNav?.classList.contains('open')) {
+    setMobileNavOpen(false);
+    hamburger?.focus();
+  }
+});
+
+// Collapsible Products group inside mobile drawer
+if (mobileProdBtn && mobileProdList) {
+  mobileProdBtn.addEventListener('click', () => {
+    const expanded = mobileProdBtn.getAttribute('aria-expanded') === 'true';
+    mobileProdBtn.setAttribute('aria-expanded', String(!expanded));
+    mobileProdList.hidden = expanded;
   });
 }
 
 // Close mobile nav on link click
 document.querySelectorAll('#nav-mobile a').forEach(link => {
   link.addEventListener('click', () => {
-    if (hamburger) hamburger.classList.remove('open');
-    if (mobileNav) mobileNav.classList.remove('open');
-    hamburger && hamburger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    setMobileNavOpen(false);
   });
 });
+
+// Auto-close drawer when resizing to desktop
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1024 && mobileNav?.classList.contains('open')) {
+    setMobileNavOpen(false);
+  }
+}, { passive: true });
 
 // Back to top
 document.getElementById('back-to-top')?.addEventListener('click', () => {
@@ -267,19 +324,10 @@ if ('loading' in HTMLImageElement.prototype) {
   document.querySelectorAll('img[data-src]').forEach(img => lazyObs.observe(img));
 }
 
-/* ── Page transition ────────────────────────────────── */
-document.querySelectorAll('a:not([href^="#"]):not([href^="mailto"]):not([href^="tel"]):not([target])').forEach(link => {
-  link.addEventListener('click', function(e) {
-    const href = this.getAttribute('href');
-    if (!href || href.startsWith('http') || href.startsWith('//')) return;
-    e.preventDefault();
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.25s ease';
-    setTimeout(() => { window.location.href = href; }, 250);
-  });
-});
+/* ── Ensure page visibility on bfcache restore ──────── */
 window.addEventListener('pageshow', () => {
   document.body.style.opacity = '1';
+  hidePageLoader();
 });
 
 /* ══════════════════════════════════════════════════════
@@ -300,7 +348,7 @@ if ('serviceWorker' in navigator) {
   const nav = document.getElementById('bottom-nav');
   if (!nav) return;
   const page = (location.pathname.split('/').pop() || 'index');
-  const productPages = ['vegetable-oils', 'grains-foodstuffs', 'agricultural-inputs'];
+  const productPages = ['vegetable-oils', 'grains-foodstuffs', 'agricultural-inputs', 'products', 'cart', 'checkout', 'order-confirmation'];
 
   // Highlight the tab that matches the current page
   if (page === 'index' || page === '') nav.querySelector('[data-nav="home"]')?.classList.add('active');
@@ -321,6 +369,7 @@ if ('serviceWorker' in navigator) {
   if (!sheet || !scrim || !trigger) return;
 
   function open() {
+    if (mobileNav?.classList.contains('open')) setMobileNavOpen(false);
     sheet.hidden = false; scrim.hidden = false;
     requestAnimationFrame(() => {
       sheet.classList.add('open'); scrim.classList.add('open');

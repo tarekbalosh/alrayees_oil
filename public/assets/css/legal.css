@@ -1,0 +1,356 @@
+/* ============================================================
+   AL RAYEES SDN BHD — Legal Policy Pages
+   Uses existing design tokens from variables.css only.
+   ============================================================ */
+
+.lg-section {
+  background: var(--color-bg, #fffdf5);
+  padding: var(--space-10) 0 var(--space-20);
+}
+
+.lg-shell {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Top bar: policy navigation + EN / AR switcher */
+.lg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lg-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border);
+  background: var(--white);
+  color: var(--navy-700);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--duration-fast) ease, background var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.lg-tab:hover {
+  border-color: var(--gold-500);
+  color: var(--navy-900);
+}
+
+.lg-tab.is-active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--gold-300);
+}
+
+.lg-lang-switch {
+  display: inline-flex;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.lg-lang-btn {
+  padding: 0.42rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--navy-700);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.lg-lang-btn:hover:not(.is-active) {
+  background: var(--navy-50);
+}
+
+.lg-lang-btn.is-active {
+  background: var(--navy-900);
+  color: var(--gold-300);
+}
+
+.lg-lang-btn:focus-visible,
+.lg-tab:focus-visible,
+.lg-toc a:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+/* Dev-only warning banner for missing [TODO] fields */
+.lg-dev-alert {
+  background: #fdecea;
+  border: 1.5px solid #b42318;
+  color: #7a1c14;
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* Main document card */
+.lg-doc {
+  background: var(--white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  color: var(--color-text);
+}
+
+.lg-doc[dir="rtl"] {
+  font-family: 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif;
+  text-align: right;
+}
+
+/* Document metadata strip */
+.lg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
+  background: var(--cream);
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.lg-meta strong {
+  color: var(--navy-900);
+}
+
+.lg-intro {
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+
+/* Table of contents */
+.lg-toc {
+  background: var(--navy-50);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.lg-toc-title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy-800);
+  margin: 0 0 var(--space-3);
+}
+
+.lg-doc[dir="rtl"] .lg-toc-title {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: inherit;
+}
+
+.lg-toc ol {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem var(--space-6);
+}
+
+.lg-toc a {
+  font-size: var(--text-sm);
+  color: var(--navy-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lg-toc a:hover {
+  color: var(--gold-700);
+}
+
+/* Article sections */
+.lg-article-section {
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+
+.lg-article-section:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.lg-article-section h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  color: var(--navy-800);
+  margin: 0 0 var(--space-3);
+  line-height: 1.35;
+}
+
+.lg-article-section h3 {
+  font-size: 1.05rem;
+  color: var(--navy-700);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.lg-article-section p {
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3);
+}
+
+.lg-article-section ul,
+.lg-article-section ol {
+  margin: 0 0 var(--space-4);
+  padding-inline-start: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.lg-article-section ul {
+  list-style: disc;
+}
+
+.lg-article-section ol {
+  list-style: decimal;
+}
+
+.lg-article-section a {
+  color: var(--navy-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.lg-article-section a:hover {
+  color: var(--gold-700);
+}
+
+/* Callout box inside policy */
+.lg-callout {
+  background: var(--gold-50);
+  border: 1px solid var(--color-border-gold);
+  border-inline-start: 4px solid var(--gold-600);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin: var(--space-4) 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--navy-900);
+}
+
+/* Structured contact / company summary card */
+.lg-contact-card {
+  background: var(--cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-6);
+}
+
+.lg-contact-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lg-contact-card dt {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.lg-doc[dir="rtl"] .lg-contact-card dt {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.lg-contact-card dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--navy-900);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.lg-span-full {
+  grid-column: 1 / -1;
+}
+
+/* Inline [TODO] marker when a required field is missing in development */
+.lg-todo-pill {
+  display: inline-block;
+  background: #fdecea;
+  color: #b42318;
+  border: 1px solid #b42318;
+  border-radius: var(--radius-sm);
+  padding: 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.lg-panel-hidden {
+  display: none;
+}
+
+/* Responsive: 768px & 390px */
+@media (max-width: 768px) {
+  .lg-section {
+    padding: var(--space-8) 0 var(--space-16);
+  }
+  .lg-toc ol,
+  .lg-contact-card {
+    grid-template-columns: 1fr;
+  }
+  .lg-topbar {
+    align-items: stretch;
+  }
+  .lg-lang-switch {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .lg-doc {
+    padding: var(--space-5) var(--space-4);
+  }
+  .lg-tab {
+    font-size: var(--text-xs);
+    padding: 0.4rem 0.75rem;
+  }
+}

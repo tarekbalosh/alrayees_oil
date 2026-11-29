@@ -1,3 +1,19 @@
+import CartProvider from '../../../components/store/CartProvider';
+import CategoryCatalogProvider from '../../../components/category/CategoryCatalogContext';
+import CategoryCardFooter from '../../../components/category/CategoryCardFooter';
+import { getCategoryProductMap } from '../../../lib/categoryProducts';
+
+export const revalidate = 60;
+
+const AGRI_SLUGS = [
+  'chemical-fertilizers',
+  'organic-fertilizers',
+  'liming-agents',
+  'herbicides',
+  'insecticides',
+  'fungicides',
+];
+
 export const metadata = {
   title: "Agricultural Inputs | Al Rayees SDN BHD — Fertilizers, Herbicides, Fungicides",
   description: "Al Rayees SDN BHD supplies chemical fertilizers, organic fertilizers, liming agents, herbicides, insecticides, and fungicides for agricultural markets worldwide.",
@@ -18,7 +34,8 @@ export const viewport = {
   themeColor: "#123c29",
 };
 
-export default function Page() {
+export default async function Page() {
+  const productMap = await getCategoryProductMap(AGRI_SLUGS);
   return (
     <>
     <div id="page-loader" role="status" aria-label="Loading">
@@ -60,7 +77,7 @@ export default function Page() {
     <header className="page-hero page-hero--motion" aria-labelledby="page-h1">
       <div className="hero-motion" aria-hidden="true">
         <div className="hero-layer hero-layer-bg" data-depth="0.45">
-          <img src="/assets/images/agricultural_inputs_bg.png" alt="" className="page-hero-bg" loading="eager" />
+          <img src="/assets/images/agricultural_inputs_bg.webp" alt="" className="page-hero-bg" loading="eager" fetchPriority="high" />
         </div>
         <div className="hero-layer hero-layer-fx" data-depth="1">
           {/* pulsing sun glow */}
@@ -111,6 +128,8 @@ export default function Page() {
         </p>
       </div>
     </header>
+    <CartProvider>
+      <CategoryCatalogProvider initialProducts={productMap} slugs={AGRI_SLUGS}>
     <main className="products-section section" id="main-content">
       <div className="container">
         <div className="product-section-header reveal">
@@ -217,15 +236,7 @@ export default function Page() {
                 </span>
                 25kg / 50kg PP Bags | 1MT Jumbo Bags | Bulk Vessels
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  IFA / IFDC Standards
-                </span>
-                {" "}
-                <a href="/contact?product=chemical-fertilizers" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="chemical-fertilizers" certification="IFA / IFDC Standards" />
             </div>
           </article>
           {/* Organic Fertilizers */}
@@ -310,15 +321,7 @@ export default function Page() {
                 </span>
                 25kg / 50kg Bags | 1MT Jumbo Bags | Liquid IBC
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  OMRI / Organic Certified
-                </span>
-                {" "}
-                <a href="/contact?product=organic-fertilizers" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="organic-fertilizers" certification="OMRI / Organic Certified" />
             </div>
           </article>
           {/* Liming Agents */}
@@ -403,15 +406,7 @@ export default function Page() {
                 </span>
                 25kg / 50kg Bags | 1MT Jumbo Bags | Bulk Vessels
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  Agricultural Grade
-                </span>
-                {" "}
-                <a href="/contact?product=liming-agents" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="liming-agents" certification="Agricultural Grade" />
             </div>
           </article>
         </div>
@@ -508,15 +503,7 @@ export default function Page() {
                 </span>
                 1L / 5L / 20L HDPE Cans | 200L Drums | 25kg Bags (WP)
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  FAO / WHO Compliant
-                </span>
-                {" "}
-                <a href="/contact?product=herbicides" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="herbicides" certification="FAO / WHO Compliant" />
             </div>
           </article>
           {/* Insecticides */}
@@ -604,15 +591,7 @@ export default function Page() {
                 </span>
                 1L / 5L HDPE | 200L Drums | 25kg / 50kg Bags
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  FAO / WHO Compliant
-                </span>
-                {" "}
-                <a href="/contact?product=insecticides" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="insecticides" certification="FAO / WHO Compliant" />
             </div>
           </article>
           {/* Fungicides */}
@@ -700,21 +679,15 @@ export default function Page() {
                 </span>
                 1L / 5L / 20L HDPE Cans | 25kg Bags | 200L Drums
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  CIPAC / FAO Compliant
-                </span>
-                {" "}
-                <a href="/contact?product=fungicides" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="fungicides" certification="CIPAC / FAO Compliant" />
             </div>
           </article>
         </div>
         {/* /crop protection grid */}
       </div>
     </main>
+      </CategoryCatalogProvider>
+    </CartProvider>
     <section className="product-cta-banner" aria-labelledby="agri-cta-h2">
       <div className="container" style={{ position: "relative", zIndex: "1" }}>
         <h2 id="agri-cta-h2" style={{ color: "var(--white)" }}>

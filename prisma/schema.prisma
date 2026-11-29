@@ -1,0 +1,183 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  full_name  String
+  company    String?
+  email      String
+  phone      String
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  orders Order[]
+
+  @@index([email], map: "idx_customers_email")
+  @@map("customers")
+}
+
+model Order {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_number     String    @unique
+  customer_id      String    @db.Uuid
+  ship_country     String
+  ship_address     String
+  ship_city        String
+  ship_postal_code  String?
+  notes             String?
+  admin_notes       String?
+  env               String    @default("sandbox")
+  currency          String    @default("MYR")
+  subtotal          Decimal   @db.Decimal(14, 2)
+  total_amount      Decimal   @db.Decimal(14, 2)
+  status            String    @default("pending")
+  terms_accepted_at DateTime? @db.Timestamptz(6)
+  terms_version     String?
+  created_at        DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+  paid_at           DateTime? @db.Timestamptz(6)
+
+  customer       Customer       @relation(fields: [customer_id], references: [id])
+  items          OrderItem[]
+  payments       Payment[]
+  payment_events PaymentEvent[]
+
+  @@index([status], map: "idx_orders_status")
+  @@index([created_at], map: "idx_orders_created_at")
+  @@index([env, created_at], map: "idx_orders_env_created_at")
+  @@map("orders")
+}
+
+model OrderItem {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id         String   @db.Uuid
+  product_slug     String
+  product_name     String
+  product_image    String?
+  unit_type        String
+  container_size_l Int?
+  quantity         Decimal  @db.Decimal(14, 3)
+  quantity_kg      Decimal? @db.Decimal(14, 3)
+  total_liters     Decimal? @db.Decimal(14, 3)
+  unit_price       Decimal  @db.Decimal(14, 2)
+  line_total       Decimal  @db.Decimal(14, 2)
+
+  order Order @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@index([order_id], map: "idx_order_items_order_id")
+  @@map("order_items")
+}
+
+model Payment {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id     String   @db.Uuid
+  provider     String   @default("fiuu")
+  tran_id      String?  @unique
+  amount       Decimal  @db.Decimal(14, 2)
+  currency     String   @default("MYR")
+  status       String   @default("pending")
+  appcode      String?
+  channel      String?
+  paydate      String?
+  error_code   String?
+  error_desc   String?
+  raw_response Json?
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  order  Order          @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  events PaymentEvent[]
+
+  @@index([order_id], map: "idx_payments_order_id")
+  @@index([status, created_at], map: "idx_payments_status_created_at")
+  @@index([created_at], map: "idx_payments_created_at")
+  @@map("payments")
+}
+
+model PaymentEvent {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id    String   @db.Uuid
+  payment_id  String?  @db.Uuid
+  event_key   String   @unique
+  source      String   @default("notification")
+  payload     Json
+  received_at DateTime @default(now()) @db.Timestamptz(6)
+
+  order   Order    @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  payment Payment? @relation(fields: [payment_id], references: [id], onDelete: SetNull)
+
+  @@index([order_id], map: "idx_payment_events_order_id")
+  @@index([payment_id], map: "idx_payment_events_payment_id")
+  @@index([received_at], map: "idx_payment_events_received_at")
+  @@map("payment_events")
+}
+
+model Product {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug                String   @unique
+  name                String
+  category            String
+  description         String   @default("")
+  image_path          String   @default("")
+  unit_type           String
+  unit_price          Decimal  @db.Decimal(14, 2)
+  currency            String   @default("MYR")
+  container_sizes_l   Int[]    @default([])
+  min_order_qty       Decimal  @default(1) @db.Decimal(14, 3)
+  is_active           Boolean  @default(true)
+  stock_status        String   @default("in_stock")
+  stock_qty           Decimal  @default(100) @db.Decimal(14, 3)
+  low_stock_threshold Decimal  @default(25) @db.Decimal(14, 3)
+  sort_order          Int      @default(0)
+  details             Json     @default("{}")
+  created_at          DateTime @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([is_active, sort_order], map: "idx_products_active_sort")
+  @@index([category], map: "idx_products_category")
+  @@map("products")
+}
+
+model AdminCredential {
+  id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  username            String    @unique @default("admin")
+  password_hash       String
+  password_changed_at DateTime? @db.Timestamptz(6)
+  session_version     Int       @default(1)
+  failed_attempts     Int       @default(0)
+  locked_until        DateTime? @db.Timestamptz(6)
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@map("admin_credentials")
+}
+
+model AdminAuditLog {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  action     String
+  masked_ip  String   @default("unknown")
+  user_agent String?
+  metadata   Json     @default("{}")
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([created_at], map: "idx_admin_audit_logs_created_at")
+  @@index([action, created_at], map: "idx_admin_audit_logs_action_created_at")
+  @@map("admin_audit_logs")
+}
+
+model PaymentSecurityEvent {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  source            String   @default("notification")
+  reason            String
+  order_number_hint String?
+  received_at       DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([received_at], map: "idx_payment_security_events_received_at")
+  @@index([reason, received_at], map: "idx_payment_security_events_reason_received")
+  @@map("payment_security_events")
+}

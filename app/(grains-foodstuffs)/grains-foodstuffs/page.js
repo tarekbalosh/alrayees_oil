@@ -1,3 +1,12 @@
+import CartProvider from '../../../components/store/CartProvider';
+import CategoryCatalogProvider from '../../../components/category/CategoryCatalogContext';
+import CategoryCardFooter from '../../../components/category/CategoryCardFooter';
+import { getCategoryProductMap } from '../../../lib/categoryProducts';
+
+export const revalidate = 60;
+
+const GRAIN_SLUGS = ['rice', 'wheat', 'beans', 'lentils', 'tea', 'coffee', 'sugar', 'salt'];
+
 export const metadata = {
   title: "Grains & Basic Foodstuffs | Al Rayees SDN BHD — Rice, Wheat, Sugar, Coffee",
   description: "Al Rayees SDN BHD exports premium grains and basic foodstuffs: Rice, Wheat, Beans, Lentils, Tea, Coffee, Sugar, and Salt to international markets.",
@@ -18,7 +27,8 @@ export const viewport = {
   themeColor: "#123c29",
 };
 
-export default function Page() {
+export default async function Page() {
+  const productMap = await getCategoryProductMap(GRAIN_SLUGS);
   return (
     <>
     <div id="page-loader" role="status" aria-label="Loading">
@@ -60,7 +70,7 @@ export default function Page() {
     <header className="page-hero page-hero--motion" aria-labelledby="page-h1">
       <div className="hero-motion" aria-hidden="true">
         <div className="hero-layer hero-layer-bg" data-depth="0.45">
-          <img src="/assets/images/grains_basic_foodstuffs_bg.png" alt="" className="page-hero-bg" loading="eager" />
+          <img src="/assets/images/grains_basic_foodstuffs_bg.webp" alt="" className="page-hero-bg" loading="eager" fetchPriority="high" />
         </div>
         <div className="hero-layer hero-layer-fx" data-depth="1">
           {/* drifting grains & seeds */}
@@ -159,6 +169,8 @@ export default function Page() {
         </p>
       </div>
     </header>
+    <CartProvider>
+      <CategoryCatalogProvider initialProducts={productMap} slugs={GRAIN_SLUGS}>
     <main className="products-section section" id="main-content">
       <div className="container">
         <div className="product-section-header reveal">
@@ -183,7 +195,7 @@ export default function Page() {
           {/* Rice */}
           <article className="product-card reveal" data-delay="0" aria-labelledby="prod-rice">
             <div className="product-card-image">
-              <img src={"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80"} alt="Premium white rice grains" loading="lazy" />
+              <img src="/assets/images/rice.jpg" alt="Premium white rice grains" loading="lazy" decoding="async" />
               {" "}
               <span className="product-tag">
                 Grains
@@ -262,15 +274,7 @@ export default function Page() {
                 </span>
                 25kg / 50kg PP Bags | 1MT Jumbo Bags | Bulk Vessels
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  Phytosanitary Certified
-                </span>
-                {" "}
-                <a href="/contact?product=rice" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="rice" certification="Phytosanitary Certified" />
             </div>
           </article>
           {/* Wheat */}
@@ -355,15 +359,7 @@ export default function Page() {
                 </span>
                 25kg / 50kg Bags | 1MT Jumbo Bags | Bulk Vessels
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  GAFTA Standard
-                </span>
-                {" "}
-                <a href="/contact?product=wheat" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="wheat" certification="GAFTA Standard" />
             </div>
           </article>
           {/* Beans */}
@@ -448,15 +444,7 @@ export default function Page() {
                 </span>
                 25kg / 50kg PP Bags | 1MT Jumbo Bags
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  Food Grade Certified
-                </span>
-                {" "}
-                <a href="/contact?product=beans" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="beans" certification="Food Grade Certified" />
             </div>
           </article>
           {/* Lentils */}
@@ -541,15 +529,7 @@ export default function Page() {
                 </span>
                 25kg / 50kg PP Bags | 1MT Supersacks
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  Phytosanitary Certified
-                </span>
-                {" "}
-                <a href="/contact?product=lentils" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="lentils" certification="Phytosanitary Certified" />
             </div>
           </article>
         </div>
@@ -644,21 +624,13 @@ export default function Page() {
                 </span>
                 25kg / 30kg Chests | Foil Bags | Custom Retail
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  HACCP / ISO 22000
-                </span>
-                {" "}
-                <a href="/contact?product=tea" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="tea" certification="HACCP / ISO 22000" />
             </div>
           </article>
           {/* Coffee */}
           <article className="product-card reveal" data-delay="100" aria-labelledby="prod-coffee">
             <div className="product-card-image">
-              <img src={"https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80"} alt="Coffee beans close up" loading="lazy" />
+              <img src="/assets/images/coffee.jpg" alt="Coffee beans close up" loading="lazy" decoding="async" />
               {" "}
               <span className="product-tag">
                 Beverage
@@ -737,15 +709,7 @@ export default function Page() {
                 </span>
                 60kg GrainPro Bags | Vacuum Retail | Bulk Containers
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  ICO Certified
-                </span>
-                {" "}
-                <a href="/contact?product=coffee" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="coffee" certification="ICO Certified" />
             </div>
           </article>
           {/* Sugar */}
@@ -830,15 +794,7 @@ export default function Page() {
                 </span>
                 50kg PP Bags | 1MT Jumbo Bags | Bulk Vessels
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  SGS / Bureau Veritas
-                </span>
-                {" "}
-                <a href="/contact?product=sugar" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="sugar" certification="SGS / Bureau Veritas" />
             </div>
           </article>
           {/* Salt */}
@@ -923,21 +879,15 @@ export default function Page() {
                 </span>
                 25kg / 50kg Bags | 1MT Jumbo Bags | Bulk Vessels
               </div>
-              <div className="product-card-footer">
-                <span className="product-quality-badge">
-                  Food Grade / FSSC 22000
-                </span>
-                {" "}
-                <a href="/contact?product=salt" className="product-cta-btn">
-                  Enquire Now
-                </a>
-              </div>
+              <CategoryCardFooter slug="salt" certification="Food Grade / FSSC 22000" />
             </div>
           </article>
         </div>
         {/* /beverages grid */}
       </div>
     </main>
+      </CategoryCatalogProvider>
+    </CartProvider>
     <section className="product-cta-banner" aria-labelledby="grains-cta-h2">
       <div className="container" style={{ position: "relative", zIndex: "1" }}>
         <h2 id="grains-cta-h2" style={{ color: "var(--white)" }}>

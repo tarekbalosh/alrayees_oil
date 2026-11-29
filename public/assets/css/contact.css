@@ -48,9 +48,13 @@
   font-size: 18px;
   flex-shrink: 0;
 }
+.contact-detail-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .contact-detail-text label {
   display: block;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
@@ -265,7 +269,7 @@ select.form-input { cursor: pointer; }
 .form-success-msg.visible { display: block; }
 
 .form-note {
-  font-size: 11px;
+  font-size: 0.75rem;
   color: var(--color-text-light);
   text-align: center;
   margin-top: var(--space-4);
@@ -377,8 +381,12 @@ select.form-input { cursor: pointer; }
   .office-map-grid .map-container iframe { min-height: 380px; }
 }
 @media (max-width: 768px) {
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-info-card { position: static; }
+  .contact-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+  .contact-info-card { position: static; padding: var(--space-6); }
+  .contact-form-wrap { padding: var(--space-6); }
   .form-row { grid-template-columns: 1fr; }
   .map-overlay-card { position: static; max-width: 100%; border-radius: 0; margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .office-map-grid .map-container iframe { min-height: 300px; }
 }
