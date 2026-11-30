@@ -3,7 +3,7 @@ import CategoryCatalogProvider from '../../../components/category/CategoryCatalo
 import CategoryCardFooter from '../../../components/category/CategoryCardFooter';
 import { getCategoryProductMap } from '../../../lib/categoryProducts';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 const OIL_SLUGS = ['soybean-oil', 'palm-oil', 'sunflower-oil', 'corn-oil', 'canola-oil', 'olive-oil'];
 

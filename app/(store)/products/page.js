@@ -2,7 +2,7 @@ import Hero from '../../../components/store/Hero';
 import ShopClient from '../../../components/store/ShopClient';
 import { getActiveProducts } from '../../../lib/products.js';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Shop Products | Al Rayees SDN BHD',

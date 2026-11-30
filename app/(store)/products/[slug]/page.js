@@ -7,7 +7,7 @@ import ProductCard from '../../../../components/store/ProductCard';
 import { getActiveProducts, getProductBySlug } from '../../../../lib/products.js';
 import { getCategoryLabel } from '../../../../lib/storeClient.js';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }) {

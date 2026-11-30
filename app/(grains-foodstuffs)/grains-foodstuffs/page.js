@@ -3,7 +3,7 @@ import CategoryCatalogProvider from '../../../components/category/CategoryCatalo
 import CategoryCardFooter from '../../../components/category/CategoryCardFooter';
 import { getCategoryProductMap } from '../../../lib/categoryProducts';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 const GRAIN_SLUGS = ['rice', 'wheat', 'beans', 'lentils', 'tea', 'coffee', 'sugar', 'salt'];
 
