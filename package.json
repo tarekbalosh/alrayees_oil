@@ -10,6 +10,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "node --env-file=.env.local prisma/seed.mjs",
     "admin:hash": "node scripts/hash-admin-password.mjs",
+    "payments:simulate": "node --env-file=.env.local scripts/simulate-payments.mjs",
     "test": "node --test tests/store.test.mjs tests/admin.test.mjs tests/fiuu.test.mjs tests/adminAuth.test.mjs tests/legal.test.mjs tests/adminAnalytics.test.mjs tests/adminSecurity.test.mjs"
   },
   "repository": {
