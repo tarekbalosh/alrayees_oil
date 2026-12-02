@@ -9,7 +9,7 @@
    ============================================================ */
 'use strict';
 
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v8';
 const STATIC_CACHE  = `alrayees-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `alrayees-runtime-${CACHE_VERSION}`;
 const FONT_CACHE    = `alrayees-fonts-${CACHE_VERSION}`;
@@ -28,6 +28,7 @@ const PRECACHE_URLS = [
   './assets/css/variables.css',
   './assets/css/reset.css',
   './assets/css/nav-footer.css',
+  './assets/css/rtl.css',
   './assets/css/home.css',
   './assets/css/payment.css?v=5',
   './assets/css/products.css',
@@ -74,10 +75,24 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Never cache admin pages, admin APIs, or live API endpoints
+  // Never intercept local dev server traffic
+  if (
+    self.location.hostname === 'localhost' ||
+    self.location.hostname === '127.0.0.1' ||
+    self.location.hostname === '[::1]'
+  ) {
+    return;
+  }
+
+  // Never cache Next.js runtime/chunks, RSC payloads, admin pages, or live API endpoints
   if (
     url.origin === self.location.origin &&
-    (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/css/admin.css'))
+    (url.pathname.startsWith('/_next/') ||
+      url.pathname.startsWith('/admin') ||
+      url.pathname.startsWith('/api/') ||
+      url.pathname.startsWith('/assets/css/admin.css') ||
+      request.headers.get('RSC') === '1' ||
+      url.searchParams.has('_rsc'))
   ) {
     return;
   }

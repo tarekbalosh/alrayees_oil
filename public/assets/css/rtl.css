@@ -1,0 +1,139 @@
+/* ══════════════════════════════════════════════════════════
+   RTL (Arabic) layer — loaded last on every page.
+   Most layout mirroring comes from CSS logical properties in the other
+   stylesheets; this file only holds what logical properties can't express:
+   fonts, transform-based slide-ins, directional glyphs, and the language switcher.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Language switcher (both directions) ───────────────── */
+.nav-lang-item { display: flex; align-items: center; }
+.nav-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding-inline: 14px;
+  border: 1px solid rgba(10, 36, 25, 0.25);
+  border-radius: 999px;
+  color: var(--green-900, #0a2419);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.nav-lang:hover, .nav-lang:focus-visible {
+  background: rgba(10, 36, 25, 0.08);
+  border-color: var(--green-800, #113b29);
+  color: var(--green-900, #0a2419);
+}
+.nav-mobile-lang { padding: var(--space-3, 12px) var(--space-5, 20px) 0; }
+.nav-lang--mobile {
+  width: 100%;
+  min-height: 44px;
+  font-size: 1rem;
+  border-color: rgba(232, 163, 23, 0.45);
+  color: var(--gold-300, #ffc94d);
+}
+.nav-lang--mobile:hover, .nav-lang--mobile:focus-visible {
+  background: rgba(232, 163, 23, 0.16);
+  border-color: var(--gold-300, #ffc94d);
+  color: #fff;
+}
+/* Arabic script glyphs (العربية) read small next to Latin — nudge size up */
+.nav-lang[lang="ar"] { font-family: var(--font-arabic), 'Segoe UI', Tahoma, sans-serif; font-size: 0.95rem; }
+
+/* Directional glyphs (→ ← › ‹ in copy) — wrap with .dir-arrow */
+.dir-arrow { display: inline-block; }
+
+/* Phone numbers, e-mails, URLs and prices keep LTR order inside RTL text */
+.ltr, [dir="ltr"] { unicode-bidi: isolate; }
+.ltr { direction: ltr; }
+
+/* ══ Arabic only ═══════════════════════════════════════════ */
+[dir="rtl"] {
+  --font-heading: var(--font-arabic), 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-body: var(--font-arabic), 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: var(--font-arabic), 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+[dir="rtl"] body {
+  font-family: var(--font-body);
+  /* Arabic needs more generous leading and no letter-spacing (it breaks letter joins) */
+  line-height: 1.8;
+}
+[dir="rtl"] *:not(code):not(pre) { letter-spacing: 0 !important; }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6 {
+  line-height: 1.4;
+}
+[dir="rtl"] .nav-link, [dir="rtl"] .btn, [dir="rtl"] button, [dir="rtl"] input,
+[dir="rtl"] select, [dir="rtl"] textarea { font-family: inherit; }
+[dir="rtl"] .nav-links .nav-link { font-size: 0.96rem; }
+/* Uppercase transforms are meaningless for Arabic */
+[dir="rtl"] * { text-transform: none !important; }
+[dir="rtl"] input, [dir="rtl"] textarea { text-align: start; }
+[dir="rtl"] input[type="email"], [dir="rtl"] input[type="tel"], [dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="url"] { direction: ltr; text-align: end; }
+[dir="rtl"] input[type="email"]::placeholder, [dir="rtl"] input[type="tel"]::placeholder { direction: rtl; }
+
+/* Mobile drawer slides in from the left in RTL */
+[dir="rtl"] .nav-mobile {
+  right: auto;
+  left: 0;
+  transform: translateX(-100%);
+  box-shadow: 12px 0 44px rgba(0, 0, 0, 0.45);
+}
+[dir="rtl"] .nav-mobile.open { transform: translateX(0); }
+
+/* Mirror directional glyphs and icons */
+[dir="rtl"] .dir-arrow,
+[dir="rtl"] .product-cat-arrow,
+[dir="rtl"] .pl-arrow,
+[dir="rtl"] .sep,
+[dir="rtl"] .btn-arrow,
+[dir="rtl"] .bn-arrow { transform: scaleX(-1); }
+[dir="rtl"] .footer-col ul li a::before { content: '‹'; }
+[dir="rtl"] .footer-col ul li a:hover::before { transform: translateX(-3px); }
+
+/* Growing underline / progress bars start from the reading-start edge */
+[dir="rtl"] .why-card::before, [dir="rtl"] .advantage-card::before { transform-origin: right; }
+
+/* Floating action buttons keep their physical corners swapped via logical insets;
+   make sure fixed bars never create horizontal scroll */
+html[dir="rtl"], html[dir="rtl"] body { overflow-x: clip; }
+
+/* Marquee / ticker keeps scrolling the same visual way (content is symbolic) */
+[dir="rtl"] .ticker-inner { direction: ltr; }
+[dir="rtl"] .ticker-item { direction: rtl; }
+
+/* Mirrored decorative quote glyph on About CEO blockquote */
+[dir="rtl"] .ceo-quote::before { content: '\201D'; }
+
+/* Flip directional horizontal gradients on category/contact heroes & dividers */
+[dir="rtl"] .page-hero-deco {
+  background: linear-gradient(270deg, transparent, rgba(232,163,23,0.04));
+}
+[dir="rtl"] .page-hero--motion::after {
+  background:
+    linear-gradient(270deg,
+      rgba(10,36,25,0.85) 0%,
+      rgba(10,36,25,0.72) 42%,
+      rgba(10,36,25,0.30) 62%,
+      rgba(10,36,25,0)    78%),
+    linear-gradient(0deg,
+      rgba(10,36,25,0.60) 0%,
+      rgba(10,36,25,0.25) 38%,
+      rgba(10,36,25,0)    62%);
+}
+[dir="rtl"] .product-category-divider .line {
+  background: linear-gradient(270deg, var(--color-border), transparent);
+}
+
+/* Storefront RTL tweaks */
+[dir="rtl"] .st-card-pack {
+  background: linear-gradient(270deg, rgba(232, 163, 23, 0.11) 0%, rgba(255, 248, 224, 0.65) 100%);
+}
+[dir="rtl"] .st-qty input {
+  text-align: center;
+  direction: ltr;
+}

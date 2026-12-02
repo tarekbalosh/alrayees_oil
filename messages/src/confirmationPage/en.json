@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Order Confirmation | Al Rayees SDN BHD",
+    "description": "View your order confirmation and payment status at Al Rayees SDN BHD."
+  },
+  "hero": {
+    "title": "Order Confirmation",
+    "crumb": "Order Confirmation"
+  },
+  "loading": "Loading your order…"
+}

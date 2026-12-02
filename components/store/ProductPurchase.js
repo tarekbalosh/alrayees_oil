@@ -1,15 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '../../i18n/navigation';
 import { useCart } from './CartProvider';
 import {
   KG_PER_MT, MAX_CONTAINERS, MAX_WEIGHT_KG,
-  isPackFromProduct, validatePurchaseForProduct,
+  isPackFromProduct, validatePurchaseForProduct, getUnitLabel,
   mtToKg, kgToMt, formatMoney, formatNumber, formatWeight, round2,
 } from '../../lib/storeClient.js';
+import { localizeProduct } from '../../lib/localizeProduct.js';
 
-export default function ProductPurchase({ product }) {
+export default function ProductPurchase({ product: rawProduct }) {
+  const locale = useLocale();
+  const t = useTranslations('store');
+  const product = localizeProduct(rawProduct, locale);
   const { addItem } = useCart();
   const pack = isPackFromProduct(product);
   const sizes = Array.isArray(product.packSizes) ? product.packSizes : [];
@@ -25,6 +30,25 @@ export default function ProductPurchase({ product }) {
   const [touched, setTouched] = useState(false);
 
   const check = validatePurchaseForProduct(product, { size, qtyText, unit });
+
+  const validationError = (() => {
+    if (check.ok) return '';
+    const code = check.errorCode;
+    const params = check.errorParams || {};
+    if (code === 'enterQuantityInUnit') {
+      return t('purchase.validation.enterQuantityInUnit', { unit: getUnitLabel(params.unit || unit, locale) });
+    }
+    if (code === 'minWeight') {
+      return t('purchase.validation.minWeight', { weight: formatWeight(params.minKg, locale) });
+    }
+    if (code === 'maxWeight') {
+      return t('purchase.validation.maxWeight', { weight: formatWeight(params.maxKg, locale) });
+    }
+    if (code) {
+      return t(`purchase.validation.${code}`, params);
+    }
+    return check.error;
+  })();
 
   const switchUnit = (nextUnit) => {
     if (nextUnit === unit) return;
@@ -72,13 +96,14 @@ export default function ProductPurchase({ product }) {
   const liters = pack && check.ok ? check.size * check.qty : null;
   const total = check.ok ? round2(price * (pack ? liters : kgToMt(check.qtyKg))) : null;
   const showError = (touched || qtyText.trim() !== '') && !check.ok;
+  const unitDisplay = getUnitLabel(unit, locale);
 
   return (
     <form className="st-purchase" onSubmit={handleSubmit} noValidate>
       {pack ? (
         <div className="st-purchase-row st-purchase-row--stack">
           <span className="st-label" id={`size-${product.slug}`}>
-            Container size <span className="st-req" aria-hidden="true">*</span>
+            {t('purchase.containerSize')} <span className="st-req" aria-hidden="true">*</span>
           </span>
           <div className="st-sizes" role="radiogroup" aria-labelledby={`size-${product.slug}`}>
             {sizes.map((s) => (
@@ -90,7 +115,7 @@ export default function ProductPurchase({ product }) {
                 className={`st-size${size === s ? ' is-active' : ''}`}
                 onClick={() => { setSize(s); setTouched(true); }}
               >
-                {s} L
+                {s} {t('units.L')}
               </button>
             ))}
           </div>
@@ -99,75 +124,79 @@ export default function ProductPurchase({ product }) {
 
       <div className="st-purchase-row st-purchase-row--stack">
         <label className="st-label" htmlFor={`qty-${product.slug}`}>
-          {pack ? 'Number of containers' : `Quantity (${unit})`} <span className="st-req" aria-hidden="true">*</span>
+          {pack ? t('purchase.numberOfContainers') : t('purchase.quantityUnit', { unit: unitDisplay })} <span className="st-req" aria-hidden="true">*</span>
         </label>
         <div className="st-qty-wrap">
           <div className="st-qty">
-            <button type="button" aria-label="Decrease quantity" onClick={() => nudge(-1)}>−</button>
+            <button type="button" aria-label={t('purchase.decreaseQty')} onClick={() => nudge(-1)}>−</button>
             <input
               id={`qty-${product.slug}`}
               type="text"
+              dir="ltr"
+              className="ltr"
               inputMode={!pack && unit === 'MT' ? 'decimal' : 'numeric'}
-              placeholder={pack ? `Min ${minContainers}` : (unit === 'kg' ? `Min ${minKg}` : `Min ${kgToMt(minKg)}`)}
+              placeholder={pack ? t('purchase.minPlaceholder', { min: minContainers }) : (unit === 'kg' ? t('purchase.minPlaceholder', { min: minKg }) : t('purchase.minPlaceholder', { min: kgToMt(minKg) }))}
               value={qtyText}
               aria-invalid={showError ? 'true' : undefined}
               aria-describedby={showError ? `qty-err-${product.slug}` : undefined}
               onChange={(e) => { setQtyText(e.target.value); setTouched(true); }}
               onBlur={() => setTouched(true)}
             />
-            <button type="button" aria-label="Increase quantity" onClick={() => nudge(1)}>+</button>
+            <button type="button" aria-label={t('purchase.increaseQty')} onClick={() => nudge(1)}>+</button>
           </div>
           {!pack ? (
-            <div className="st-unit-toggle" role="group" aria-label="Weight unit">
-              <button type="button" aria-pressed={unit === 'MT'} className={unit === 'MT' ? 'is-active' : ''} onClick={() => switchUnit('MT')}>MT</button>
-              <button type="button" aria-pressed={unit === 'kg'} className={unit === 'kg' ? 'is-active' : ''} onClick={() => switchUnit('kg')}>kg</button>
+            <div className="st-unit-toggle" role="group" aria-label={t('purchase.weightUnitAria')}>
+              <button type="button" aria-pressed={unit === 'MT'} className={unit === 'MT' ? 'is-active' : ''} onClick={() => switchUnit('MT')}>{t('units.MT')}</button>
+              <button type="button" aria-pressed={unit === 'kg'} className={unit === 'kg' ? 'is-active' : ''} onClick={() => switchUnit('kg')}>{t('units.kg')}</button>
             </div>
           ) : null}
         </div>
         <p className="st-hint">
           {pack
-            ? `Minimum order: ${minContainers} container${minContainers === 1 ? '' : 's'}.`
-            : `Minimum order: ${formatWeight(minKg)}.`}
+            ? t('purchase.minOrderContainers', { min: minContainers })
+            : t('purchase.minOrderWeight', { weight: formatWeight(minKg, locale) })}
         </p>
       </div>
 
       {showError ? (
-        <p className="st-error st-error--block" id={`qty-err-${product.slug}`} role="alert">{check.error}</p>
+        <p className="st-error st-error--block" id={`qty-err-${product.slug}`} role="alert">{validationError}</p>
       ) : null}
 
       {pack && check.ok ? (
         <>
           <div className="st-purchase-row">
-            <span className="st-label">Price per {check.size} L container</span>
-            <span>{formatMoney(round2(price * check.size))}</span>
+            <span className="st-label">{t('purchase.pricePerContainer', { size: check.size })}</span>
+            <span dir="ltr" className="ltr">{formatMoney(round2(price * check.size))}</span>
           </div>
           <div className="st-purchase-row">
-            <span className="st-label">Total volume</span>
-            <strong>{formatNumber(check.qty, 0)} × {check.size} L = {formatNumber(liters, 0)} L</strong>
+            <span className="st-label">{t('purchase.totalVolume')}</span>
+            <strong>{t('purchase.volumeCalc', { qty: formatNumber(check.qty, 0), size: check.size, liters: formatNumber(liters, 0) })}</strong>
           </div>
         </>
       ) : null}
 
       {!pack && check.ok ? (
         <div className="st-purchase-row">
-          <span className="st-label">Selected weight</span>
-          <strong>{formatWeight(check.qtyKg)}</strong>
+          <span className="st-label">{t('purchase.selectedWeight')}</span>
+          <strong>{formatWeight(check.qtyKg, locale)}</strong>
         </div>
       ) : null}
 
       <div className="st-purchase-row">
-        <span className="st-label">Estimated total</span>
-        <strong className="st-purchase-total">{total != null ? formatMoney(total) : '—'}</strong>
+        <span className="st-label">{t('purchase.estimatedTotal')}</span>
+        <strong className="st-purchase-total ltr" dir="ltr">{total != null ? formatMoney(total) : '—'}</strong>
       </div>
 
       {outOfStock ? (
-        <p className="st-error st-error--block" role="status">This product is currently out of stock.</p>
+        <p className="st-error st-error--block" role="status">{t('purchase.outOfStockNotice')}</p>
       ) : null}
 
       <button type="submit" className="btn btn-primary st-purchase-btn" disabled={outOfStock || !check.ok}>
-        {outOfStock ? 'Out of Stock' : 'Add to Cart'}
+        {outOfStock ? t('purchase.outOfStock') : t('purchase.addToCart')}
       </button>
-      <Link href="/cart" className="st-link-sm">View cart →</Link>
+      <Link href="/cart" className="st-link-sm">
+        {t('purchase.viewCart')} <span className="dir-arrow" aria-hidden="true">→</span>
+      </Link>
     </form>
   );
 }

@@ -1,21 +1,31 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '../../i18n/navigation';
 import { useSearchParams } from 'next/navigation';
 import { useCart } from './CartProvider';
 import OrderTotals from './OrderTotals';
-import { formatMoney, describeLine } from '../../lib/storeClient.js';
+import { formatMoney, describeLine, getCountryName, translateStoreError } from '../../lib/storeClient.js';
+import { localizeProduct } from '../../lib/localizeProduct.js';
 
 const CLEARED_KEY = 'alrayees_cleared_paid_order';
 
 export default function ConfirmationClient() {
+  const locale = useLocale();
+  const t = useTranslations('store');
+  const errorMap = t.raw('errors');
   const params = useSearchParams();
   const id = params.get('order') || '';
   const cancelledFlag = params.get('cancelled') === '1';
   const { clear } = useCart();
 
   const [state, setState] = useState({ loaded: false, order: null, error: '' });
+
+  const translateServerError = useCallback(
+    (msg, fallback = '') => translateStoreError(msg, errorMap, fallback),
+    [errorMap],
+  );
 
   const fetchOrder = useCallback(async () => {
     if (!id) {
@@ -26,7 +36,7 @@ export default function ConfirmationClient() {
       const res = await fetch(`/api/orders/${encodeURIComponent(id)}`, { cache: 'no-store' });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        setState({ loaded: true, order: null, error: data.error || '' });
+        setState({ loaded: true, order: null, error: translateServerError(data.error, '') });
         return null;
       }
       setState({ loaded: true, order: data.order, error: '' });
@@ -44,10 +54,10 @@ export default function ConfirmationClient() {
       }
       return data.order;
     } catch {
-      setState({ loaded: true, order: null, error: 'Could not verify order status with the server.' });
+      setState({ loaded: true, order: null, error: t('confirmation.verifyError') });
       return null;
     }
-  }, [id, clear]);
+  }, [id, clear, t, translateServerError]);
 
   useEffect(() => {
     let active = true;
@@ -73,7 +83,7 @@ export default function ConfirmationClient() {
   if (!state.loaded) {
     return (
       <div className="container st-section">
-        <p className="st-loading" role="status"><span>Verifying payment status…</span></p>
+        <p className="st-loading" role="status"><span>{t('confirmation.verifying')}</span></p>
       </div>
     );
   }
@@ -83,9 +93,9 @@ export default function ConfirmationClient() {
     return (
       <div className="container st-section">
         <div className="st-empty">
-          <h2>Order not found</h2>
-          <p>{state.error || 'We could not find an order matching this reference.'}</p>
-          <Link href="/products" className="btn btn-primary">Back to the store</Link>
+          <h2>{t('confirmation.notFoundTitle')}</h2>
+          <p>{state.error || t('confirmation.notFoundDesc')}</p>
+          <Link href="/products" className="btn btn-primary">{t('confirmation.backToStore')}</Link>
         </div>
       </div>
     );
@@ -98,29 +108,35 @@ export default function ConfirmationClient() {
     paid: {
       icon: '✓',
       iconClass: '',
-      title: 'Payment confirmed',
-      subtitle: 'Your payment has been verified by our server and your order is confirmed.',
+      title: t('confirmation.statusPaidTitle'),
+      subtitle: t('confirmation.statusPaidSubtitle'),
     },
     pending: {
       icon: '⏳',
       iconClass: ' st-confirm-icon--pending',
-      title: cancelledFlag ? 'Payment not completed' : 'Payment pending verification',
+      title: cancelledFlag ? t('confirmation.statusCancelledTitle') : t('confirmation.statusPendingTitle'),
       subtitle: cancelledFlag
-        ? 'You returned before completing payment. Your cart has been preserved so you can try again.'
-        : 'We are waiting for payment confirmation from Fiuu. Your cart will clear once payment is confirmed.',
+        ? t('confirmation.statusCancelledSubtitle')
+        : t('confirmation.statusPendingSubtitle'),
     },
     failed: {
       icon: '✕',
       iconClass: ' st-confirm-icon--failed',
-      title: 'Payment failed or cancelled',
-      subtitle: order.errorDesc || 'The payment was declined or cancelled. Your cart has been preserved so you can try again.',
+      title: t('confirmation.statusFailedTitle'),
+      subtitle: order.errorDesc || t('confirmation.statusFailedSubtitle'),
     },
   }[status] || {
     icon: '⏳',
     iconClass: ' st-confirm-icon--pending',
-    title: 'Payment pending',
-    subtitle: 'Awaiting gateway confirmation.',
+    title: t('confirmation.statusDefaultTitle'),
+    subtitle: t('confirmation.statusDefaultSubtitle'),
   };
+
+  const formattedDate = new Date(order.createdAt).toLocaleString(
+    locale === 'ar' ? 'ar-MY' : 'en-GB',
+    { numberingSystem: 'latn' },
+  );
+  const countryDisplay = getCountryName(order.country?.code, locale, order.country?.name);
 
   return (
     <section className="st-section" translate="no">
@@ -129,14 +145,14 @@ export default function ConfirmationClient() {
           <div className="st-confirm-head">
             <span className={`st-confirm-icon${statusCopy.iconClass}`} aria-hidden="true">{statusCopy.icon}</span>
             <h2>{statusCopy.title}</h2>
-            <p className="st-order-id"><span>Order number</span> <strong>{order.id}</strong></p>
-            {order.tranId ? <p className="st-hint"><span>Transaction ID:</span> <strong className="st-mono">{order.tranId}</strong></p> : null}
-            <p className="st-hint"><span>{new Date(order.createdAt).toLocaleString('en-GB')}</span></p>
+            <p className="st-order-id"><span>{t('confirmation.orderNumber')}</span> <strong dir="ltr" className="ltr">{order.id}</strong></p>
+            {order.tranId ? <p className="st-hint"><span>{t('confirmation.transactionId')}</span> <strong className="st-mono ltr" dir="ltr">{order.tranId}</strong></p> : null}
+            <p className="st-hint"><span dir="ltr" className="ltr">{formattedDate}</span></p>
           </div>
 
           {order.env === 'sandbox' ? (
             <div className="st-demo-banner" role="note">
-              <strong>Sandbox / Test Mode.</strong> <span>This transaction was processed in Fiuu Sandbox mode.</span>
+              <strong>{t('confirmation.sandboxTitle')}</strong> <span>{t('confirmation.sandboxDesc')}</span>
             </div>
           ) : null}
 
@@ -144,37 +160,40 @@ export default function ConfirmationClient() {
 
           <div className="st-review-grid">
             <div>
-              <h3>Customer</h3>
+              <h3>{t('confirmation.customer')}</h3>
               <p>
                 <span className="st-addr-line">{c.fullName}</span>
                 {c.company ? <span className="st-addr-line">{c.company}</span> : null}
-                <span className="st-addr-line">{c.email}</span>
-                <span className="st-addr-line">{c.phone}</span>
+                <span className="st-addr-line ltr" dir="ltr">{c.email}</span>
+                <span className="st-addr-line ltr" dir="ltr">{c.phone}</span>
               </p>
             </div>
             <div>
-              <h3>Ship to</h3>
+              <h3>{t('confirmation.shipTo')}</h3>
               <p>
                 <span className="st-addr-line">{c.address}</span>
                 <span className="st-addr-line">{c.city}{c.postalCode ? `, ${c.postalCode}` : ''}</span>
-                <strong className="st-addr-line">{order.country?.name}</strong>
+                <strong className="st-addr-line">{countryDisplay}</strong>
               </p>
             </div>
           </div>
-          {c.notes ? <p className="st-review-notes"><strong>Notes:</strong> <span>{c.notes}</span></p> : null}
+          {c.notes ? <p className="st-review-notes"><strong>{t('confirmation.notesLabel')}</strong> <span>{c.notes}</span></p> : null}
 
           <ul className="st-lines st-lines--compact">
             {(order.items || []).map((it, idx) => {
-              const d = describeLine(it, order.unit || 'MT');
+              const d = describeLine(it, order.unit || 'MT', locale);
+              const localizedName = localizeProduct(it, locale)?.name || it.name;
               return (
                 <li key={`${it.slug}-${it.size || ''}-${idx}`} className="st-line">
                   <div className="st-line-img"><img src={it.image} alt="" /></div>
                   <div className="st-line-info">
-                    <span className="st-line-name">{it.name}</span>
+                    <span className="st-line-name">{localizedName}</span>
                     <span className="st-line-qty">{d.qtyHeadline}</span>
-                    <span className="st-line-unit">{d.unitPriceText}</span>
+                    <span className="st-line-unit">
+                      <span dir="ltr" className="ltr">{d.unitPriceMoney}</span> / {d.unitLabelDisplay}
+                    </span>
                   </div>
-                  <strong className="st-line-total">{formatMoney(it.lineTotal)}</strong>
+                  <strong className="st-line-total ltr" dir="ltr">{formatMoney(it.lineTotal)}</strong>
                 </li>
               );
             })}
@@ -184,16 +203,18 @@ export default function ConfirmationClient() {
           <div className="st-actions">
             {status === 'paid' ? (
               <>
-                <Link href="/products" className="btn btn-primary">Continue shopping</Link>
-                <Link href="/contact" className="st-link-sm">Contact our export team →</Link>
+                <Link href="/products" className="btn btn-primary">{t('confirmation.continueShopping')}</Link>
+                <Link href="/contact" className="st-link-sm">
+                  {t('confirmation.contactExport')} <span className="dir-arrow" aria-hidden="true">→</span>
+                </Link>
               </>
             ) : (
               <>
-                <Link href="/checkout" className="btn btn-primary">Try payment again</Link>
+                <Link href="/checkout" className="btn btn-primary">{t('confirmation.tryPaymentAgain')}</Link>
                 {status === 'pending' ? (
-                  <button type="button" className="st-link-btn" onClick={fetchOrder}>Refresh payment status</button>
+                  <button type="button" className="st-link-btn" onClick={fetchOrder}>{t('confirmation.refreshStatus')}</button>
                 ) : null}
-                <Link href="/cart" className="st-link-sm">Back to cart</Link>
+                <Link href="/cart" className="st-link-sm">{t('confirmation.backToCart')}</Link>
               </>
             )}
           </div>

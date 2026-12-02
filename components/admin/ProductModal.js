@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   categories,
   PRODUCT_STATUSES,
@@ -11,6 +11,15 @@ import {
 } from '../../lib/admin';
 import { PACK_SIZES_LITERS } from '../../data/pricing.js';
 import { STORE_CURRENCY } from '../../config/currency.js';
+
+const MAX_CLIENT_UPLOAD_BYTES = 10 * 1024 * 1024; // 10MB
+
+function formatBytes(bytes) {
+  const n = Number(bytes || 0);
+  if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)}MB`;
+  if (n >= 1024) return `${Math.round(n / 1024)}KB`;
+  return `${n}B`;
+}
 
 const PRESET_IMAGES = [
   { label: 'Palm Oil', url: '/assets/images/palm.jpg' },
@@ -66,9 +75,128 @@ export default function ProductModal({ product, existingSlugs, onSave, onClose }
     };
   });
   const [errors, setErrors] = useState({});
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+  const [uploadResult, setUploadResult] = useState(null);
+  const [localPreviewUrl, setLocalPreviewUrl] = useState('');
+  const [dragActive, setDragActive] = useState(false);
+  const [lastFailedFile, setLastFailedFile] = useState(null);
+
+  const fileInputRef = useRef(null);
+  const previewUrlRef = useRef('');
+  const uploadSeqRef = useRef(0);
+
+  const setPreviewObjectUrl = (nextUrl) => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+    }
+    previewUrlRef.current = nextUrl;
+    setLocalPreviewUrl(nextUrl);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+        previewUrlRef.current = '';
+      }
+    };
+  }, []);
+
+  const uploadFile = async (file) => {
+    if (!file) return;
+    setUploadError('');
+    setUploadResult(null);
+    setLastFailedFile(null);
+
+    if (file.size > MAX_CLIENT_UPLOAD_BYTES) {
+      setUploadError('Image exceeds the 10MB size limit.');
+      setLastFailedFile(file);
+      return;
+    }
+
+    const seq = ++uploadSeqRef.current;
+    const objectUrl = URL.createObjectURL(file);
+    setPreviewObjectUrl(objectUrl);
+    setUploading(true);
+
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('productId', (isEdit ? product.slug : form.slug) || 'new');
+
+      const res = await fetch('/api/admin/uploads/product-image', {
+        method: 'POST',
+        headers: { 'x-admin-csrf': '1' },
+        body: fd,
+      });
+
+      if (res.status === 401) {
+        window.location.href = '/admin/login';
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
+      if (seq !== uploadSeqRef.current) return;
+
+      if (!res.ok || !data.ok || !data.url) {
+        setPreviewObjectUrl('');
+        setUploadError(data.error || 'Could not upload image. Please try again.');
+        setLastFailedFile(file);
+        return;
+      }
+
+      setForm((prev) => ({ ...prev, image: data.url }));
+      setPreviewObjectUrl('');
+      setUploadResult({
+        originalBytes: data.originalBytes,
+        optimizedBytes: data.optimizedBytes,
+        width: data.width,
+        height: data.height,
+      });
+    } catch {
+      if (seq !== uploadSeqRef.current) return;
+      setPreviewObjectUrl('');
+      setUploadError('Network error while uploading image. Please try again.');
+      setLastFailedFile(file);
+    } finally {
+      if (seq === uploadSeqRef.current) {
+        setUploading(false);
+        if (fileInputRef.current) fileInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) uploadFile(file);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    if (uploading) return;
+    const file = e.dataTransfer?.files?.[0];
+    if (file) uploadFile(file);
+  };
+
+  const handleRemoveImage = () => {
+    if (uploading) return;
+    setPreviewObjectUrl('');
+    setUploadError('');
+    setUploadResult(null);
+    setLastFailedFile(null);
+    setForm((prev) => ({ ...prev, image: '' }));
+  };
 
   const set = (key) => (e) => {
     const val = e.target.value;
+    if (key === 'image') {
+      setUploadResult(null);
+      setUploadError('');
+      setLastFailedFile(null);
+    }
     setForm((prev) => {
       const next = { ...prev, [key]: val };
       if (!isEdit && key === 'name' && !prev._slugEdited) {
@@ -84,6 +212,7 @@ export default function ProductModal({ product, existingSlugs, onSave, onClose }
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (uploading) return;
     const check = validateProductForm(form, existingSlugs, isEdit ? product.slug : null);
     if (!check.ok) {
       setErrors(check.errors);
@@ -220,14 +349,79 @@ export default function ProductModal({ product, existingSlugs, onSave, onClose }
             </div>
 
             <div className="adm-field">
-              <label htmlFor="p-img">Image URL</label>
-              <input id="p-img" className="adm-input" value={form.image} onChange={set('image')} />
+              <label htmlFor="p-img-upload">Upload image from device</label>
+              <div
+                className={`adm-upload-zone${dragActive ? ' is-dragover' : ''}${uploading ? ' is-uploading' : ''}`}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (!uploading) setDragActive(true);
+                }}
+                onDragLeave={(e) => {
+                  e.preventDefault();
+                  setDragActive(false);
+                }}
+                onDrop={handleDrop}
+              >
+                <input
+                  ref={fileInputRef}
+                  id="p-img-upload"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="adm-upload-input"
+                  disabled={uploading}
+                  onChange={handleFileChange}
+                />
+                <label htmlFor="p-img-upload" className="adm-upload-trigger">
+                  {uploading ? (
+                    <span className="adm-upload-status" role="status" aria-live="polite">
+                      <span className="adm-spinner" aria-hidden="true" />
+                      <span>Optimizing &amp; uploading…</span>
+                    </span>
+                  ) : (
+                    <>
+                      <span className="adm-upload-title">Upload image</span>
+                      <span className="adm-upload-hint">JPG, PNG, WebP, up to 10MB</span>
+                    </>
+                  )}
+                </label>
+              </div>
+              {uploadResult ? (
+                <p className="adm-upload-meta" role="status">
+                  Optimized: {formatBytes(uploadResult.originalBytes)} → {formatBytes(uploadResult.optimizedBytes)} (WebP)
+                </p>
+              ) : null}
+              {uploadError ? (
+                <div className="adm-upload-err-row" role="alert">
+                  <p className="adm-err">{uploadError}</p>
+                  {lastFailedFile ? (
+                    <button
+                      type="button"
+                      className="adm-btn adm-btn--sm"
+                      disabled={uploading}
+                      onClick={() => uploadFile(lastFailedFile)}
+                    >
+                      Retry
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <label htmlFor="p-img" style={{ marginTop: '0.45rem' }}>Image URL</label>
+              <input id="p-img" className="adm-input" value={form.image} onChange={set('image')} disabled={uploading} />
               <select
                 aria-label="Choose preset image"
                 className="adm-select"
                 style={{ marginTop: '0.35rem' }}
                 value=""
-                onChange={(e) => e.target.value && setForm((f) => ({ ...f, image: e.target.value }))}
+                disabled={uploading}
+                onChange={(e) => {
+                  if (e.target.value) {
+                    setUploadResult(null);
+                    setUploadError('');
+                    setLastFailedFile(null);
+                    setForm((f) => ({ ...f, image: e.target.value }));
+                  }
+                }}
               >
                 <option value="">Or pick an existing product image…</option>
                 {PRESET_IMAGES.map((img) => <option key={img.url} value={img.url}>{img.label}</option>)}
@@ -235,8 +429,35 @@ export default function ProductModal({ product, existingSlugs, onSave, onClose }
             </div>
 
             <div className="adm-field">
-              <label>Preview</label>
-              <img src={form.image || '/assets/images/palm.jpg'} alt="Preview" className="adm-img-preview" />
+              <div className="adm-preview-head">
+                <label>Preview</label>
+                {form.image || localPreviewUrl ? (
+                  <button
+                    type="button"
+                    className="adm-link-danger"
+                    disabled={uploading}
+                    onClick={handleRemoveImage}
+                  >
+                    Remove image
+                  </button>
+                ) : null}
+              </div>
+              <div className="adm-img-preview-wrap">
+                {localPreviewUrl || form.image ? (
+                  <img
+                    src={localPreviewUrl || form.image}
+                    alt="Preview"
+                    className={`adm-img-preview${uploading ? ' is-uploading' : ''}`}
+                  />
+                ) : (
+                  <div className="adm-img-placeholder">No image selected</div>
+                )}
+                {uploading ? (
+                  <div className="adm-img-overlay" aria-hidden="true">
+                    <span className="adm-spinner adm-spinner--lg" />
+                  </div>
+                ) : null}
+              </div>
             </div>
 
             <div className="adm-field adm-span-2">
@@ -252,7 +473,9 @@ export default function ProductModal({ product, existingSlugs, onSave, onClose }
 
           <div className="adm-modal-foot">
             <button type="button" className="adm-btn" onClick={onClose}>Cancel</button>
-            <button type="submit" className="adm-btn adm-btn--primary">{isEdit ? 'Save Changes' : 'Create Product'}</button>
+            <button type="submit" className="adm-btn adm-btn--primary" disabled={uploading}>
+              {uploading ? 'Uploading image…' : isEdit ? 'Save Changes' : 'Create Product'}
+            </button>
           </div>
         </form>
       </div>

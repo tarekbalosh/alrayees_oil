@@ -32,13 +32,13 @@
 }
 .hud-coords {
   bottom: var(--space-8);
-  left: var(--space-8);
+  inset-inline-start: var(--space-8);
 }
 .hud-coords span { display: block; }
 .hud-status {
   top: calc(var(--nav-height) + var(--space-6));
-  right: var(--space-8);
-  text-align: right;
+  inset-inline-end: var(--space-8);
+  text-align: end;
 }
 .hud-status span { display: block; margin-bottom: 4px; }
 .hud-blink {
@@ -47,14 +47,14 @@
   border-radius: 50%;
   background: var(--gold-400);
   animation: blink 1.2s step-end infinite;
-  margin-right: 6px;
+  margin-inline-end: 6px;
   vertical-align: middle;
 }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
 .hud-scanline {
   position: absolute;
-  top: 0; left: 0; right: 0;
+  top: 0; inset-inline-start: 0; inset-inline-end: 0;
   height: 2px;
   background: linear-gradient(90deg,
     transparent 0%,
@@ -79,10 +79,10 @@
   pointer-events: none;
   z-index: 2;
 }
-.hud-corner-tl { top: calc(var(--nav-height) + 16px); left: 24px; border-width: 2px 0 0 2px; }
-.hud-corner-tr { top: calc(var(--nav-height) + 16px); right: 24px; border-width: 2px 2px 0 0; }
-.hud-corner-bl { bottom: 24px; left: 24px; border-width: 0 0 2px 2px; }
-.hud-corner-br { bottom: 24px; right: 24px; border-width: 0 2px 2px 0; }
+.hud-corner-tl { top: calc(var(--nav-height) + 16px); inset-inline-start: 24px; border-width: 2px 0 0 2px; }
+.hud-corner-tr { top: calc(var(--nav-height) + 16px); inset-inline-end: 24px; border-width: 2px 2px 0 0; }
+.hud-corner-bl { bottom: 24px; inset-inline-start: 24px; border-width: 0 0 2px 2px; }
+.hud-corner-br { bottom: 24px; inset-inline-end: 24px; border-width: 0 2px 2px 0; }
 
 /* Hero Content */
 .hero-content {
@@ -225,7 +225,7 @@
 /* Outer wrapper — positioned by JS transform each frame    */
 .grp-photo {
   position: absolute;
-  top: 0; left: 0;           /* JS overrides via transform  */
+  top: 0; left: 0;                        /* Physical left: globe.js projects px from wrap's left edge */
   width: 250px;
   pointer-events: none;
   opacity: 0;
@@ -269,7 +269,7 @@
 /* Product label at the bottom of the thumbnail */
 .grp-label {
   position: absolute;
-  bottom: 0; left: 0; right: 0;
+  bottom: 0; inset-inline-start: 0; inset-inline-end: 0;
   padding: 12px 4px 4px;
   background: linear-gradient(transparent, rgba(10,36,25,0.92));
   color: #fff;
@@ -347,7 +347,7 @@
 }
 .globe-card-close {
   position: absolute;
-  top: 8px; right: 10px;
+  top: 8px; inset-inline-end: 10px;
   z-index: 2;
   width: 28px; height: 28px;
   border-radius: 50%;
@@ -484,7 +484,7 @@
   content: '✦';
   color: var(--navy-700);
   font-size: var(--text-xl);
-  margin-left: var(--space-6);
+  margin-inline-start: var(--space-6);
 }
 @keyframes ticker {
   from { transform: translateX(0); }
@@ -556,7 +556,7 @@
 .about-live-badge {
   position: absolute;
   top: var(--space-4);
-  left: var(--space-4);
+  inset-inline-start: var(--space-4);
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -586,7 +586,7 @@
 .about-badge {
   position: absolute;
   bottom: -1rem;
-  right: -1rem;
+  inset-inline-end: -1rem;
   padding: var(--space-5) var(--space-6);
   background: var(--grad-navy);
   border: 1px solid rgba(232,163,23,0.3);
@@ -619,7 +619,7 @@
   padding: var(--space-4);
   background: rgba(10,36,25,0.04);
   border-radius: var(--radius-lg);
-  border-left: 3px solid var(--gold-500);
+  border-inline-start: 3px solid var(--gold-500);
   transition: background var(--duration-fast) ease;
 }
 .about-feature:hover { background: rgba(10,36,25,0.08); }
@@ -639,7 +639,7 @@
   .about-image-main, .about-slideshow { height: 300px; }
   .about-badge {
     bottom: var(--space-3);
-    right: var(--space-3);
+    inset-inline-end: var(--space-3);
     padding: var(--space-3) var(--space-4);
   }
   .about-badge-num { font-size: var(--text-3xl); }
@@ -699,7 +699,7 @@
 }
 .product-cat-arrow {
   position: absolute;
-  top: var(--space-4); right: var(--space-4);
+  top: var(--space-4); inset-inline-end: var(--space-4);
   width: 36px; height: 36px;
   border-radius: 50%;
   background: rgba(232,163,23,0.2);

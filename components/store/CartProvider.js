@@ -1,14 +1,16 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '../../i18n/navigation';
 import { getCountry } from '../../data/countries.js';
 import {
   CART_KEY, LEGACY_CART_KEYS, COUNTRY_KEY, CART_EVENT,
   MAX_CONTAINERS, MAX_WEIGHT_KG, KG_PER_MT,
   readJSON, writeJSON, sanitizeRawCartLines, lineKey, isPackFromProduct,
-  resolveItemsWithCatalog, calcTotals, formatNumber, formatWeight,
+  resolveItemsWithCatalog, calcTotals, formatNumber, formatWeight, translateStoreError,
 } from '../../lib/storeClient.js';
+import { localizeProduct } from '../../lib/localizeProduct.js';
 
 const CartContext = createContext(null);
 
@@ -19,6 +21,10 @@ export function useCart() {
 }
 
 export default function CartProvider({ children }) {
+  const locale = useLocale();
+  const t = useTranslations('store');
+  const errorMap = t.raw('errors');
+
   // Browser localStorage stores ONLY { slug, size, qty } or { slug, size: null, qtyKg } — never prices.
   const [lines, setLines] = useState([]);
   const [productMap, setProductMap] = useState({});
@@ -28,6 +34,11 @@ export default function CartProvider({ children }) {
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState(null);
   const timer = useRef(null);
+
+  const translateServerError = useCallback(
+    (msg, fallback) => translateStoreError(msg, errorMap, fallback),
+    [errorMap],
+  );
 
   // Restore raw cart lines after hydration.
   useEffect(() => {
@@ -69,7 +80,7 @@ export default function CartProvider({ children }) {
       .then((d) => {
         if (!active) return;
         if (!d.ok) {
-          setCatalogError(d.error || 'Could not load current product prices.');
+          setCatalogError(translateServerError(d.error, t('cartProvider.loadPricesError')));
           setCatalogLoaded(true);
           return;
         }
@@ -82,12 +93,12 @@ export default function CartProvider({ children }) {
       })
       .catch(() => {
         if (active) {
-          setCatalogError('Could not connect to the store server to load prices.');
+          setCatalogError(t('cartProvider.connectError'));
           setCatalogLoaded(true);
         }
       });
     return () => { active = false; };
-  }, [ready, slugsKey]);
+  }, [ready, slugsKey, t, translateServerError]);
 
   // Persist raw lines to localStorage once hydrated.
   useEffect(() => {
@@ -106,16 +117,26 @@ export default function CartProvider({ children }) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  const localizedProductMap = useMemo(() => {
+    if (locale !== 'ar') return productMap;
+    const out = {};
+    for (const [slug, prod] of Object.entries(productMap)) {
+      out[slug] = localizeProduct(prod, locale);
+    }
+    return out;
+  }, [productMap, locale]);
+
   const notify = useCallback((message, withLink = true) => {
     clearTimeout(timer.current);
     setToast({ message, withLink, id: Date.now() });
     timer.current = setTimeout(() => setToast(null), 4500);
   }, []);
 
-  const addItem = useCallback((product, payload) => {
-    if (!product || !product.slug) return false;
-    const slug = product.slug;
-    setProductMap((prev) => ({ ...prev, [slug]: product }));
+  const addItem = useCallback((rawProduct, payload) => {
+    if (!rawProduct || !rawProduct.slug) return false;
+    const slug = rawProduct.slug;
+    const product = localizeProduct(rawProduct, locale);
+    setProductMap((prev) => ({ ...prev, [slug]: rawProduct }));
 
     if (isPackFromProduct(product)) {
       const size = Number(payload?.size);
@@ -127,7 +148,14 @@ export default function CartProvider({ children }) {
         if (found) return prev.map((l) => (l === found ? { ...l, qty: Math.min(MAX_CONTAINERS, l.qty + qty) } : l));
         return [...prev, { slug, size, qty }];
       });
-      notify(`Added ${formatNumber(qty, 0)} × ${size} L ${product.name} (${formatNumber(qty * size, 0)} L)`);
+      notify(
+        t('cartProvider.addedPack', {
+          qty: formatNumber(qty, 0),
+          size,
+          name: product.name,
+          liters: formatNumber(qty * size, 0),
+        }),
+      );
       return true;
     }
 
@@ -139,9 +167,14 @@ export default function CartProvider({ children }) {
       if (found) return prev.map((l) => (l === found ? { ...l, qtyKg: Math.min(MAX_WEIGHT_KG, l.qtyKg + qtyKg) } : l));
       return [...prev, { slug, size: null, qtyKg }];
     });
-    notify(`Added ${formatWeight(qtyKg)} ${product.name}`);
+    notify(
+      t('cartProvider.addedWeight', {
+        weight: formatWeight(qtyKg, locale),
+        name: product.name,
+      }),
+    );
     return true;
-  }, [notify]);
+  }, [locale, notify, t]);
 
   const updateLine = useCallback((key, value) => {
     setLines((prev) => prev.map((l) => {
@@ -158,10 +191,17 @@ export default function CartProvider({ children }) {
 
   const removeItem = useCallback((key) => {
     const line = lines.find((l) => lineKey(l.slug, l.size) === key);
-    const prod = line && productMap[line.slug];
+    const prod = line && localizedProductMap[line.slug];
     setLines((prev) => prev.filter((l) => lineKey(l.slug, l.size) !== key));
-    if (prod) notify(`${prod.name}${line.size ? ` (${line.size} L)` : ''} removed from cart`, false);
-  }, [lines, productMap, notify]);
+    if (prod) {
+      notify(
+        line.size
+          ? t('cartProvider.removedWithSize', { name: prod.name, size: line.size })
+          : t('cartProvider.removed', { name: prod.name }),
+        false,
+      );
+    }
+  }, [lines, localizedProductMap, notify, t]);
 
   const clear = useCallback(() => {
     setLines([]);
@@ -173,7 +213,7 @@ export default function CartProvider({ children }) {
     setCountryState(next);
   }, []);
 
-  const items = useMemo(() => resolveItemsWithCatalog(lines, productMap), [lines, productMap]);
+  const items = useMemo(() => resolveItemsWithCatalog(lines, localizedProductMap), [lines, localizedProductMap]);
   const totals = useMemo(() => calcTotals(items, country), [items, country]);
   const count = lines.length;
   const isReady = ready && (lines.length === 0 || catalogLoaded);
@@ -191,8 +231,8 @@ export default function CartProvider({ children }) {
           <div className="st-toast" key={toast.id}>
             <span className="st-toast-icon" aria-hidden="true">✓</span>
             <span className="st-toast-msg">{toast.message}</span>
-            {toast.withLink ? <Link href="/cart" className="st-toast-link">View cart</Link> : null}
-            <button type="button" className="st-toast-close" aria-label="Dismiss" onClick={() => setToast(null)}>×</button>
+            {toast.withLink ? <Link href="/cart" className="st-toast-link">{t('cartProvider.viewCart')}</Link> : null}
+            <button type="button" className="st-toast-close" aria-label={t('cartProvider.dismiss')} onClick={() => setToast(null)}>×</button>
           </div>
         ) : null}
       </div>

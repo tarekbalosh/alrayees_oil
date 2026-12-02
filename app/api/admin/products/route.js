@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { revalidateTag } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { getPrisma } from '../../../../lib/db/prisma.js';
 import { getAllProductsForAdmin, mapProductRow, deriveStockStatus, PRODUCTS_CACHE_TAG } from '../../../../lib/products.js';
 import { requireAdmin } from '../../../../lib/adminAuth.js';
@@ -149,6 +149,10 @@ export async function POST(request) {
     });
 
     revalidateTag(PRODUCTS_CACHE_TAG, 'max');
+    revalidatePath('/products');
+    revalidatePath('/ar/products');
+    revalidatePath(`/products/${created.slug}`);
+    revalidatePath(`/ar/products/${created.slug}`);
     return NextResponse.json({ ok: true, product: mapProductRow(created) }, { status: 201 });
   } catch (err) {
     const code = err?.code;

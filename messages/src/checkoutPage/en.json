@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Checkout | Al Rayees SDN BHD",
+    "description": "Complete your order securely online with Fiuu at Al Rayees SDN BHD."
+  },
+  "hero": {
+    "title": "Checkout",
+    "subtitle": "Secure online checkout powered by Fiuu.",
+    "crumbCart": "Cart",
+    "crumbCheckout": "Checkout"
+  }
+}

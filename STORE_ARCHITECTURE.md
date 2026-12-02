@@ -21,3 +21,28 @@
 
 ## Out of scope / demo only
 No payment gateway, database or accounts. Orders are stored in the browser only.
+
+## Localisation
+Product content in PostgreSQL (`Product.details` JSON column) supports per-locale overrides under `details.i18n.<locale>`, e.g. `details.i18n.ar`:
+
+```json
+{
+  "i18n": {
+    "ar": {
+      "name": "زيت فول الصويا",
+      "description": "...",
+      "scientific": "Glycine max — مكرر / خام",
+      "specs": [{ "label": "الأحماض الدهنية الحرة (FFA)", "value": "≤ 0.1%" }],
+      "applications": ["الطهي"],
+      "packaging": ["صهاريج سائبة"],
+      "certification": "معتمد وفق معيار ISO 9001",
+      "imageAlt": "زيت فول الصويا في عبوة"
+    }
+  }
+}
+```
+
+- `mapProductRow` (`lib/productsDb.js`) exposes `i18n: details.i18n || {}` on every product object.
+- `localizeProduct(product, locale)` and `localizeProducts(list, locale)` (`lib/localizeProduct.js`) overlay Arabic fields in priority order: `product.i18n.ar` (DB) → `data/productsAr.js[slug]` (static catalogue) → English field fallback. For `en` (or any non-`ar` locale), the product is returned unchanged.
+- Storefront UI strings live in `messages/src/{store,shopPage,productPage,cartPage,checkoutPage,confirmationPage}/{en,ar}.json`.
+

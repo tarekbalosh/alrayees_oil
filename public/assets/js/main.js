@@ -1,3 +1,11 @@
+/* i18n helper: reads the "forms" strings from the #i18n-shell blob rendered by RootShell */
+function __t(key, fallback) {
+  try {
+    const d = JSON.parse(document.getElementById('i18n-shell').textContent);
+    return (d.forms && d.forms[key]) || fallback;
+  } catch (e) { return fallback; }
+}
+
 /**
  * AL RAYEES SDN BHD — Main JavaScript
  * Handles: Navigation, scroll effects, reveal animations, shared utilities
@@ -121,9 +129,9 @@ document.getElementById('back-to-top')?.addEventListener('click', () => {
 
 /* ── Active Nav Link ────────────────────────────────── */
 (function setActiveNavLink() {
-  const path = window.location.pathname.split('/').pop() || '';
+  const path = (window.location.pathname.replace(/^\/ar(?=\/|$)/, '') || '/').split('/').pop() || '';
   document.querySelectorAll('.nav-link, #nav-mobile a').forEach(link => {
-    const href = (link.getAttribute('href') || '').split('/').pop();
+    const href = (link.getAttribute('href') || '').replace(/^\/ar(?=\/|$)/, '').split('#')[0].split('/').pop();
     if (href === path || (path === '' && href === '')) {
       link.classList.add('active');
     }
@@ -247,7 +255,7 @@ if (contactForm) {
     if (valid) {
       const btn = contactForm.querySelector('.form-submit-btn');
       const success = document.getElementById('form-success');
-      btn.textContent = 'Sending...';
+      btn.textContent = __t('sending', 'Sending...');
       btn.disabled = true;
       
       const firstName = document.getElementById('first-name').value;
@@ -276,12 +284,12 @@ ${message}`;
 
       setTimeout(() => {
         contactForm.reset();
-        btn.textContent = 'Message Sent ✓';
+        btn.textContent = __t('sent', 'Message Sent ✓');
         btn.style.background = 'linear-gradient(135deg,#2d7a4a,#4caf70)';
         btn.style.color = '#fff';
         if (success) success.classList.add('visible');
         setTimeout(() => {
-          btn.textContent = 'Send Enquiry';
+          btn.textContent = __t('send', 'Send Enquiry');
           btn.disabled = false;
           btn.style.background = '';
           btn.style.color = '';
@@ -337,7 +345,17 @@ window.addEventListener('pageshow', () => {
 /* ── Register Service Worker ────────────────────────── */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(err => {
+    const isLocalhost =
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1' ||
+      location.hostname === '[::1]';
+    if (isLocalhost) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((reg) => reg.unregister());
+      }).catch(() => {});
+      return;
+    }
+    navigator.serviceWorker.register('/sw.js').catch(err => {
       console.warn('[PWA] SW registration failed:', err);
     });
   });
@@ -347,7 +365,7 @@ if ('serviceWorker' in navigator) {
 (function bottomNav() {
   const nav = document.getElementById('bottom-nav');
   if (!nav) return;
-  const page = (location.pathname.split('/').pop() || 'index');
+  const page = ((location.pathname.replace(/^\/ar(?=\/|$)/, '') || '/').split('/').pop() || 'index');
   const productPages = ['vegetable-oils', 'grains-foodstuffs', 'agricultural-inputs', 'products', 'cart', 'checkout', 'order-confirmation'];
 
   // Highlight the tab that matches the current page

@@ -1,0 +1,33 @@
+{
+  "tabsLabel": "Legal policies",
+  "refund": {
+    "meta": {
+      "title": "Refund & Return Policy | Al Rayees SDN BHD",
+      "description": "Refund, return, inspection, and order cancellation policy for wholesale vegetable oils, grains, foodstuffs, agricultural inputs, and metal scrap supplied by Al Rayees SDN BHD (Malaysia).",
+      "ogDescription": "Inspection, damage reporting, cancellation, and refund terms for B2B and export orders placed with Al Rayees SDN BHD.",
+      "tab": "Refund & Return Policy"
+    },
+    "heroTitle": "Refund & Return Policy",
+    "heroSubtitle": "Clear inspection, cancellation, return, and refund procedures for wholesale and export orders."
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms & Conditions | Al Rayees SDN BHD",
+      "description": "Terms and Conditions governing wholesale and export orders, pricing currency, Fiuu online payments, shipping, customs duties, and Malaysian governing law for Al Rayees SDN BHD.",
+      "ogDescription": "Commercial terms, payment conditions via Fiuu, export shipping, and governing law for Al Rayees SDN BHD.",
+      "tab": "Terms & Conditions"
+    },
+    "heroTitle": "Terms & Conditions",
+    "heroSubtitle": "Commercial terms governing orders, pricing, Fiuu payments, and export delivery."
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy | Al Rayees SDN BHD",
+      "description": "Privacy Policy of Al Rayees SDN BHD in compliance with the Personal Data Protection Act 2010 (PDPA 2010) of Malaysia. Learn how we collect, use, protect, and disclose personal data.",
+      "ogDescription": "Personal data protection notice under Malaysia PDPA 2010 covering checkout, Fiuu payments, logistics, cloud hosting, and user rights.",
+      "tab": "Privacy Policy"
+    },
+    "heroTitle": "Privacy Policy",
+    "heroSubtitle": "Personal Data Protection Act 2010 (PDPA Malaysia) privacy notice and data security practices."
+  }
+}

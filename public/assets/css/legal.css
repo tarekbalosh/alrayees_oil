@@ -117,8 +117,8 @@
 }
 
 .lg-doc[dir="rtl"] {
-  font-family: 'Segoe UI', Tahoma, 'Helvetica Neue', Arial, sans-serif;
-  text-align: right;
+  font-family: var(--font-body);
+  text-align: start;
 }
 
 /* Document metadata strip */

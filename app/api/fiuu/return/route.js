@@ -20,10 +20,16 @@ async function handleReturn(request) {
         ? payload.order.trim()
         : '';
 
+  const rawLang =
+    url.searchParams.get('lang') ||
+    (typeof payload.lang === 'string' ? payload.lang.trim() : '');
+  const lang = rawLang === 'ar' ? 'ar' : 'en';
+
   const safeOrderId = ORDER_ID_RE.test(rawOrderId) ? rawOrderId : '';
+  const basePath = lang === 'ar' ? '/ar/order-confirmation' : '/order-confirmation';
   const dest = safeOrderId
-    ? `${origin}/order-confirmation?order=${encodeURIComponent(safeOrderId)}`
-    : `${origin}/order-confirmation`;
+    ? `${origin}${basePath}?order=${encodeURIComponent(safeOrderId)}`
+    : `${origin}${basePath}`;
 
   return Response.redirect(dest, 303);
 }

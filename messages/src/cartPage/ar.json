@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "سلة التسوق | Al Rayees SDN BHD",
+    "description": "راجع المنتجات في سلة التسوق وتابع إلى إتمام الطلب مع Al Rayees SDN BHD."
+  },
+  "hero": {
+    "title": "سلة التسوق",
+    "crumbProducts": "المنتجات",
+    "crumbCart": "السلة"
+  }
+}

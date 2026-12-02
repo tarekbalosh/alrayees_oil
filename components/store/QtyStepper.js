@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   MAX_CONTAINERS, MAX_WEIGHT_KG, KG_PER_MT,
   isPackFromProduct, mtToKg, kgToMt,
 } from '../../lib/storeClient.js';
 
-export default function QtyStepper({ product, value, onChange, label = 'Quantity' }) {
+export default function QtyStepper({ product, value, onChange, label }) {
+  const t = useTranslations('store');
+  const effectiveLabel = label ?? t('qtyStepper.defaultLabel');
   const pack = isPackFromProduct(product);
   const [unit, setUnit] = useState('MT');
 
@@ -49,23 +52,25 @@ export default function QtyStepper({ product, value, onChange, label = 'Quantity
 
   return (
     <div className="st-qty-wrap">
-      <div className="st-qty" role="group" aria-label={label}>
-        <button type="button" aria-label="Decrease quantity" disabled={value <= min} onClick={() => nudge(-step)}>−</button>
+      <div className="st-qty" role="group" aria-label={effectiveLabel}>
+        <button type="button" aria-label={t('qtyStepper.decrease')} disabled={value <= min} onClick={() => nudge(-step)}>−</button>
         <input
           type="text"
+          dir="ltr"
+          className="ltr"
           inputMode={!pack && unit === 'MT' ? 'decimal' : 'numeric'}
-          aria-label={label}
+          aria-label={effectiveLabel}
           value={text}
           onChange={(e) => setText(clean(e.target.value))}
           onBlur={commit}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); } }}
         />
-        <button type="button" aria-label="Increase quantity" disabled={value >= max} onClick={() => nudge(step)}>+</button>
+        <button type="button" aria-label={t('qtyStepper.increase')} disabled={value >= max} onClick={() => nudge(step)}>+</button>
       </div>
       {!pack ? (
-        <div className="st-unit-toggle" role="group" aria-label="Weight unit">
-          <button type="button" aria-pressed={unit === 'MT'} className={unit === 'MT' ? 'is-active' : ''} onClick={() => setUnit('MT')}>MT</button>
-          <button type="button" aria-pressed={unit === 'kg'} className={unit === 'kg' ? 'is-active' : ''} onClick={() => setUnit('kg')}>kg</button>
+        <div className="st-unit-toggle" role="group" aria-label={t('qtyStepper.weightUnitAria')}>
+          <button type="button" aria-pressed={unit === 'MT'} className={unit === 'MT' ? 'is-active' : ''} onClick={() => setUnit('MT')}>{t('units.MT')}</button>
+          <button type="button" aria-pressed={unit === 'kg'} className={unit === 'kg' ? 'is-active' : ''} onClick={() => setUnit('kg')}>{t('units.kg')}</button>
         </div>
       ) : null}
     </div>

@@ -57,7 +57,7 @@
 }
 .page-hero-deco {
   position: absolute;
-  right: 0; top: 0; bottom: 0;
+  inset-inline-end: 0; top: 0; bottom: 0;
   width: 40%;
   background: linear-gradient(90deg, transparent, rgba(232,163,23,0.04));
   pointer-events: none;
@@ -110,7 +110,7 @@
 .hero-sweep {
   position: absolute;
   top: -10%; bottom: -10%;
-  left: 0;
+  inset-inline-start: 0;
   width: 34%;
   background: linear-gradient(105deg, transparent 8%, rgba(255,255,255,0.32) 50%, transparent 92%);
   animation: heroSweep 10s ease-in-out infinite;
@@ -134,7 +134,7 @@
   animation-delay: var(--delay, 0s);
 }
 .fx-glide {
-  left: -80px;
+  inset-inline-start: -80px;
   animation: fxGlide var(--dur, 36s) linear infinite;
   animation-delay: var(--delay, 0s);
   opacity: 0.65;
@@ -365,7 +365,7 @@
 .product-tag {
   position: absolute;
   top: 0.85rem;
-  left: 0.85rem;
+  inset-inline-start: 0.85rem;
   z-index: 2;
   padding: 0.3rem 0.78rem;
   background-color: var(--gold-400);
@@ -382,7 +382,7 @@
 .product-export-badge {
   position: absolute;
   top: 0.85rem;
-  right: 0.85rem;
+  inset-inline-end: 0.85rem;
   z-index: 2;
   padding: 0.3rem 0.78rem;
   background-color: rgba(10, 36, 25, 0.9);
@@ -500,7 +500,7 @@
   background: linear-gradient(90deg, rgba(232, 163, 23, 0.11) 0%, rgba(255, 248, 224, 0.65) 100%);
   border-radius: var(--radius-md);
   border: 1px solid rgba(232, 163, 23, 0.24);
-  border-left: 3px solid var(--gold-500);
+  border-inline-start: 3px solid var(--gold-500);
   font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--gold-900);
@@ -975,7 +975,7 @@
 /* Toast styles (shared with CartProvider on category pages) */
 .st-toast-region {
   position: fixed;
-  right: var(--space-4);
+  inset-inline-end: var(--space-4);
   bottom: var(--space-6);
   z-index: calc(var(--z-modal) + 40);
   pointer-events: none;
@@ -990,7 +990,7 @@
   padding: 0.85rem 1.05rem;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xl);
-  border-left: 4px solid var(--gold-400);
+  border-inline-start: 4px solid var(--gold-400);
   max-width: min(92vw, 430px);
   font-size: 0.875rem;
   animation: qaSlideIn 260ms var(--ease-out);
@@ -1018,7 +1018,7 @@
   }
   .st-toast-region {
     bottom: calc(var(--space-6) + 64px);
-    left: var(--space-4);
+    inset-inline-start: var(--space-4);
   }
 }
 @media (prefers-reduced-motion: reduce) {

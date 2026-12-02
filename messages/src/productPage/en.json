@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "titleTemplate": "{name} | Al Rayees SDN BHD",
+    "notFoundTitle": "Product not found | Al Rayees SDN BHD"
+  },
+  "crumbs": {
+    "products": "Products"
+  },
+  "sections": {
+    "specifications": "Specifications",
+    "applications": "Applications",
+    "packaging": "Packaging",
+    "relatedProducts": "Related products"
+  },
+  "quoteNote": "Need custom bulk terms or container specifications? <link>Request an official quote</link>.",
+  "notFound": {
+    "title": "Product not found",
+    "description": "The product you are looking for does not exist or is no longer available.",
+    "backToStore": "Back to the store"
+  }
+}

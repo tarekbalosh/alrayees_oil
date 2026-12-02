@@ -1,3 +1,4 @@
+import { getLocale, getTranslations } from 'next-intl/server';
 import Hero from '../store/Hero';
 import LegalLangView from './LegalLangView';
 import {
@@ -31,7 +32,7 @@ export function LegalContactCard({ lang = 'en', emailField = 'email', includeDpo
         </div>
         <div>
           <dt>رقم تسجيل الشركة (SSM)</dt>
-          <dd><LegalValue field="ssmNumber" label="SSM Registration Number" /></dd>
+          <dd><span dir="ltr"><LegalValue field="ssmNumber" label="SSM Registration Number" /></span></dd>
         </div>
         {includeDpo ? (
           <div>
@@ -45,7 +46,7 @@ export function LegalContactCard({ lang = 'en', emailField = 'email', includeDpo
             {emailValue.startsWith('[TODO:') ? (
               <span className="lg-todo-pill">{emailValue}</span>
             ) : (
-              <a href={`mailto:${emailValue}`}>{emailValue}</a>
+              <a href={`mailto:${emailValue}`} dir="ltr">{emailValue}</a>
             )}
           </dd>
         </div>
@@ -71,7 +72,7 @@ export function LegalContactCard({ lang = 'en', emailField = 'email', includeDpo
         </div>
         <div className="lg-span-full">
           <dt>العنوان المسجّل</dt>
-          <dd><LegalValue field="address" label="Registered Address" /></dd>
+          <dd><span dir="ltr"><LegalValue field="address" label="Registered Address" /></span></dd>
         </div>
         <div className="lg-span-full">
           <dt>ساعات العمل</dt>
@@ -145,8 +146,8 @@ export function LegalMetaBar({ lang = 'en' }) {
     return (
       <div className="lg-meta">
         <span><strong>آخر تحديث:</strong> {LEGAL_LAST_UPDATED.ar}</span>
-        <span><strong>رقم الإصدار:</strong> <code className="st-mono">{LEGAL_POLICIES_VERSION}</code></span>
-        <span><strong>الجهة:</strong> <LegalValue field="companyName" label="Company Name" /> (SSM: <LegalValue field="ssmNumber" label="SSM" />)</span>
+        <span><strong>رقم الإصدار:</strong> <code className="st-mono" dir="ltr">{LEGAL_POLICIES_VERSION}</code></span>
+        <span><strong>الجهة:</strong> <LegalValue field="companyName" label="Company Name" /> (<span dir="ltr">SSM: <LegalValue field="ssmNumber" label="SSM" /></span>)</span>
       </div>
     );
   }
@@ -159,17 +160,24 @@ export function LegalMetaBar({ lang = 'en' }) {
   );
 }
 
-export default function LegalShell({ title, subtitle, crumbLabel, activeHref, enContent, arContent }) {
+export default async function LegalShell({ pageKey, title, subtitle, crumbLabel, activeHref, content, enContent, arContent }) {
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: 'legal' });
   const report = assertLegalConfigReady(COMPANY_LEGAL_CONFIG);
   const showDevTodoAlert = process.env.NODE_ENV !== 'production' && !report.ok;
+
+  const resolvedTitle = title ?? t(`${pageKey}.heroTitle`);
+  const resolvedSubtitle = subtitle ?? t(`${pageKey}.heroSubtitle`);
+  const resolvedCrumb = crumbLabel ?? t(`${pageKey}.meta.tab`);
+  const resolvedContent = content ?? (locale === 'ar' ? arContent : enContent);
 
   return (
     <main id="main-content">
       <Hero
         compact
-        title={title}
-        subtitle={subtitle}
-        crumbs={[{ label: crumbLabel }]}
+        title={resolvedTitle}
+        subtitle={resolvedSubtitle}
+        crumbs={[{ label: resolvedCrumb }]}
       />
       <section className="lg-section">
         <div className="container">
@@ -182,11 +190,9 @@ export default function LegalShell({ title, subtitle, crumbLabel, activeHref, en
               </div>
             ) : null}
 
-            <LegalLangView
-              activeHref={activeHref}
-              enContent={enContent}
-              arContent={arContent}
-            />
+            <LegalLangView activeHref={activeHref}>
+              {resolvedContent}
+            </LegalLangView>
           </div>
         </div>
       </section>

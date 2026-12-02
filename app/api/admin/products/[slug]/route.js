@@ -1,11 +1,22 @@
 import { NextResponse } from 'next/server';
-import { revalidateTag } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { getPrisma } from '../../../../../lib/db/prisma.js';
 import { mapProductRow, deriveStockStatus, PRODUCTS_CACHE_TAG } from '../../../../../lib/products.js';
 import { requireAdmin } from '../../../../../lib/adminAuth.js';
+import { deletePreviousProductImage } from '../../../../../lib/productImageUpload.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+function revalidateStorefrontProduct(slug) {
+  revalidateTag(PRODUCTS_CACHE_TAG, 'max');
+  revalidatePath('/products');
+  revalidatePath('/ar/products');
+  if (slug) {
+    revalidatePath(`/products/${slug}`);
+    revalidatePath(`/ar/products/${slug}`);
+  }
+}
 
 export async function PATCH(request, { params }) {
   const denied = await requireAdmin(request);
@@ -71,8 +82,12 @@ export async function PATCH(request, { params }) {
       };
     }
 
+    const previousImage = existing.image_path;
     const updated = await prisma.product.update({ where: { slug }, data });
-    revalidateTag(PRODUCTS_CACHE_TAG, 'max');
+    if (body.image !== undefined && previousImage && previousImage !== updated.image_path) {
+      await deletePreviousProductImage(previousImage);
+    }
+    revalidateStorefrontProduct(slug);
     return NextResponse.json({ ok: true, product: mapProductRow(updated) });
   } catch (err) {
     console.error('[API:admin/products PATCH] Error:', err?.message || 'Error');
@@ -86,8 +101,15 @@ export async function DELETE(request, { params }) {
   try {
     const { slug } = await params;
     const prisma = getPrisma();
+    const existing = await prisma.product.findUnique({
+      where: { slug },
+      select: { image_path: true },
+    });
     await prisma.product.delete({ where: { slug } });
-    revalidateTag(PRODUCTS_CACHE_TAG, 'max');
+    if (existing?.image_path) {
+      await deletePreviousProductImage(existing.image_path);
+    }
+    revalidateStorefrontProduct(slug);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('[API:admin/products DELETE] Error:', err?.message || 'Error');

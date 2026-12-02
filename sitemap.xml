@@ -1,33 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.alrayeesmy.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.alrayeesmy.com/about.html</loc>
+    <loc>https://www.alrayeesmy.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.alrayeesmy.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.alrayeesmy.com/vegetable-oils.html</loc>
+    <loc>https://www.alrayeesmy.com/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.alrayeesmy.com/grains-foodstuffs.html</loc>
+    <loc>https://www.alrayeesmy.com/vegetable-oils</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/vegetable-oils"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/vegetable-oils"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/vegetable-oils"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.alrayeesmy.com/agricultural-inputs.html</loc>
+    <loc>https://www.alrayeesmy.com/ar/vegetable-oils</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/vegetable-oils"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/vegetable-oils"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/vegetable-oils"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://www.alrayeesmy.com/contact.html</loc>
+    <loc>https://www.alrayeesmy.com/grains-foodstuffs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/grains-foodstuffs"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/grains-foodstuffs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/grains-foodstuffs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.alrayeesmy.com/ar/grains-foodstuffs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/grains-foodstuffs"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/grains-foodstuffs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/grains-foodstuffs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.alrayeesmy.com/agricultural-inputs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/agricultural-inputs"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/agricultural-inputs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/agricultural-inputs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.alrayeesmy.com/ar/agricultural-inputs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/agricultural-inputs"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/agricultural-inputs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/agricultural-inputs"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.alrayeesmy.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.alrayeesmy.com/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.alrayeesmy.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.alrayeesmy.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.alrayeesmy.com/contact"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -9,7 +9,7 @@
    ============================================================ */
 'use strict';
 
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v7';
 const STATIC_CACHE  = `alrayees-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `alrayees-runtime-${CACHE_VERSION}`;
 const FONT_CACHE    = `alrayees-fonts-${CACHE_VERSION}`;
@@ -18,18 +18,18 @@ const OFFLINE_URL   = './offline.html';
 /* App shell — must all exist or install fails, so keep it to essentials. */
 const PRECACHE_URLS = [
   './',
-  './index.html',
-  './about.html',
-  './vegetable-oils.html',
-  './grains-foodstuffs.html',
-  './agricultural-inputs.html',
-  './contact.html',
+  './about',
+  './vegetable-oils',
+  './grains-foodstuffs',
+  './agricultural-inputs',
+  './contact',
   './offline.html',
   './manifest.json',
   './assets/css/variables.css',
   './assets/css/reset.css',
   './assets/css/nav-footer.css',
   './assets/css/home.css',
+  './assets/css/payment.css?v=5',
   './assets/css/products.css',
   './assets/css/contact.css',
   './assets/css/about.css',
@@ -73,6 +73,28 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Never intercept local dev server traffic
+  if (
+    self.location.hostname === 'localhost' ||
+    self.location.hostname === '127.0.0.1' ||
+    self.location.hostname === '[::1]'
+  ) {
+    return;
+  }
+
+  // Never cache Next.js runtime/chunks, RSC payloads, admin pages, or live API endpoints
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/_next/') ||
+      url.pathname.startsWith('/admin') ||
+      url.pathname.startsWith('/api/') ||
+      url.pathname.startsWith('/assets/css/admin.css') ||
+      request.headers.get('RSC') === '1' ||
+      url.searchParams.has('_rsc'))
+  ) {
+    return;
+  }
 
   // 1) Page navigations → network-first, then cache, then offline page
   if (request.mode === 'navigate') {

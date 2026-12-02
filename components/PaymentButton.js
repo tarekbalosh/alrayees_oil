@@ -1,3 +1,6 @@
+import { getTranslations } from 'next-intl/server';
+import { Link } from '../i18n/navigation';
+
 const CheckIcon = () => (
   <svg
     viewBox="0 0 24 24"
@@ -14,11 +17,12 @@ const CheckIcon = () => (
   </svg>
 );
 
-export default function PaymentButton() {
+export default async function PaymentButton() {
+  const t = await getTranslations('home');
   return (
-    <a href="/products" className="btn-payment">
+    <Link href="/products" className="btn-payment">
       <CheckIcon />
-      <span>Shop &amp; Pay Securely (MYR)</span>
-    </a>
+      <span>{t('payment.button')}</span>
+    </Link>
   );
 }

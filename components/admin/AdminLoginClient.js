@@ -1,8 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 
 function EyeIcon({ visible }) {
   if (visible) {
@@ -24,15 +23,33 @@ function EyeIcon({ visible }) {
 }
 
 export default function AdminLoginClient() {
-  const router = useRouter();
+  const inputRef = useRef(null);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  // Sync any pre-hydration typed text or browser password-manager autofill value on mount.
+  useEffect(() => {
+    if (inputRef.current && inputRef.current.value) {
+      setPassword(inputRef.current.value);
+    }
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!password || submitting) return;
+    if (submitting) return;
+
+    const livePassword = password || inputRef.current?.value || '';
+    if (!livePassword) {
+      setError('Please enter the admin password.');
+      inputRef.current?.focus();
+      return;
+    }
+    if (livePassword !== password) {
+      setPassword(livePassword);
+    }
+
     setSubmitting(true);
     setError('');
 
@@ -43,16 +60,15 @@ export default function AdminLoginClient() {
           'content-type': 'application/json',
           'x-admin-csrf': '1',
         },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password: livePassword }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         setError(data.error || 'Sign in failed.');
         setSubmitting(false);
         return;
       }
-      router.replace('/admin');
-      router.refresh();
+      window.location.href = '/admin';
     } catch {
       setError('Unable to reach the server. Please try again.');
       setSubmitting(false);
@@ -80,23 +96,36 @@ export default function AdminLoginClient() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <form
+          id="adm-login-form"
+          method="post"
+          onSubmit={handleSubmit}
+          noValidate
+          style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+        >
           <div className="adm-field">
             <label htmlFor="adm-pass">Admin Password</label>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
               <input
+                ref={inputRef}
                 id="adm-pass"
+                name="password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 required
                 className="adm-input"
                 style={{ paddingRight: '2.6rem' }}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (error) setError('');
+                }}
+                onInput={(e) => setPassword(e.currentTarget.value)}
                 placeholder="Enter admin password"
                 disabled={submitting}
               />
               <button
+                id="adm-pass-toggle"
                 type="button"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 aria-pressed={showPassword}
@@ -119,9 +148,21 @@ export default function AdminLoginClient() {
             </div>
           </div>
 
-          {error ? <p className="adm-err" role="alert">{error}</p> : null}
+          <p
+            id="adm-login-error"
+            className="adm-err"
+            role="alert"
+            style={{ display: error ? 'block' : 'none' }}
+          >
+            {error}
+          </p>
 
-          <button type="submit" className="adm-btn adm-btn--primary" disabled={submitting || !password}>
+          <button
+            id="adm-login-submit"
+            type="submit"
+            className="adm-btn adm-btn--primary"
+            disabled={submitting}
+          >
             {submitting ? 'Signing in…' : 'Sign In'}
           </button>
         </form>

@@ -277,7 +277,7 @@
   margin: 0 0 0.65rem;
   background: linear-gradient(90deg, rgba(232, 163, 23, 0.11) 0%, rgba(255, 248, 224, 0.65) 100%);
   border: 1px solid rgba(232, 163, 23, 0.24);
-  border-left: 3px solid var(--gold-500);
+  border-inline-start: 3px solid var(--gold-500);
   border-radius: var(--radius-md);
   color: var(--gold-900);
   font-weight: 500;
@@ -716,7 +716,7 @@
 }
 
 .st-line-total {
-  text-align: right;
+  text-align: end;
   font-family: var(--font-display);
 }
 
@@ -962,7 +962,7 @@
   width: 32px;
   height: 1px;
   background: var(--color-border, rgba(10, 36, 25, .25));
-  margin-left: var(--space-2);
+  margin-inline-start: var(--space-2);
 }
 
 /* Review / confirmation */
@@ -1010,7 +1010,7 @@
 /* Toast */
 .st-toast-region {
   position: fixed;
-  right: var(--space-4);
+  inset-inline-end: var(--space-4);
   bottom: var(--space-6);
   z-index: var(--z-toast);
   pointer-events: none;
@@ -1026,7 +1026,7 @@
   padding: 0.8rem 1rem;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xl);
-  border-left: 4px solid var(--gold-400);
+  border-inline-start: 4px solid var(--gold-400);
   max-width: min(92vw, 420px);
   font-size: var(--text-sm);
   animation: st-toast-in .35s var(--ease-out);
@@ -1147,7 +1147,7 @@
 
   .st-toast-region {
     bottom: calc(var(--space-6) + 64px);
-    left: var(--space-4);
+    inset-inline-start: var(--space-4);
   }
 
   .st-hero {

@@ -1,9 +1,12 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+import { Link } from '../../i18n/navigation';
 import { useCategoryCatalog, CartIconSvg } from './CategoryCatalogContext';
 import { formatMoney, isPackFromProduct } from '../../lib/storeClient.js';
 
 export default function CategoryCardFooter({ slug, certification }) {
+  const t = useTranslations('categoryCatalog');
   const { productsBySlug, addedSlugs, openPicker } = useCategoryCatalog();
   const product = productsBySlug[slug] || null;
   const hasPrice = Boolean(product && Number.isFinite(Number(product.price)) && Number(product.price) > 0);
@@ -26,7 +29,7 @@ export default function CategoryCardFooter({ slug, certification }) {
                   : 'product-stock-pill--in'
             }`}
           >
-            {outOfStock ? 'Out of Stock' : lowStock ? 'Low Stock' : 'In Stock'}
+            {outOfStock ? t('outOfStock') : lowStock ? t('lowStock') : t('inStock')}
           </span>
         ) : null}
       </div>
@@ -34,9 +37,9 @@ export default function CategoryCardFooter({ slug, certification }) {
       {hasPrice ? (
         <div className="product-price-row">
           <div className="product-price-value">
-            {isPack ? <span className="product-price-prefix">From</span> : null}
-            <strong>{formatMoney(product.price)}</strong>
-            <span className="product-price-unit">/ {isPack ? 'L' : 'MT'}</span>
+            {isPack ? <span className="product-price-prefix">{t('from')}</span> : null}
+            <strong dir="ltr">{formatMoney(product.price)}</strong>
+            <span className="product-price-unit">/ {isPack ? t('unitL') : t('unitMT')}</span>
           </div>
         </div>
       ) : null}
@@ -48,27 +51,27 @@ export default function CategoryCardFooter({ slug, certification }) {
             className={`product-cta-btn${isAdded ? ' is-added' : ''}`}
             disabled={outOfStock}
             onClick={() => openPicker(slug)}
-            aria-label={outOfStock ? `${product.name} is out of stock` : `Add ${product.name} to cart`}
+            aria-label={outOfStock ? t('ariaOutOfStock', { name: product.name }) : t('ariaAddToCart', { name: product.name })}
           >
             {isAdded ? (
-              <span>Added ✓</span>
+              <span>{t('added')}</span>
             ) : outOfStock ? (
-              <span>Out of Stock</span>
+              <span>{t('outOfStock')}</span>
             ) : (
               <>
                 <CartIconSvg size={18} />
-                <span>Add to Cart</span>
+                <span>{t('addToCart')}</span>
               </>
             )}
           </button>
-          <a href={`/contact?product=${slug}`} className="product-enquire-link">
-            Enquire / Request a quote
-          </a>
+          <Link href={`/contact?product=${slug}`} className="product-enquire-link">
+            {t('enquireQuote')}
+          </Link>
         </>
       ) : (
-        <a href={`/contact?product=${slug}`} className="product-cta-btn">
-          Enquire
-        </a>
+        <Link href={`/contact?product=${slug}`} className="product-cta-btn">
+          {t('enquire')}
+        </Link>
       )}
     </div>
   );

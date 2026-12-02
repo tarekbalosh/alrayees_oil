@@ -190,7 +190,7 @@ svg { display: block; }
 
 /* ── Text Utilities ── */
 .text-center { text-align: center; }
-.text-right  { text-align: right; }
+.text-right  { text-align: end; }
 .text-gold   { color: var(--color-accent); }
 .text-navy   { color: var(--color-primary); }
 .text-white  { color: var(--white); }

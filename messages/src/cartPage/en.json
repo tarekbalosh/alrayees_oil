@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "title": "Your Cart | Al Rayees SDN BHD",
+    "description": "Review items in your shopping cart and proceed to checkout with Al Rayees SDN BHD."
+  },
+  "hero": {
+    "title": "Your Cart",
+    "crumbProducts": "Products",
+    "crumbCart": "Cart"
+  }
+}

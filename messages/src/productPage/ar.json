@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "titleTemplate": "{name} | Al Rayees SDN BHD",
+    "notFoundTitle": "المنتج غير موجود | Al Rayees SDN BHD"
+  },
+  "crumbs": {
+    "products": "المنتجات"
+  },
+  "sections": {
+    "specifications": "المواصفات الفنية",
+    "applications": "الاستخدامات والتطبيقات",
+    "packaging": "خيارات التعبئة والتغليف",
+    "relatedProducts": "منتجات ذات صلة"
+  },
+  "quoteNote": "هل تحتاج إلى شروط توريد بالجملة أو مواصفات حاويات مخصصة؟ <link>اطلب عرض سعر رسمي</link>.",
+  "notFound": {
+    "title": "المنتج غير موجود",
+    "description": "المنتج الذي تبحث عنه غير موجود أو لم يعد متوفراً.",
+    "backToStore": "العودة إلى المتجر"
+  }
+}

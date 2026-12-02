@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Payment Status | Al Rayees SDN BHD",
+    "description": "Payment verification status for your Al Rayees SDN BHD order."
+  },
+  "heading": "Payment Verification",
+  "body": "Payment status is verified exclusively against our server. Please check your order confirmation page for the confirmed status of your payment.",
+  "checkOrder": "Check Order Status",
+  "returnToStore": "Return to Store"
+}

@@ -1,0 +1,1364 @@
+{
+  "about": {
+    "meta": {
+      "title": "About Us | Al Rayees SDN BHD — International Commodity Trading Company",
+      "description": "Learn about Al Rayees SDN BHD, a Malaysia-based international trading company specializing in vegetable oils, grains, foodstuffs, agricultural inputs, and industrial commodities. Our vision, mission, and CEO's message.",
+      "keywords": "About Al Rayees, Malaysia trading company, international commodity trading, vegetable oils, grains, foodstuffs, agricultural inputs, vision mission, CEO message",
+      "ogTitle": "About Us | Al Rayees SDN BHD",
+      "ogDescription": "A Malaysia-based international trading company specializing in agricultural commodities, vegetable oils, grains, and industrial commodities."
+    },
+    "loader": {
+      "aria": "Loading",
+      "logoAlt": "Al Rayees SDN BHD",
+      "text": "Al Rayees — About Us"
+    },
+    "hero": {
+      "breadcrumbAria": "Breadcrumb",
+      "home": "Home",
+      "current": "About Us",
+      "title": "About Us",
+      "subtitle": "A Malaysia-based international trading company connecting the world's producers and consumers through reliable, ethical, and value-driven trade."
+    },
+    "why": {
+      "label": "Who We Are",
+      "heading": "Why Choose Us",
+      "p1": "<b>AL RAYEES SDN BHD</b> is a Malaysia-based international trading company specializing in the sourcing, marketing, and distribution of agricultural commodities, vegetable oils, grains, foodstuffs, agricultural inputs, and industrial commodities. Established with a commitment to excellence, integrity, and long-term business relationships, we serve customers and partners across regional and international markets by delivering reliable products that meet recognized quality standards.",
+      "p2": "Our diverse product portfolio includes vegetable oils such as soybean oil, palm oil, sunflower oil, corn oil, canola oil, and olive oil; grains and foodstuffs including rice, wheat, beans, peas, lentils, tea, coffee, sugar, and salt; agricultural inputs such as fertilizers, herbicides, insecticides, and fungicides; as well as industrial commodities including natural fibers and industrial crops. Through an extensive network of trusted suppliers and strategic partners, we ensure consistent quality, competitive pricing, and dependable supply chain solutions.",
+      "p3": "At AL RAYEES SDN BHD, we believe that sustainable growth is built on trust, transparency, and operational excellence. Our team is dedicated to understanding the unique requirements of every client and providing tailored trading solutions that create mutual value.",
+      "p4": "By combining market expertise, global sourcing capabilities, and a customer-focused approach, we continue to strengthen our position as a reliable trading partner for businesses worldwide."
+    },
+    "vm": {
+      "visionTitle": "Our Vision",
+      "visionText": "To become a leading international trading company recognized for professionalism, quality, and innovation in global commodity markets.",
+      "missionTitle": "Our Mission",
+      "missionText": "To connect producers and consumers through efficient, ethical, and value-driven trade while contributing to the development of sustainable and resilient supply chains across the world."
+    },
+    "ceo": {
+      "label": "Leadership",
+      "heading": "CEO Message",
+      "portraitAlt": "Husam-Aldin Alyousef, Chief Executive Officer of Al Rayees SDN BHD",
+      "name": "Husam-Aldin Alyousef",
+      "title": "Chief Executive Officer — Al Rayees SDN BHD",
+      "p1": "At Al Rayees SDN BHD, we believe that trade is more than the exchange of goods — it is the bridge that connects civilizations, sustains communities, and drives global progress. Our commitment to quality is not merely a standard; it is the cornerstone of every relationship we build and every transaction we execute. We source only the finest commodities, verified against the most stringent international standards, because our partners deserve nothing less.",
+      "p2": "As an active participant in the international trading of grains, basic foodstuffs, and vegetable oils, we recognize the critical role these essential commodities play in ensuring food security, economic resilience, and the stability of global supply chains. From staple grains that nourish populations to high-quality edible oils and food essentials that support everyday life, our focus remains on delivering trusted products with consistency, efficiency, and uncompromising standards.",
+      "p3": "As we expand our global footprint, we remain steadfast in our mission: to deliver reliable, sustainable, and integrity-driven trading solutions that stand the test of time. Together, we will build supply chains that the world can depend on — strengthening partnerships, connecting markets, and contributing to a more secure and sustainable future.",
+      "cta": "Partner With Us"
+    }
+  },
+  "agriPage": {
+    "meta": {
+      "title": "Agricultural Inputs | Al Rayees SDN BHD — Fertilizers, Herbicides, Fungicides",
+      "description": "Al Rayees SDN BHD supplies chemical fertilizers, organic fertilizers, liming agents, herbicides, insecticides, and fungicides for agricultural markets worldwide.",
+      "keywords": "fertilizers export, herbicides supplier, agricultural chemicals, NPK fertilizer, organic fertilizer Malaysia, insecticides trade, fungicides international",
+      "ogTitle": "Agricultural Inputs | Al Rayees SDN BHD",
+      "ogDescription": "Complete range of agricultural inputs for international markets."
+    },
+    "loader": {
+      "aria": "Loading",
+      "text": "Al Rayees — Agricultural Inputs"
+    },
+    "hero": {
+      "breadcrumbAria": "Breadcrumb",
+      "home": "Home",
+      "current": "Agricultural Inputs",
+      "title": "Agricultural Inputs",
+      "subtitle": "A complete range of crop nutrition and protection products — from chemical and organic fertilizers to advanced crop protection chemicals — for agricultural markets worldwide."
+    },
+    "catalog": {
+      "label": "Product Catalogue",
+      "heading": "Six Agricultural Input Products",
+      "intro": "Supporting global food production with quality fertilizers and crop protection chemicals.",
+      "dividerFertilizers": "🌿 Fertilizers & Soil Amendments",
+      "dividerCropProtection": "🛡️ Crop Protection Chemicals",
+      "exportReady": "✈ Export Ready",
+      "applicationsLabel": "Applications"
+    },
+    "products": {
+      "chemicalFertilizers": {
+        "imgAlt": "Chemical fertilizer granules",
+        "tag": "Fertilizer",
+        "name": "Chemical Fertilizers",
+        "scientific": "NPK / Urea / DAP / MOP / SOP — Various Grades",
+        "desc": "Al Rayees trades a comprehensive range of chemical fertilizers including Urea (46-0-0), DAP (18-46-0), MOP (0-0-60), SOP, and NPK compound fertilizers sourced from Russia, Belarus, China, Saudi Arabia, and Morocco — key global producers.",
+        "spec1Label": "Urea N",
+        "spec1Val": "≥ 46%",
+        "spec2Label": "DAP P₂O₅",
+        "spec2Val": "≥ 46%",
+        "spec3Label": "MOP K₂O",
+        "spec3Val": "≥ 60%",
+        "spec4Label": "Moisture",
+        "spec4Val": "≤ 0.5%",
+        "apps": [
+          "Paddy / Rice",
+          "Palm Oil",
+          "Corn",
+          "Wheat",
+          "Vegetables"
+        ],
+        "packaging": "25kg / 50kg PP Bags | 1MT Jumbo Bags | Bulk Vessels",
+        "cert": "IFA / IFDC Standards"
+      },
+      "organicFertilizers": {
+        "imgAlt": "Organic compost and fertilizer",
+        "tag": "Organic",
+        "name": "Organic Fertilizers",
+        "scientific": "Compost / Vermicompost / Blood & Bone / Seaweed",
+        "desc": "Supporting the global shift towards sustainable agriculture, Al Rayees supplies certified organic fertilizers including composted manure, vermicompost, blood & bone meal, seaweed extracts, and fish-based fertilizers for organic farming operations.",
+        "spec1Label": "Organic Matter",
+        "spec1Val": "≥ 30%",
+        "spec2Label": "N Content",
+        "spec2Val": "2–8%",
+        "spec3Label": "Moisture",
+        "spec3Val": "≤ 25%",
+        "spec4Label": "pH",
+        "spec4Val": "6.5–8.0",
+        "apps": [
+          "Organic Farming",
+          "Horticulture",
+          "Soil Rehab",
+          "Aquaculture"
+        ],
+        "packaging": "25kg / 50kg Bags | 1MT Jumbo Bags | Liquid IBC",
+        "cert": "OMRI / Organic Certified"
+      },
+      "limingAgents": {
+        "imgAlt": "Agricultural lime on soil",
+        "tag": "Soil Amendment",
+        "name": "Liming Agents",
+        "scientific": "CaCO₃ / Ca(OH)₂ / CaO — Agricultural Grade",
+        "desc": "Ground limestone, dolomite, hydrated lime, and quick lime for soil pH correction — essential inputs for improving crop yields in acidic soils. Al Rayees sources from major quarrying nations and supplies to agricultural importers across Southeast Asia and Africa.",
+        "spec1Label": "CaCO₃ Purity",
+        "spec1Val": "≥ 90%",
+        "spec2Label": "Fineness",
+        "spec2Val": "≥ 80% @ 100 mesh",
+        "spec3Label": "Moisture",
+        "spec3Val": "≤ 3%",
+        "spec4Label": "TNP",
+        "spec4Val": "≥ 85%",
+        "apps": [
+          "pH Correction",
+          "Pasture",
+          "Sugarcane",
+          "Cereals"
+        ],
+        "packaging": "25kg / 50kg Bags | 1MT Jumbo Bags | Bulk Vessels",
+        "cert": "Agricultural Grade"
+      },
+      "herbicides": {
+        "imgAlt": "Herbicide spraying on crops",
+        "tag": "Crop Protection",
+        "name": "Herbicides",
+        "scientific": "Glyphosate / Paraquat / 2,4-D — Technical & Formulated",
+        "desc": "Al Rayees supplies a broad portfolio of herbicide active ingredients and formulated products for pre-emergence and post-emergence weed control in major crops. All products come with full regulatory documentation and safety data sheets (SDS/MSDS).",
+        "spec1Label": "Form",
+        "spec1Val": "Technical / EC / WP / SC",
+        "spec2Label": "Purity",
+        "spec2Val": "≥ 95% (Technical)",
+        "spec3Label": "Shelf Life",
+        "spec3Val": "2 Years",
+        "spec4Label": "Compliance",
+        "spec4Val": "FAO Specs",
+        "apps": [
+          "Rice",
+          "Palm Oil",
+          "Rubber",
+          "Corn",
+          "Soybean"
+        ],
+        "packaging": "1L / 5L / 20L HDPE Cans | 200L Drums | 25kg Bags (WP)",
+        "cert": "FAO / WHO Compliant"
+      },
+      "insecticides": {
+        "imgAlt": "Crop protection spraying",
+        "tag": "Crop Protection",
+        "name": "Insecticides",
+        "scientific": "Pyrethroids / Organophosphates / Neonicotinoids",
+        "desc": "A comprehensive range of insecticide active ingredients and finished formulations for control of major agricultural pests. Products include synthetic pyrethroids (Cypermethrin, Lambda-cyhalothrin), Chlorpyrifos, Imidacloprid, and biopesticide options.",
+        "spec1Label": "Form",
+        "spec1Val": "EC / WP / SC / GR",
+        "spec2Label": "Purity",
+        "spec2Val": "≥ 93% (Technical)",
+        "spec3Label": "Shelf Life",
+        "spec3Val": "2 Years",
+        "spec4Label": "Compliance",
+        "spec4Val": "FAO Specs",
+        "apps": [
+          "Rice Pests",
+          "Bollworm",
+          "Aphids",
+          "Thrips",
+          "Storage"
+        ],
+        "packaging": "1L / 5L HDPE | 200L Drums | 25kg / 50kg Bags",
+        "cert": "FAO / WHO Compliant"
+      },
+      "fungicides": {
+        "imgAlt": "Healthy crops protected by fungicides",
+        "tag": "Crop Protection",
+        "name": "Fungicides",
+        "scientific": "Triazoles / Benzimidazoles / Strobilurins",
+        "desc": "Al Rayees supplies a full spectrum of systemic and contact fungicides for the control of fungal diseases in food and cash crops. Key active ingredients include Mancozeb, Tebuconazole, Azoxystrobin, Propiconazole, and Chlorothalonil.",
+        "spec1Label": "Form",
+        "spec1Val": "WP / SC / EC",
+        "spec2Label": "Purity",
+        "spec2Val": "≥ 90% (Technical)",
+        "spec3Label": "Shelf Life",
+        "spec3Val": "2 Years",
+        "spec4Label": "Standard",
+        "spec4Val": "FAO / CIPAC",
+        "apps": [
+          "Blast Disease",
+          "Blight",
+          "Mildew",
+          "Rust",
+          "Seed Treatment"
+        ],
+        "packaging": "1L / 5L / 20L HDPE Cans | 25kg Bags | 200L Drums",
+        "cert": "CIPAC / FAO Compliant"
+      }
+    },
+    "cta": {
+      "heading": "Supplying Agriculture's Essential Inputs",
+      "text": "Talk to our agricultural trading specialists for technical specifications and bulk supply proposals.",
+      "specsBtn": "Request Technical Specs",
+      "emailBtn": "✉ Email Us"
+    }
+  },
+  "cartPage": {
+    "meta": {
+      "title": "Your Cart | Al Rayees SDN BHD",
+      "description": "Review items in your shopping cart and proceed to checkout with Al Rayees SDN BHD."
+    },
+    "hero": {
+      "title": "Your Cart",
+      "crumbProducts": "Products",
+      "crumbCart": "Cart"
+    }
+  },
+  "categoryCatalog": {
+    "from": "From",
+    "unitL": "L",
+    "unitMT": "MT",
+    "unitKg": "kg",
+    "closeSelector": "Close quantity selector",
+    "containerSize": "Container Size",
+    "sizeL": "{size} L",
+    "numberOfContainers": "Number of Containers",
+    "quantityUnit": "Quantity ({unit})",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "minPlaceholder": "Min {n}",
+    "weightUnit": "Weight unit",
+    "minOrderContainers": "Minimum order: {count} {count, plural, one {container} other {containers}}",
+    "minOrderWeight": "Minimum order: {weight}",
+    "weightFormat": "{mt} MT ({kg} kg)",
+    "pricePerContainer": "Price per {size} L container",
+    "totalVolume": "Total volume",
+    "totalVolumeValue": "{qty} × {size} L = {liters} L",
+    "selectedWeight": "Selected weight",
+    "estimatedTotal": "Estimated total",
+    "outOfStock": "Out of stock",
+    "lowStock": "Low stock",
+    "inStock": "In stock",
+    "adding": "Adding...",
+    "addToCart": "Add to cart",
+    "added": "✓ Added",
+    "viewFull": "View full product details",
+    "viewCart": "View cart",
+    "ariaOutOfStock": "{name} is out of stock",
+    "ariaAddToCart": "Add {name} to cart",
+    "enquireQuote": "Enquire / Bulk Quote",
+    "enquire": "Enquire",
+    "errUnavailable": "Product is not available.",
+    "errSelectSize": "Please select a container size.",
+    "errEnterContainers": "Please enter the number of containers.",
+    "errMinContainers": "Please enter a whole number of at least {min} {min, plural, one {container} other {containers}}.",
+    "errMaxContainers": "Maximum order is {max} containers.",
+    "errEnterQty": "Please enter a quantity in {unit}.",
+    "errValidQty": "Please enter a valid positive quantity.",
+    "errMinWeight": "Minimum order is {weight}.",
+    "errMaxWeight": "Maximum order is {weight}."
+  },
+  "checkoutPage": {
+    "meta": {
+      "title": "Checkout | Al Rayees SDN BHD",
+      "description": "Complete your order securely online with Fiuu at Al Rayees SDN BHD."
+    },
+    "hero": {
+      "title": "Checkout",
+      "subtitle": "Secure online checkout powered by Fiuu.",
+      "crumbCart": "Cart",
+      "crumbCheckout": "Checkout"
+    }
+  },
+  "confirmationPage": {
+    "meta": {
+      "title": "Order Confirmation | Al Rayees SDN BHD",
+      "description": "View your order confirmation and payment status at Al Rayees SDN BHD."
+    },
+    "hero": {
+      "title": "Order Confirmation",
+      "crumb": "Order Confirmation"
+    },
+    "loading": "Loading your order…"
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact Us | Al Rayees SDN BHD — International Trading Enquiries",
+      "description": "Contact Al Rayees SDN BHD for international trading enquiries, product quotations, and partnership opportunities. Located in Ampang, Selangor, Malaysia.",
+      "keywords": "Al Rayees contact, Malaysia trading company contact, vegetable oil supplier enquiry, commodity trading quotation, Ampang Selangor",
+      "ogTitle": "Contact Al Rayees SDN BHD",
+      "ogDescription": "Get in touch with our international trading team for quotations and partnerships."
+    },
+    "loader": {
+      "aria": "Loading",
+      "text": "Al Rayees — Contact Us"
+    },
+    "hero": {
+      "breadcrumbAria": "Breadcrumb",
+      "home": "Home",
+      "current": "Contact Us",
+      "title": "Contact Us",
+      "subtitle": "Reach our international trading team for product enquiries, quotations, and partnership opportunities. We respond within 24 business hours."
+    },
+    "info": {
+      "aria": "Contact information",
+      "heading": "Get in Touch",
+      "intro": "Our trading specialists are ready to assist with enquiries, specifications, and quotations.",
+      "addressLabel": "Registered Address",
+      "addressLine1": "B6-M, Jalan Selaman 1",
+      "addressLine2": "Dataran Palma, 68000 Ampang",
+      "addressLine3": "Selangor, Kuala Lumpur, Malaysia",
+      "phoneLabel": "Business Telephone",
+      "faxLabel": "Facsimile",
+      "emailLabel": "Email Address",
+      "websiteLabel": "Website",
+      "hoursHeading": "Business Hours",
+      "monFri": "Monday – Friday",
+      "monFriHours": "8:00 AM – 6:00 PM MYT",
+      "saturday": "Saturday",
+      "saturdayHours": "9:00 AM – 1:00 PM MYT",
+      "sunday": "Sunday / Public Holidays",
+      "closed": "Closed",
+      "whatsappAria": "Chat on WhatsApp",
+      "whatsappBtn": "💬 Chat on WhatsApp",
+      "callAria": "Call us",
+      "callPrefix": "📞 Call:",
+      "emailAria": "Send email"
+    },
+    "form": {
+      "heading": "Send an Enquiry",
+      "intro": "Fill in the form below and our team will respond within 24 business hours.",
+      "aria": "Enquiry form",
+      "firstName": "First Name",
+      "firstNamePh": "John",
+      "lastName": "Last Name",
+      "lastNamePh": "Smith",
+      "company": "Company Name",
+      "companyPh": "Your Company Ltd.",
+      "email": "Email Address",
+      "emailPh": "john@company.com",
+      "phone": "Phone / WhatsApp",
+      "phonePh": "+1 234 567 8900",
+      "country": "Country",
+      "countryPlaceholder": "— Select your country —",
+      "productInterest": "Product of Interest",
+      "productPlaceholder": "— Select a product category —",
+      "quantity": "Estimated Quantity",
+      "quantityPh": "e.g. 500 MT per month, 1 x 20ft container",
+      "message": "Message / Specifications",
+      "messagePh": "Please describe your requirements, including product grade, quantity, destination port, and preferred shipping terms (FOB, CIF, etc.)...",
+      "consent": "I consent to Al Rayees SDN BHD storing and using my submitted data to respond to my enquiry. I understand my data will not be shared with third parties.",
+      "success": "✓ Thank you! Your enquiry has been received. Our team will respond within 24 business hours.",
+      "submitAria": "Send enquiry",
+      "submit": "Send Enquiry",
+      "note": "🔒 Your information is protected and never shared with third parties."
+    },
+    "countries": {
+      "malaysia": "Malaysia",
+      "uae": "United Arab Emirates",
+      "saudiArabia": "Saudi Arabia",
+      "india": "India",
+      "china": "China",
+      "indonesia": "Indonesia",
+      "pakistan": "Pakistan",
+      "bangladesh": "Bangladesh",
+      "egypt": "Egypt",
+      "nigeria": "Nigeria",
+      "turkey": "Turkey",
+      "philippines": "Philippines",
+      "vietnam": "Vietnam",
+      "kenya": "Kenya",
+      "germany": "Germany",
+      "uk": "United Kingdom",
+      "netherlands": "Netherlands",
+      "brazil": "Brazil",
+      "southAfrica": "South Africa",
+      "australia": "Australia",
+      "other": "Other"
+    },
+    "productGroups": {
+      "vegetableOils": "Vegetable Oils",
+      "grainsFoodstuffs": "Grains & Foodstuffs",
+      "agriculturalInputs": "Agricultural Inputs"
+    },
+    "products": {
+      "soybeanOil": "Soybean Oil",
+      "palmOil": "Palm Oil (CPO / RBD)",
+      "sunflowerOil": "Sunflower Oil",
+      "cornOil": "Corn Oil",
+      "canolaOil": "Canola Oil",
+      "oliveOil": "Olive Oil",
+      "rice": "Rice",
+      "wheat": "Wheat",
+      "beans": "Beans",
+      "peas": "Peas",
+      "lentils": "Lentils",
+      "tea": "Tea",
+      "coffee": "Coffee",
+      "sugar": "Sugar (ICUMSA 45 / 150 / 600)",
+      "salt": "Salt",
+      "chemicalFertilizers": "Chemical Fertilizers (Urea / DAP / NPK)",
+      "organicFertilizers": "Organic Fertilizers",
+      "limingAgents": "Liming Agents",
+      "herbicides": "Herbicides",
+      "insecticides": "Insecticides",
+      "fungicides": "Fungicides",
+      "general": "General Inquiry / Multiple Products"
+    },
+    "office": {
+      "label": "Our Location",
+      "heading": "Visit Our Office",
+      "intro": "Al Rayees SDN BHD operates from Dataran Palma in Ampang, Selangor — minutes from central Kuala Lumpur and well connected to Port Klang and KLIA.",
+      "photoAlt": "Al Rayees SDN BHD offices — branded interior, entrance, and headquarters building",
+      "hqTitle": "Al Rayees SDN BHD — Headquarters",
+      "hqSubtitle": "Dataran Palma, Ampang, Selangor, Malaysia",
+      "mapTitle": "Al Rayees SDN BHD office location in Ampang Selangor Malaysia",
+      "mapAria": "Google Maps showing Al Rayees office location",
+      "overlayTitle": "Al Rayees SDN BHD",
+      "overlayLine1": "B6-M, Jalan Selaman 1, Dataran Palma",
+      "overlayLine2": "68000 Ampang, Selangor",
+      "overlayLine3": "Kuala Lumpur, Malaysia",
+      "directions": "🧭 Get Directions"
+    },
+    "trust": {
+      "label": "Legal Compliance",
+      "heading": "Registered & Compliant",
+      "line1": "Al Rayees SDN BHD is officially registered with Suruhanjaya Syarikat Malaysia (SSM).",
+      "regNoLabel": "Reg. No.",
+      "viewDoc": "📄 View Company Registration Document"
+    }
+  },
+  "forms": {
+    "sending": "Sending...",
+    "sent": "Message Sent ✓",
+    "send": "Send Enquiry"
+  },
+  "grainsPage": {
+    "meta": {
+      "title": "Grains & Basic Foodstuffs | Al Rayees SDN BHD — Rice, Wheat, Sugar, Coffee",
+      "description": "Al Rayees SDN BHD exports premium grains and basic foodstuffs: Rice, Wheat, Beans, Lentils, Tea, Coffee, Sugar, and Salt to international markets.",
+      "keywords": "grains export Malaysia, rice supplier, wheat trader, sugar export, coffee beans, tea supplier, lentils, peas international trading",
+      "ogTitle": "Grains & Foodstuffs | Al Rayees SDN BHD",
+      "ogDescription": "Premium grains and basic foodstuffs for international markets."
+    },
+    "loader": {
+      "aria": "Loading",
+      "text": "Al Rayees — Grains & Foodstuffs"
+    },
+    "hero": {
+      "breadcrumbAria": "Breadcrumb",
+      "home": "Home",
+      "current": "Grains & Foodstuffs",
+      "title": "Grains & Basic Foodstuffs",
+      "subtitle": "A comprehensive portfolio of staple foodstuffs sourced from premier growing regions worldwide — supplying governments, food manufacturers, and wholesale distributors globally."
+    },
+    "catalog": {
+      "label": "Product Catalogue",
+      "heading": "Eight Essential Foodstuff Products",
+      "intro": "From staple grains to premium beverages — all products available for bulk international export.",
+      "dividerGrains": "🌾 Grains & Pulses",
+      "dividerBeverages": "☕ Beverages & Sweeteners",
+      "exportReady": "✈ Export Ready",
+      "applicationsLabel": "Applications"
+    },
+    "products": {
+      "rice": {
+        "imgAlt": "Premium white rice grains",
+        "tag": "Grains",
+        "name": "Rice",
+        "scientific": "Oryza sativa — Long/Medium/Short Grain",
+        "desc": "Al Rayees trades multiple varieties of rice including Parboiled, White Milled, Basmati, Jasmine, and Broken Rice sourced from Thailand, Vietnam, India, Pakistan, and Myanmar. Available in multiple grades with phytosanitary certificates.",
+        "spec1Label": "Broken %",
+        "spec1Val": "5% / 25% / 100%",
+        "spec2Label": "Moisture",
+        "spec2Val": "≤ 14%",
+        "spec3Label": "Purity",
+        "spec3Val": "≥ 98%",
+        "spec4Label": "Milling",
+        "spec4Val": "Well Milled",
+        "apps": [
+          "Human Consumption",
+          "Animal Feed",
+          "Rice Flour",
+          "Brewing"
+        ],
+        "packaging": "25kg / 50kg PP Bags | 1MT Jumbo Bags | Bulk Vessels",
+        "cert": "Phytosanitary Certified"
+      },
+      "wheat": {
+        "imgAlt": "Wheat grains close up",
+        "tag": "Grains",
+        "name": "Wheat",
+        "scientific": "Triticum aestivum — Hard / Soft Red / White",
+        "desc": "We supply Hard Red Winter, Hard Red Spring, Soft Red Winter, and Durum wheat sourced from Russia, Ukraine, Canada, USA, and Australia. Both food-grade and feed-grade grades available with full documentation.",
+        "spec1Label": "Protein",
+        "spec1Val": "11.5–14%",
+        "spec2Label": "Moisture",
+        "spec2Val": "≤ 13.5%",
+        "spec3Label": "Test Weight",
+        "spec3Val": "≥ 76 kg/hl",
+        "spec4Label": "Admixture",
+        "spec4Val": "≤ 2%",
+        "apps": [
+          "Flour Milling",
+          "Bread",
+          "Pasta",
+          "Animal Feed"
+        ],
+        "packaging": "25kg / 50kg Bags | 1MT Jumbo Bags | Bulk Vessels",
+        "cert": "GAFTA Standard"
+      },
+      "beans": {
+        "imgAlt": "Assorted beans varieties",
+        "tag": "Pulses",
+        "name": "Beans",
+        "scientific": "Phaseolus vulgaris — Various Varieties",
+        "desc": "We trade a wide variety of dried beans including Navy Beans, Black Beans, Kidney Beans, Pinto Beans, and Fava Beans sourced from Argentina, Canada, China, and Turkey — all meeting human consumption standards.",
+        "spec1Label": "Moisture",
+        "spec1Val": "≤ 14%",
+        "spec2Label": "Purity",
+        "spec2Val": "≥ 98%",
+        "spec3Label": "Foreign Matter",
+        "spec3Val": "≤ 0.5%",
+        "spec4Label": "Broken",
+        "spec4Val": "≤ 2%",
+        "apps": [
+          "Food Processing",
+          "Canning",
+          "Retail",
+          "Feed"
+        ],
+        "packaging": "25kg / 50kg PP Bags | 1MT Jumbo Bags",
+        "cert": "Food Grade Certified"
+      },
+      "lentils": {
+        "imgAlt": "Red and green lentils",
+        "tag": "Pulses",
+        "name": "Lentils",
+        "scientific": "Lens culinaris — Red / Green / Brown",
+        "desc": "Sourced from Canada, Turkey, India, and Australia — we supply Red Lentils, Green Lentils, French Green (Puy), and Brown Lentils. A high-protein, iron-rich pulse in strong demand across Middle East, South Asia, and European markets.",
+        "spec1Label": "Moisture",
+        "spec1Val": "≤ 14%",
+        "spec2Label": "Protein",
+        "spec2Val": "25–30%",
+        "spec3Label": "Purity",
+        "spec3Val": "≥ 99%",
+        "spec4Label": "Split %",
+        "spec4Val": "≤ 2%",
+        "apps": [
+          "Dal / Soups",
+          "Flour",
+          "Retail",
+          "Food Mfg"
+        ],
+        "packaging": "25kg / 50kg PP Bags | 1MT Supersacks",
+        "cert": "Phytosanitary Certified"
+      },
+      "tea": {
+        "imgAlt": "Loose leaf tea and tea bags",
+        "tag": "Beverage",
+        "name": "Tea",
+        "scientific": "Camellia sinensis — Black / Green / White",
+        "desc": "Al Rayees supplies premium black tea, green tea, and specialty teas sourced from Sri Lanka (Ceylon), Kenya, India (Assam, Darjeeling), and China. Available as loose leaf, tea bag grade (CTC), and blended varieties for retail and wholesale.",
+        "spec1Label": "Moisture",
+        "spec1Val": "≤ 6%",
+        "spec2Label": "Grade",
+        "spec2Val": "BOPF / BOP / OP",
+        "spec3Label": "Colour",
+        "spec3Val": "Bright Coppery",
+        "spec4Label": "Origin",
+        "spec4Val": "Sri Lanka / Kenya",
+        "apps": [
+          "Retail Packing",
+          "Tea Bags",
+          "RTD Beverages",
+          "HoReCa"
+        ],
+        "packaging": "25kg / 30kg Chests | Foil Bags | Custom Retail",
+        "cert": "HACCP / ISO 22000"
+      },
+      "coffee": {
+        "imgAlt": "Coffee beans close up",
+        "tag": "Beverage",
+        "name": "Coffee",
+        "scientific": "Coffea arabica / C. canephora — Green / Roasted",
+        "desc": "We source and trade green coffee beans and roasted coffee from Ethiopia, Colombia, Brazil, Vietnam, and Indonesia. Arabica and Robusta grades available, with specialty grades (SCA 80+) for premium markets and commodity grade for industrial use.",
+        "spec1Label": "Moisture",
+        "spec1Val": "≤ 12.5%",
+        "spec2Label": "Defects",
+        "spec2Val": "Grade 1–3",
+        "spec3Label": "Screen Size",
+        "spec3Val": "15+",
+        "spec4Label": "Type",
+        "spec4Val": "Arabica / Robusta",
+        "apps": [
+          "Roasting",
+          "Espresso",
+          "Instant Coffee",
+          "Extract"
+        ],
+        "packaging": "60kg GrainPro Bags | Vacuum Retail | Bulk Containers",
+        "cert": "ICO Certified"
+      },
+      "sugar": {
+        "imgAlt": "White sugar crystals",
+        "tag": "Sweetener",
+        "name": "Sugar",
+        "scientific": "Saccharum officinarum — ICUMSA 45 / 150 / 600",
+        "desc": "Al Rayees trades Brazilian White Refined Sugar (ICUMSA 45), VHP Raw Sugar (ICUMSA 600), and special grades sourced from Brazil, Thailand, and India — the world's leading producers. Full SGS or equivalent inspection reports provided.",
+        "spec1Label": "ICUMSA",
+        "spec1Val": "45 / 150 / 600",
+        "spec2Label": "Polarization",
+        "spec2Val": "≥ 99.8°",
+        "spec3Label": "Moisture",
+        "spec3Val": "≤ 0.04%",
+        "spec4Label": "Origin",
+        "spec4Val": "Brazil / Thailand",
+        "apps": [
+          "Beverages",
+          "Confectionery",
+          "Baking",
+          "Pharma"
+        ],
+        "packaging": "50kg PP Bags | 1MT Jumbo Bags | Bulk Vessels",
+        "cert": "SGS / Bureau Veritas"
+      },
+      "salt": {
+        "imgAlt": "Sea salt crystals",
+        "tag": "Mineral",
+        "name": "Salt",
+        "scientific": "Sodium Chloride (NaCl) — Food / Industrial",
+        "desc": "We supply food-grade iodized and non-iodized salt, sea salt, and industrial-grade salt from Australia, China, and India. Available in fine, medium, and coarse granulations for food processing, preservation, chemical, and water treatment industries.",
+        "spec1Label": "NaCl Purity",
+        "spec1Val": "≥ 99.5%",
+        "spec2Label": "Moisture",
+        "spec2Val": "≤ 0.3%",
+        "spec3Label": "Granulation",
+        "spec3Val": "Fine/Medium/Coarse",
+        "spec4Label": "Iodine",
+        "spec4Val": "Optional",
+        "apps": [
+          "Food Processing",
+          "Preservation",
+          "Chemical",
+          "Water Treatment"
+        ],
+        "packaging": "25kg / 50kg Bags | 1MT Jumbo Bags | Bulk Vessels",
+        "cert": "Food Grade / FSSC 22000"
+      }
+    },
+    "cta": {
+      "heading": "Source Premium Grains & Foodstuffs Globally",
+      "text": "Our experienced trading team can provide competitive quotations with flexible delivery terms.",
+      "quoteBtn": "Request Quotation"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Al Rayees SDN BHD | International Trading — Vegetable Oils, Grains & Commodities",
+      "description": "Al Rayees SDN BHD is a premier international trading company based in Malaysia, specializing in vegetable oils, grains, and agricultural inputs. Global trade excellence.",
+      "keywords": "Al Rayees, international trading, Malaysia, vegetable oils, grains, palm oil, soybean oil, fertilizers, agricultural commodities, SDN BHD",
+      "ogTitle": "Al Rayees SDN BHD | International Trading Corporation",
+      "ogDescription": "Global trading excellence in vegetable oils, grains, and agricultural inputs."
+    },
+    "loader": {
+      "aria": "Loading",
+      "logoAlt": "Al Rayees SDN BHD",
+      "text": "Loading International Trading Platform"
+    },
+    "hero": {
+      "aria": "Hero section",
+      "eyebrow": "🌐 Malaysia-Based Global Trading Corporation",
+      "titleLine1": "AL-RAYEES",
+      "titleMid": " World-Class ",
+      "titleAccent": "Commodity Trading",
+      "subtitle": "Al Rayees SDN BHD delivers premium vegetable oils, grains, and agricultural inputs to global markets — backed by trust, quality, and decades of international expertise.",
+      "explore": "Explore Products",
+      "quote": "Request a Quote",
+      "statCountries": "Countries Served",
+      "statProducts": "Product Lines",
+      "statExperience": "Trading Experience",
+      "yearSuffix": "yr",
+      "globeAria": "Interactive 3D globe — hover and click active agricultural regions to discover their products"
+    },
+    "ticker": {
+      "aria": "Al Rayees commodity highlights",
+      "oils": "Vegetable Oils",
+      "grains": "Premium Grains",
+      "inputs": "Agricultural Inputs",
+      "logistics": "Global Logistics",
+      "countries": "50+ Countries Served",
+      "partners": "Trusted Partnerships"
+    },
+    "aboutSnap": {
+      "slideshowAria": "Al Rayees agricultural commodities — vegetable oils, canola, palm, olives, grains, sunflower, rice, coffee and sugar",
+      "alt": {
+        "oils": "Vegetable oils",
+        "canola": "Canola",
+        "palm": "Palm oil",
+        "olives": "Olives",
+        "grains": "Mixed grains",
+        "sunflower": "Sunflower",
+        "rice": "Rice",
+        "coffee": "Coffee",
+        "sugar": "Sugar"
+      },
+      "live": " LIVE",
+      "badge": "Years of Excellence",
+      "label": "About Al Rayees",
+      "heading": "Bridging Global Markets With Premium Commodities",
+      "p1": "Al Rayees SDN BHD (Reg. No. <n>202501016344</n>) is a Malaysian-registered international trading corporation with a global footprint across Asia, the Middle East, Europe, Africa, and the Americas.",
+      "p2": "We specialize in sourcing, trading, and delivering high-quality agricultural commodities, vegetable oils, grains, fertilizers, and industrial raw materials — connecting the world's best producers with discerning international buyers.",
+      "f1Title": "International Quality Standards",
+      "f1Text": "Every product undergoes rigorous quality verification against ISO, CODEX, and industry-specific international standards.",
+      "f2Title": "Reliable Supply Chain",
+      "f2Text": "Robust logistics and supply chain management ensuring timely delivery across all continents.",
+      "f3Title": "Long-Term Partnerships",
+      "f3Text": "We build lasting relationships with suppliers and buyers built on trust, transparency, and mutual growth.",
+      "cta": "Partner With Us"
+    },
+    "portfolio": {
+      "label": "Our Portfolio",
+      "heading": "Three Core Commodity Categories",
+      "text": "From premium vegetable oils to essential agricultural inputs — we trade the commodities that power economies worldwide.",
+      "oilsName": "Vegetable Oils",
+      "oilsAria": "Vegetable Oils products",
+      "oilsAlt": "Vegetable oils including palm oil and soybean oil",
+      "oilsCount": "6 Products",
+      "grainsName": "Grains & Foodstuffs",
+      "grainsAria": "Grains and Foodstuffs products",
+      "grainsAlt": "Grains including wheat and rice",
+      "grainsCount": "9 Products",
+      "inputsName": "Agricultural Inputs",
+      "inputsAria": "Agricultural Inputs products",
+      "inputsAlt": "Agricultural inputs including fertilizers",
+      "inputsCount": "6 Products"
+    },
+    "why": {
+      "label": "Why Al Rayees",
+      "heading": "The Trading Partner You Can Trust",
+      "c1Title": "Premium Quality Assurance",
+      "c1Text": "Rigorous multi-stage quality control verified against international ISO, CODEX, and industry standards for every shipment.",
+      "c2Title": "Global Network",
+      "c2Text": "Established partnerships in 50+ countries across Asia, Europe, the Middle East, Africa, and the Americas.",
+      "c3Title": "Reliable Logistics",
+      "c3Text": "End-to-end supply chain management with flexible shipping terms: FOB, CIF, CFR, DAP, and more.",
+      "c4Title": "Full Documentation",
+      "c4Text": "Complete export documentation including certificates of origin, phytosanitary, and quality certificates.",
+      "c5Title": "Compliance & Integrity",
+      "c5Text": "Fully registered Malaysian corporation operating with complete legal compliance and transparent business practices.",
+      "c6Title": "Flexible Trade Terms",
+      "c6Text": "Competitive pricing with adaptable payment terms and tailored contracts for long-term supply agreements."
+    },
+    "ssm": {
+      "label": "Legal & Compliance",
+      "heading": "Fully Registered & Compliant",
+      "p1": "Al Rayees SDN BHD is officially registered with the Companies Commission of Malaysia (Suruhanjaya Syarikat Malaysia — SSM) under registration number <b>202501016344 (1618413-W)</b>.",
+      "p2": "We operate with complete legal transparency and regulatory compliance, giving our global partners full confidence in every transaction.",
+      "view": "View Registration",
+      "partner": "Partner With Us",
+      "previewAlt": "Al Rayees SDN BHD company registration document from SSM Malaysia",
+      "viewFull": "View Full Document"
+    },
+    "payment": {
+      "label": "Secure Transactions",
+      "heading": "Fast & Secure Payment",
+      "text": "We ensure the highest level of security for all your trading transactions through our encrypted payment gateway.",
+      "cardTitle": "Shop & Pay Online via Fiuu",
+      "cardText": "Browse our wholesale products, add quantities to your cart, and complete payment securely in Malaysian Ringgit (MYR) via Fiuu Hosted Payment Page (Cards, FPX & E-Wallets).",
+      "button": "Shop & Pay Securely (MYR)"
+    },
+    "global": {
+      "label": "Global Footprint",
+      "heading": "Trading Across 50+ Countries",
+      "text": "Our commodities reach buyers and partners across every major trading region in the world.",
+      "cta": "Enquire for Your Country",
+      "countries": {
+        "my": "Malaysia",
+        "ae": "UAE",
+        "sa": "Saudi Arabia",
+        "in": "India",
+        "cn": "China",
+        "id": "Indonesia",
+        "pk": "Pakistan",
+        "bd": "Bangladesh",
+        "eg": "Egypt",
+        "ng": "Nigeria",
+        "tr": "Turkey",
+        "ph": "Philippines",
+        "vn": "Vietnam",
+        "ke": "Kenya",
+        "de": "Germany",
+        "gb": "UK",
+        "nl": "Netherlands",
+        "br": "Brazil",
+        "za": "South Africa",
+        "au": "Australia"
+      }
+    }
+  },
+  "legal": {
+    "tabsLabel": "Legal policies",
+    "refund": {
+      "meta": {
+        "title": "Refund & Return Policy | Al Rayees SDN BHD",
+        "description": "Refund, return, inspection, and order cancellation policy for wholesale vegetable oils, grains, foodstuffs, agricultural inputs, and metal scrap supplied by Al Rayees SDN BHD (Malaysia).",
+        "ogDescription": "Inspection, damage reporting, cancellation, and refund terms for B2B and export orders placed with Al Rayees SDN BHD.",
+        "tab": "Refund & Return Policy"
+      },
+      "heroTitle": "Refund & Return Policy",
+      "heroSubtitle": "Clear inspection, cancellation, return, and refund procedures for wholesale and export orders."
+    },
+    "terms": {
+      "meta": {
+        "title": "Terms & Conditions | Al Rayees SDN BHD",
+        "description": "Terms and Conditions governing wholesale and export orders, pricing currency, Fiuu online payments, shipping, customs duties, and Malaysian governing law for Al Rayees SDN BHD.",
+        "ogDescription": "Commercial terms, payment conditions via Fiuu, export shipping, and governing law for Al Rayees SDN BHD.",
+        "tab": "Terms & Conditions"
+      },
+      "heroTitle": "Terms & Conditions",
+      "heroSubtitle": "Commercial terms governing orders, pricing, Fiuu payments, and export delivery."
+    },
+    "privacy": {
+      "meta": {
+        "title": "Privacy Policy | Al Rayees SDN BHD",
+        "description": "Privacy Policy of Al Rayees SDN BHD in compliance with the Personal Data Protection Act 2010 (PDPA 2010) of Malaysia. Learn how we collect, use, protect, and disclose personal data.",
+        "ogDescription": "Personal data protection notice under Malaysia PDPA 2010 covering checkout, Fiuu payments, logistics, cloud hosting, and user rights.",
+        "tab": "Privacy Policy"
+      },
+      "heroTitle": "Privacy Policy",
+      "heroSubtitle": "Personal Data Protection Act 2010 (PDPA Malaysia) privacy notice and data security practices."
+    }
+  },
+  "productPage": {
+    "meta": {
+      "titleTemplate": "{name} | Al Rayees SDN BHD",
+      "notFoundTitle": "Product not found | Al Rayees SDN BHD"
+    },
+    "crumbs": {
+      "products": "Products"
+    },
+    "sections": {
+      "specifications": "Specifications",
+      "applications": "Applications",
+      "packaging": "Packaging",
+      "relatedProducts": "Related products"
+    },
+    "quoteNote": "Need custom bulk terms or container specifications? <link>Request an official quote</link>.",
+    "notFound": {
+      "title": "Product not found",
+      "description": "The product you are looking for does not exist or is no longer available.",
+      "backToStore": "Back to the store"
+    }
+  },
+  "shell": {
+    "mainNav": "Main navigation",
+    "homeAria": "Al Rayees SDN BHD Home",
+    "logoAlt": "Al Rayees SDN BHD Logo",
+    "home": "Home",
+    "about": "About Us",
+    "products": "Products",
+    "shopAll": "Shop All Products",
+    "vegOils": "Vegetable Oils",
+    "grains": "Grains & Foodstuffs",
+    "agri": "Agricultural Inputs",
+    "contact": "Contact",
+    "contactUs": "Contact Us",
+    "getQuote": "Get a Quote",
+    "cart": "Cart",
+    "cartAria": "Shopping cart",
+    "cartCount": "Shopping cart, {n} items",
+    "toggleMenu": "Toggle menu",
+    "mobileNav": "Mobile navigation",
+    "closeNav": "Close navigation menu",
+    "mobileMenu": "Mobile menu",
+    "productCategories": "Product categories",
+    "ourProducts": "Our Products",
+    "installApp": "Install app",
+    "installTitle": "Install Al Rayees",
+    "installText": "Add to your home screen for quick access",
+    "install": "Install",
+    "dismissInstall": "Dismiss install prompt",
+    "primary": "Primary",
+    "menu": "Menu",
+    "email": "Email",
+    "emailShort": "Email",
+    "emailUs": "Email Al Rayees",
+    "chatWhatsApp": "Chat on WhatsApp",
+    "whatsAppUs": "WhatsApp us",
+    "waText": "Hello Al Rayees, I am interested in your products.",
+    "backToTop": "Back to top",
+    "company": "Company",
+    "globalReach": "Global Reach",
+    "companyReg": "Company Registration",
+    "refundPolicy": "Refund Policy",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "sitemap": "Sitemap",
+    "address": "B6-M, Jalan Selaman 1, Dataran Palma, 68000 Ampang, Selangor, Malaysia",
+    "footerBlurb": "Al Rayees SDN BHD is a global trading corporation specializing in agricultural commodities, vegetable oils, grains, fertilizers, and industrial raw materials — connecting producers worldwide with international markets.",
+    "copyright": "© 2026 <strong>Al Rayees SDN BHD</strong>. All rights reserved. | Reg. No. 202501016344 (1618413-W) | Payments powered by <strong>Fiuu</strong> (MYR · Cards · FPX)",
+    "switchLabel": "العربية",
+    "switchAria": "التبديل إلى اللغة العربية"
+  },
+  "shopPage": {
+    "meta": {
+      "title": "Shop Products | Al Rayees SDN BHD",
+      "description": "Browse and order vegetable oils, grains, foodstuffs, agricultural inputs and metal scrap from Al Rayees SDN BHD for export worldwide."
+    },
+    "hero": {
+      "title": "Shop Our Products",
+      "subtitle": "Vegetable oils (per liter), grains, agricultural inputs and metal scrap (per metric ton) for international markets.",
+      "crumb": "Products"
+    }
+  },
+  "store": {
+    "hero": {
+      "breadcrumb": "Breadcrumb",
+      "home": "Home"
+    },
+    "units": {
+      "L": "L",
+      "MT": "MT",
+      "kg": "kg"
+    },
+    "categories": {
+      "all": "All Products",
+      "vegetable-oils": "Vegetable Oils",
+      "grains-foodstuffs": "Grains & Foodstuffs",
+      "agricultural-inputs": "Agricultural Inputs",
+      "scrap": "Scrap"
+    },
+    "price": {
+      "from": "From",
+      "onRequest": "On request",
+      "priceOnRequest": "Price on request"
+    },
+    "card": {
+      "viewProduct": "View {name}",
+      "containers": "Containers: {sizes} L",
+      "outOfStock": "Out of Stock",
+      "unavailable": "Unavailable",
+      "selectSizeQty": "Select size & qty",
+      "selectQty": "Select quantity"
+    },
+    "shop": {
+      "searchLabel": "Search products",
+      "searchPlaceholder": "Search products…",
+      "sortLabel": "Sort by",
+      "sortFeatured": "Featured",
+      "sortNameAsc": "Name: A–Z",
+      "sortPriceAsc": "Price: Low to High",
+      "sortPriceDesc": "Price: High to Low",
+      "categoriesAria": "Product categories",
+      "productCount": "{count, plural, one {# product} other {# products}}",
+      "noProductsTitle": "No products found",
+      "noProductsDesc": "Try a different search term or category.",
+      "resetFilters": "Reset filters"
+    },
+    "purchase": {
+      "containerSize": "Container size",
+      "numberOfContainers": "Number of containers",
+      "quantityUnit": "Quantity ({unit})",
+      "decreaseQty": "Decrease quantity",
+      "increaseQty": "Increase quantity",
+      "weightUnitAria": "Weight unit",
+      "minPlaceholder": "Min {min}",
+      "minOrderContainers": "{min, plural, one {Minimum order: # container.} other {Minimum order: # containers.}}",
+      "minOrderWeight": "Minimum order: {weight}.",
+      "pricePerContainer": "Price per {size} L container",
+      "totalVolume": "Total volume",
+      "volumeCalc": "{qty} × {size} L = {liters} L",
+      "selectedWeight": "Selected weight",
+      "estimatedTotal": "Estimated total",
+      "outOfStockNotice": "This product is currently out of stock.",
+      "outOfStock": "Out of Stock",
+      "addToCart": "Add to Cart",
+      "viewCart": "View cart",
+      "validation": {
+        "productUnavailable": "Product is not available.",
+        "selectContainerSize": "Please select a container size.",
+        "enterContainers": "Please enter the number of containers.",
+        "minContainersOne": "Please enter a whole number of at least {min} container.",
+        "minContainersMany": "Please enter a whole number of at least {min} containers.",
+        "maxContainers": "Maximum order is {max} containers.",
+        "enterQuantityInUnit": "Please enter a quantity in {unit}.",
+        "invalidPositiveQty": "Please enter a valid positive quantity.",
+        "minWeight": "Minimum order is {weight}.",
+        "maxWeight": "Maximum order is {weight}."
+      }
+    },
+    "qtyStepper": {
+      "defaultLabel": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "weightUnitAria": "Weight unit"
+    },
+    "countrySelect": {
+      "defaultLabel": "Destination country",
+      "placeholder": "Select a country…",
+      "unavailableSuffix": " (unavailable)"
+    },
+    "totals": {
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "taxes": "Taxes / duties",
+      "shippingDuties": "Shipping & duties",
+      "quotedSeparately": "Quoted separately",
+      "total": "Total"
+    },
+    "cartProvider": {
+      "loadPricesError": "Could not load current product prices.",
+      "connectError": "Could not connect to the store server to load prices.",
+      "addedPack": "Added {qty} × {size} L {name} ({liters} L)",
+      "addedWeight": "Added {weight} {name}",
+      "removed": "{name} removed from cart",
+      "removedWithSize": "{name} ({size} L) removed from cart",
+      "viewCart": "View cart",
+      "dismiss": "Dismiss"
+    },
+    "cart": {
+      "loading": "Loading your cart…",
+      "unableToLoad": "Unable to load cart",
+      "tryAgain": "Try again",
+      "emptyTitle": "Your cart is empty",
+      "emptyDesc": "Browse our catalogue and add products to start an order.",
+      "continueShopping": "Continue shopping",
+      "cartItems": "Cart items ({count})",
+      "clearCart": "Clear cart",
+      "qtyOf": "Quantity of {label}",
+      "removeItem": "Remove {label}",
+      "orderSummary": "Order summary",
+      "proceedToCheckout": "Proceed to checkout",
+      "fiuuNote": "Secure checkout powered by Fiuu (MYR)."
+    },
+    "checkout": {
+      "loading": "Loading checkout…",
+      "emptyTitle": "Your cart is empty",
+      "emptyDesc": "Add products to your cart before checking out.",
+      "browseProducts": "Browse products",
+      "sandboxTitle": "Sandbox / Test Mode.",
+      "sandboxDesc": "Payments are routed to the Fiuu Sandbox environment for testing. No real funds will be charged.",
+      "progressAria": "Checkout progress",
+      "step1": "Details",
+      "step2": "Review & Pay",
+      "step3": "Confirmation",
+      "detailsHeading": "Customer & shipping details",
+      "optional": "(optional)",
+      "fullName": "Full name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "phoneHint": "Include country code, e.g. +60 11 1234 5678",
+      "address": "Delivery address",
+      "city": "City",
+      "postalCode": "Postal code",
+      "notes": "Order notes",
+      "backToCart": "Back to cart",
+      "reviewOrder": "Review order",
+      "reviewHeading": "Review your order",
+      "customer": "Customer",
+      "shipTo": "Ship to",
+      "notesLabel": "Notes:",
+      "fiuuRedirectNote": "You will be redirected to the Fiuu Hosted Payment Page to complete your payment securely in MYR (Malaysian Ringgit).",
+      "consentLabel": "I have read and agree to the <refund>Refund & Return Policy</refund>, <terms>Terms & Conditions</terms> and <privacy>Privacy Policy</privacy>.",
+      "consentHint": "Please confirm your agreement to our policies to enable payment.",
+      "editDetails": "Edit details",
+      "redirecting": "Redirecting to Fiuu…",
+      "placeOrder": "Place order & Pay",
+      "orderSummary": "Order summary",
+      "destination": "Destination:",
+      "notSelected": "Not selected",
+      "startPaymentError": "Could not start payment. Please check your details and try again.",
+      "networkError": "Network error while connecting to the payment service. Please try again.",
+      "validation": {
+        "fullName": "Please enter your full name.",
+        "emailRequired": "Email address is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "phoneRequired": "Phone number is required.",
+        "phoneInvalid": "Enter a valid phone number (digits, +, spaces).",
+        "address": "Please enter the delivery address.",
+        "city": "Please enter the city.",
+        "countryRequired": "Select the destination country.",
+        "countryRestricted": "We cannot ship to this country.",
+        "termsRequired": "You must read and agree to the Refund & Return Policy, Terms & Conditions and Privacy Policy before placing your order."
+      }
+    },
+    "confirmation": {
+      "verifying": "Verifying payment status…",
+      "verifyError": "Could not verify order status with the server.",
+      "notFoundTitle": "Order not found",
+      "notFoundDesc": "We could not find an order matching this reference.",
+      "backToStore": "Back to the store",
+      "statusPaidTitle": "Payment confirmed",
+      "statusPaidSubtitle": "Your payment has been verified by our server and your order is confirmed.",
+      "statusCancelledTitle": "Payment not completed",
+      "statusCancelledSubtitle": "You returned before completing payment. Your cart has been preserved so you can try again.",
+      "statusPendingTitle": "Payment pending verification",
+      "statusPendingSubtitle": "We are waiting for payment confirmation from Fiuu. Your cart will clear once payment is confirmed.",
+      "statusFailedTitle": "Payment failed or cancelled",
+      "statusFailedSubtitle": "The payment was declined or cancelled. Your cart has been preserved so you can try again.",
+      "statusDefaultTitle": "Payment pending",
+      "statusDefaultSubtitle": "Awaiting gateway confirmation.",
+      "orderNumber": "Order number",
+      "transactionId": "Transaction ID:",
+      "sandboxTitle": "Sandbox / Test Mode.",
+      "sandboxDesc": "This transaction was processed in Fiuu Sandbox mode.",
+      "customer": "Customer",
+      "shipTo": "Ship to",
+      "notesLabel": "Notes:",
+      "continueShopping": "Continue shopping",
+      "contactExport": "Contact our export team",
+      "tryPaymentAgain": "Try payment again",
+      "refreshStatus": "Refresh payment status",
+      "backToCart": "Back to cart"
+    },
+    "errorBoundary": {
+      "title": "Something went wrong",
+      "description": "We hit an unexpected display error. Your cart and saved orders are safe in your browser.",
+      "tryAgain": "Try again",
+      "goToCart": "Go to cart",
+      "backToStore": "Back to store"
+    },
+    "errors": {
+      "fullNameRequired": "Please enter your full name.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidPhone": "Enter a valid phone number.",
+      "addressRequired": "Please enter the delivery address.",
+      "cityRequired": "Please enter the city.",
+      "invalidCountry": "Select a valid destination country.",
+      "countryRestricted": "We cannot ship to this country.",
+      "termsRequired": "You must read and agree to the Refund & Return Policy, Terms & Conditions and Privacy Policy before placing your order.",
+      "cartEmpty": "Your cart is empty.",
+      "cartNoValidItems": "Your cart contains no valid items.",
+      "orderTotalZero": "Order total must be greater than zero.",
+      "gatewayInitFailed": "Payment gateway could not be initialized. Please try again later.",
+      "loadPricesFailed": "Unable to load product prices.",
+      "missingOrderId": "Missing order ID",
+      "orderNotFound": "Order not found",
+      "loadOrderFailed": "Unable to load order"
+    }
+  },
+  "successPage": {
+    "meta": {
+      "title": "Payment Status | Al Rayees SDN BHD",
+      "description": "Payment verification status for your Al Rayees SDN BHD order."
+    },
+    "heading": "Payment Verification",
+    "body": "Payment status is verified exclusively against our server. Please check your order confirmation page for the confirmed status of your payment.",
+    "checkOrder": "Check Order Status",
+    "returnToStore": "Return to Store"
+  },
+  "vegOilsPage": {
+    "meta": {
+      "title": "Vegetable Oils | Al Rayees SDN BHD — Palm Oil, Soybean Oil, Sunflower Oil",
+      "description": "Al Rayees SDN BHD exports premium vegetable oils: Palm Oil, Soybean Oil, Sunflower Oil, Corn Oil, Canola Oil, and Olive Oil. International quality standards.",
+      "keywords": "vegetable oils export Malaysia, palm oil supplier, soybean oil trader, sunflower oil, canola oil, corn oil, olive oil international",
+      "ogTitle": "Vegetable Oils | Al Rayees SDN BHD",
+      "ogDescription": "Premium vegetable oils for international markets — sourced globally, delivered reliably."
+    },
+    "loader": {
+      "aria": "Loading",
+      "text": "Al Rayees — Vegetable Oils"
+    },
+    "hero": {
+      "breadcrumbAria": "Breadcrumb",
+      "home": "Home",
+      "current": "Vegetable Oils",
+      "title": "Vegetable Oils",
+      "subtitle": "Premium-grade vegetable oils sourced from the world's leading production regions, traded to international markets with full quality assurance and documentation."
+    },
+    "catalog": {
+      "label": "Product Catalogue",
+      "heading": "Our Vegetable Oil Range",
+      "intro": "Six internationally traded vegetable oils available for bulk export with flexible packaging and competitive pricing.",
+      "tag": "Vegetable Oil",
+      "exportReady": "✈ Export Ready",
+      "applicationsLabel": "Applications"
+    },
+    "products": {
+      "soybean": {
+        "imgAlt": "Soybean oil in a bottle",
+        "name": "Soybean Oil",
+        "scientific": "Glycine max — Refined / Crude",
+        "desc": "Soybean oil is one of the world's most widely traded vegetable oils, prized for its neutral flavour, high smoke point, and versatile industrial applications. Al Rayees supplies both refined and crude variants meeting international food-grade standards.",
+        "spec1Label": "FFA",
+        "spec1Val": "≤ 0.1%",
+        "spec2Label": "Moisture",
+        "spec2Val": "≤ 0.1%",
+        "spec3Label": "Colour",
+        "spec3Val": "≤ 3 Red",
+        "spec4Label": "Smoke Point",
+        "spec4Val": "234°C",
+        "apps": [
+          "Cooking",
+          "Margarine",
+          "Biodiesel",
+          "Industrial"
+        ],
+        "packaging": "Bulk Tankers | 200L Drums | 20L & 5L Cans | IBC Tanks",
+        "cert": "ISO 9001 Certified"
+      },
+      "palm": {
+        "imgAlt": "Palm oil fruit clusters",
+        "name": "Palm Oil",
+        "scientific": "Elaeis guineensis — RBD / CPO",
+        "desc": "The world's most produced vegetable oil. Al Rayees trades Crude Palm Oil (CPO), Refined Bleached Deodorized Palm Oil (RBD), and Palm Olein/Stearin, sourced primarily from Malaysia and Indonesia with MSPO and RSPO certifications available.",
+        "spec1Label": "FFA (CPO)",
+        "spec1Val": "≤ 5%",
+        "spec2Label": "Moisture",
+        "spec2Val": "≤ 0.15%",
+        "spec3Label": "IV (Olein)",
+        "spec3Val": "≥ 56",
+        "spec4Label": "Cloud Point",
+        "spec4Val": "≤ 10°C",
+        "apps": [
+          "Frying",
+          "Confectionery",
+          "Soap",
+          "Biofuel",
+          "Cosmetics"
+        ],
+        "packaging": "Bulk Vessels | Flexi-bags | 200L Drums | ISO Tanks",
+        "cert": "MSPO / RSPO Available"
+      },
+      "sunflower": {
+        "imgAlt": "Sunflowers in a field",
+        "name": "Sunflower Oil",
+        "scientific": "Helianthus annuus — Refined",
+        "desc": "Highly valued for its light colour, neutral taste, and high Vitamin E content. Al Rayees sources premium sunflower oil from Ukraine, Russia, and Argentina — the world's top-producing regions — offering refined and crude grades.",
+        "spec1Label": "FFA",
+        "spec1Val": "≤ 0.1%",
+        "spec2Label": "Moisture",
+        "spec2Val": "≤ 0.05%",
+        "spec3Label": "Peroxide",
+        "spec3Val": "≤ 5 meq/kg",
+        "spec4Label": "Smoke Point",
+        "spec4Val": "227°C",
+        "apps": [
+          "Frying",
+          "Dressings",
+          "Baking",
+          "Cosmetics"
+        ],
+        "packaging": "Bulk Tankers | 1L-5L Bottles | 20L Cans | 200L Drums",
+        "cert": "EU Food Grade"
+      },
+      "corn": {
+        "imgAlt": "Corn field for corn oil production",
+        "name": "Corn Oil",
+        "scientific": "Zea mays — Refined",
+        "desc": "Corn oil is extracted from the germ of maize and refined to produce a light, healthy cooking oil rich in polyunsaturated fatty acids. Known for its high smoke point and mild flavour, it is ideal for both food and non-food applications.",
+        "spec1Label": "FFA",
+        "spec1Val": "≤ 0.05%",
+        "spec2Label": "Colour (Lovibond)",
+        "spec2Val": "≤ 3R/30Y",
+        "spec3Label": "Iodine Value",
+        "spec3Val": "103–135",
+        "spec4Label": "Smoke Point",
+        "spec4Val": "232°C",
+        "apps": [
+          "Deep Frying",
+          "Margarine",
+          "Snacks",
+          "Pharma"
+        ],
+        "packaging": "Bulk Tankers | 20L Cans | 200L Drums | Flexi-bags",
+        "cert": "CODEX Alimentarius"
+      },
+      "canola": {
+        "imgAlt": "Canola flowers in a field",
+        "name": "Canola Oil",
+        "scientific": "Brassica napus — Refined",
+        "desc": "One of the healthiest vegetable oils with the lowest saturated fat content and high omega-3 fatty acids. Al Rayees sources premium canola oil from Canada and Australia, widely regarded as the gold standard in healthy cooking oils.",
+        "spec1Label": "FFA",
+        "spec1Val": "≤ 0.1%",
+        "spec2Label": "Saturated Fat",
+        "spec2Val": "7%",
+        "spec3Label": "Omega-3",
+        "spec3Val": "9–11%",
+        "spec4Label": "Smoke Point",
+        "spec4Val": "204°C",
+        "apps": [
+          "Cooking",
+          "Salad Dressing",
+          "Baking",
+          "Food Service"
+        ],
+        "packaging": "Bulk Tankers | 1L-5L PET Bottles | 20L Cans | IBC Tanks",
+        "cert": "Canadian Grade A"
+      },
+      "olive": {
+        "imgAlt": "Olive oil with olives",
+        "name": "Olive Oil",
+        "scientific": "Olea europaea — Extra Virgin / Pure",
+        "desc": "The world's most celebrated culinary oil. Al Rayees imports and re-exports premium olive oil from Spain, Italy, Greece, and Tunisia — available in Extra Virgin, Virgin, Pure, and Pomace grades with full IOC compliance certificates.",
+        "spec1Label": "FFA (EVOO)",
+        "spec1Val": "≤ 0.8%",
+        "spec2Label": "Peroxide",
+        "spec2Val": "≤ 20 meq/kg",
+        "spec3Label": "Polyphenols",
+        "spec3Val": "High",
+        "spec4Label": "Grade",
+        "spec4Val": "Extra Virgin",
+        "apps": [
+          "Gourmet Cooking",
+          "Dressings",
+          "Cosmetics",
+          "Pharma"
+        ],
+        "packaging": "Bulk Tankers | 1L-5L Glass/PET | 200L Drums | Tin Cans",
+        "cert": "IOC Certified"
+      }
+    },
+    "advantages": {
+      "label": "Health & Quality",
+      "heading": "Advantages of Our Vegetable Oils",
+      "intro": "Sourced from selected natural plants and seeds, our vegetable oils combine exceptional nutritional value with outstanding performance in culinary and industrial applications.",
+      "heartAlt": "Heart Health Icon",
+      "heartTitle": "Heart Health",
+      "heartText": "High in monounsaturated fats (oleic acid) and low in saturated fats can it helps reduce LDL cholesterol levels and lower the risk of heart disease.",
+      "omegaAlt": "Omega-3 Icon",
+      "omegaTitle": "Essential Omega-3",
+      "omegaText": "Contains alpha-linolenic acid (ALA), an essential omega-3 fatty acid that supports cardiovascular health and brain function.",
+      "antioxAlt": "Antioxidant Properties Icon",
+      "antioxTitle": "Antioxidant Properties",
+      "antioxText": "Rich in vitamin E (tocopherols), which helps protect cells from oxidative damage.",
+      "antiInflamAlt": "Anti-inflammatory Icon",
+      "antiInflamTitle": "Anti-Inflammatory",
+      "antiInflamText": "The balanced ratio of omega-3 to omega-6 fatty acids can help reduce inflammation in the body.",
+      "versatileAlt": "Versatile Culinary Use Icon",
+      "versatileTitle": "Versatile Culinary Use",
+      "versatileText": "Neutral flavor and high smoke point suit various cooking methods, including frying, baking, and Stir-frying.",
+      "halalAlt": "Halal Icon",
+      "halalTitle": "Halal Compliance",
+      "halalText": "100% Pure vegetable oil. it is extracted strictly from plants, seeds, or fruits, it does not contain animal products or intoxicants."
+    },
+    "cta": {
+      "heading": "Ready to Source Premium Vegetable Oils?",
+      "text": "Contact our trading team for specifications, pricing, and supply terms tailored to your requirements.",
+      "quoteBtn": "Request Quotation"
+    }
+  }
+}

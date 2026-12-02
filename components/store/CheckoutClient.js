@@ -1,40 +1,52 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '../../i18n/navigation';
 import { useCart } from './CartProvider';
 import CountrySelect from './CountrySelect';
 import OrderTotals from './OrderTotals';
 import { getCountry } from '../../data/countries.js';
-import { formatMoney, describeLine } from '../../lib/storeClient.js';
+import { formatMoney, describeLine, getCountryName, translateStoreError } from '../../lib/storeClient.js';
 
 const EMPTY = { fullName: '', company: '', email: '', phone: '', address: '', city: '', postalCode: '', notes: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[0-9\s\-().]{7,20}$/;
 const STEP1_FIELDS = new Set(['fullName', 'company', 'email', 'phone', 'address', 'city', 'postalCode', 'country', 'notes']);
-const TERMS_ERROR_MSG =
-  'You must read and agree to the Refund & Return Policy, Terms & Conditions and Privacy Policy before placing your order.';
 
-export function validate(form, country) {
+const DEFAULT_VALIDATION = {
+  fullName: 'Please enter your full name.',
+  emailRequired: 'Email address is required.',
+  emailInvalid: 'Enter a valid email address.',
+  phoneRequired: 'Phone number is required.',
+  phoneInvalid: 'Enter a valid phone number (digits, +, spaces).',
+  address: 'Please enter the delivery address.',
+  city: 'Please enter the city.',
+  countryRequired: 'Select the destination country.',
+  countryRestricted: 'We cannot ship to this country.',
+};
+
+export function validate(form, country, messages = DEFAULT_VALIDATION) {
+  const m = messages || DEFAULT_VALIDATION;
   const e = {};
-  if (form.fullName.trim().length < 2) e.fullName = 'Please enter your full name.';
-  if (!form.email.trim()) e.email = 'Email address is required.';
-  else if (!EMAIL_RE.test(form.email.trim())) e.email = 'Enter a valid email address.';
-  if (!form.phone.trim()) e.phone = 'Phone number is required.';
-  else if (!PHONE_RE.test(form.phone.trim()) || form.phone.replace(/\D/g, '').length < 7) e.phone = 'Enter a valid phone number (digits, +, spaces).';
-  if (form.address.trim().length < 5) e.address = 'Please enter the delivery address.';
-  if (form.city.trim().length < 2) e.city = 'Please enter the city.';
-  if (!country) e.country = 'Select the destination country.';
-  else if (getCountry(country)?.restricted) e.country = 'We cannot ship to this country.';
+  if (form.fullName.trim().length < 2) e.fullName = m.fullName;
+  if (!form.email.trim()) e.email = m.emailRequired;
+  else if (!EMAIL_RE.test(form.email.trim())) e.email = m.emailInvalid;
+  if (!form.phone.trim()) e.phone = m.phoneRequired;
+  else if (!PHONE_RE.test(form.phone.trim()) || form.phone.replace(/\D/g, '').length < 7) e.phone = m.phoneInvalid;
+  if (form.address.trim().length < 5) e.address = m.address;
+  if (form.city.trim().length < 2) e.city = m.city;
+  if (!country) e.country = m.countryRequired;
+  else if (getCountry(country)?.restricted) e.country = m.countryRestricted;
   return e;
 }
 
-function Field({ id, label, required, error, children, hint }) {
+function Field({ id, label, required, optionalLabel, error, children, hint }) {
   return (
     <div className={`st-field${error ? ' has-error' : ''}`}>
       <label htmlFor={id}>
         <span>{label}</span>{' '}
-        {required ? <span aria-hidden="true">*</span> : <em>(optional)</em>}
+        {required ? <span aria-hidden="true">*</span> : <em>{optionalLabel}</em>}
       </label>
       {children}
       {hint && !error ? <p className="st-hint">{hint}</p> : null}
@@ -60,6 +72,12 @@ function submitHostedPaymentForm(paymentUrl, fields) {
 }
 
 export default function CheckoutClient() {
+  const locale = useLocale();
+  const t = useTranslations('store');
+  const errorMap = t.raw('errors');
+  const validationMessages = t.raw('checkout.validation');
+  const termsErrorMsg = t('checkout.validation.termsRequired');
+
   const { items, totals, country, setCountry, ready } = useCart();
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(EMPTY);
@@ -68,6 +86,8 @@ export default function CheckoutClient() {
   const [submitting, setSubmitting] = useState(false);
   const [failure, setFailure] = useState('');
   const [gatewayStatus, setGatewayStatus] = useState({ loaded: false, configured: true, sandbox: false });
+
+  const translateServerError = (msg, fallback = '') => translateStoreError(msg, errorMap, fallback);
 
   // Always start checkout with an empty destination country so the customer explicitly selects it.
   useEffect(() => {
@@ -86,7 +106,7 @@ export default function CheckoutClient() {
   if (!ready) {
     return (
       <div className="container st-section">
-        <p className="st-loading" role="status"><span>Loading checkout…</span></p>
+        <p className="st-loading" role="status"><span>{t('checkout.loading')}</span></p>
       </div>
     );
   }
@@ -96,9 +116,9 @@ export default function CheckoutClient() {
       <div className="container st-section">
         <div className="st-empty">
           <div className="st-empty-icon" aria-hidden="true">🛒</div>
-          <h2>Your cart is empty</h2>
-          <p>Add products to your cart before checking out.</p>
-          <Link href="/products" className="btn btn-primary">Browse products</Link>
+          <h2>{t('checkout.emptyTitle')}</h2>
+          <p>{t('checkout.emptyDesc')}</p>
+          <Link href="/products" className="btn btn-primary">{t('checkout.browseProducts')}</Link>
         </div>
       </div>
     );
@@ -116,7 +136,7 @@ export default function CheckoutClient() {
 
   const goReview = (e) => {
     e.preventDefault();
-    const found = validate(form, country);
+    const found = validate(form, country, validationMessages);
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -130,14 +150,14 @@ export default function CheckoutClient() {
   const placeOrder = async () => {
     if (submitting) return;
     if (!acceptedTerms) {
-      setErrors((x) => ({ ...x, accepted_terms: TERMS_ERROR_MSG }));
-      setFailure(TERMS_ERROR_MSG);
+      setErrors((x) => ({ ...x, accepted_terms: termsErrorMsg }));
+      setFailure(termsErrorMsg);
       document.getElementById('co-accept-terms')?.focus();
       return;
     }
     setSubmitting(true);
     setFailure('');
-    const found = validate(form, country);
+    const found = validate(form, country, validationMessages);
     if (Object.keys(found).length || !items.length) {
       setErrors(found);
       setStep(1);
@@ -146,7 +166,7 @@ export default function CheckoutClient() {
     }
 
     try {
-      // Send ONLY product identifiers, quantities/units, country, customer details and explicit legal consent — never prices.
+      // Send ONLY product identifiers, quantities/units, country, customer details, locale and explicit legal consent — never prices.
       const res = await fetch('/api/fiuu/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -159,13 +179,18 @@ export default function CheckoutClient() {
           })),
           customer: form,
           country,
+          locale,
           accepted_terms: acceptedTerms,
         }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
         if (data.errors) {
-          setErrors(data.errors);
+          const translatedErrors = {};
+          for (const [k, v] of Object.entries(data.errors)) {
+            translatedErrors[k] = translateServerError(v, v);
+          }
+          setErrors(translatedErrors);
           const hasStep1Error = Object.keys(data.errors).some((k) => STEP1_FIELDS.has(k));
           if (hasStep1Error) {
             setStep(1);
@@ -173,7 +198,7 @@ export default function CheckoutClient() {
             document.getElementById('co-accept-terms')?.focus();
           }
         }
-        setFailure(data.error || 'Could not start payment. Please check your details and try again.');
+        setFailure(translateServerError(data.error, t('checkout.startPaymentError')));
         setSubmitting(false);
         return;
       }
@@ -181,85 +206,88 @@ export default function CheckoutClient() {
       // Do NOT clear the cart here — cart is cleared only after server confirms payment succeeded.
       submitHostedPaymentForm(data.paymentUrl, data.fields);
     } catch {
-      setFailure('Network error while connecting to the payment service. Please try again.');
+      setFailure(t('checkout.networkError'));
       setSubmitting(false);
     }
   };
 
-  const countryName = getCountry(country)?.name || '';
+  const countryName = getCountryName(country, locale);
+  const optionalLabel = t('checkout.optional');
 
   return (
     <section className="st-section" translate="no">
       <div className="container">
         {gatewayStatus.loaded && gatewayStatus.sandbox ? (
           <div className="st-demo-banner" role="note">
-            <strong>Sandbox / Test Mode.</strong> <span>Payments are routed to the Fiuu Sandbox environment for testing. No real funds will be charged.</span>
+            <strong>{t('checkout.sandboxTitle')}</strong> <span>{t('checkout.sandboxDesc')}</span>
           </div>
         ) : null}
 
-        <ol className="st-steps" aria-label="Checkout progress">
-          <li className={step === 1 ? 'is-current' : 'is-done'}><span>1</span> <span>Details</span></li>
-          <li className={step === 2 ? 'is-current' : ''}><span>2</span> <span>Review &amp; Pay</span></li>
-          <li><span>3</span> <span>Confirmation</span></li>
+        <ol className="st-steps" aria-label={t('checkout.progressAria')}>
+          <li className={step === 1 ? 'is-current' : 'is-done'}><span>1</span> <span>{t('checkout.step1')}</span></li>
+          <li className={step === 2 ? 'is-current' : ''}><span>2</span> <span>{t('checkout.step2')}</span></li>
+          <li><span>3</span> <span>{t('checkout.step3')}</span></li>
         </ol>
 
         <div className="st-layout">
           {step === 1 ? (
             <form key="checkout-step-1" className="st-panel" onSubmit={goReview} noValidate>
-              <h2>Customer &amp; shipping details</h2>
+              <h2>{t('checkout.detailsHeading')}</h2>
               <div className="st-form-grid">
-                <Field id="co-fullName" label="Full name" required error={errors.fullName}>
+                <Field id="co-fullName" label={t('checkout.fullName')} required optionalLabel={optionalLabel} error={errors.fullName}>
                   <input type="text" autoComplete="name" {...props('fullName')} />
                 </Field>
-                <Field id="co-company" label="Company">
+                <Field id="co-company" label={t('checkout.company')} optionalLabel={optionalLabel}>
                   <input type="text" autoComplete="organization" {...props('company')} />
                 </Field>
-                <Field id="co-email" label="Email" required error={errors.email}>
+                <Field id="co-email" label={t('checkout.email')} required optionalLabel={optionalLabel} error={errors.email}>
                   <input type="email" autoComplete="email" {...props('email')} />
                 </Field>
-                <Field id="co-phone" label="Phone" required error={errors.phone} hint="Include country code, e.g. +60 11 1234 5678">
+                <Field id="co-phone" label={t('checkout.phone')} required optionalLabel={optionalLabel} error={errors.phone} hint={t('checkout.phoneHint')}>
                   <input type="tel" autoComplete="tel" {...props('phone')} />
                 </Field>
                 <div className="st-span-2">
-                  <Field id="co-address" label="Delivery address" required error={errors.address}>
+                  <Field id="co-address" label={t('checkout.address')} required optionalLabel={optionalLabel} error={errors.address}>
                     <input type="text" autoComplete="street-address" {...props('address')} />
                   </Field>
                 </div>
-                <Field id="co-city" label="City" required error={errors.city}>
+                <Field id="co-city" label={t('checkout.city')} required optionalLabel={optionalLabel} error={errors.city}>
                   <input type="text" autoComplete="address-level2" {...props('city')} />
                 </Field>
-                <Field id="co-postalCode" label="Postal code">
+                <Field id="co-postalCode" label={t('checkout.postalCode')} optionalLabel={optionalLabel}>
                   <input type="text" autoComplete="postal-code" {...props('postalCode')} />
                 </Field>
                 <div className="st-span-2">
                   <CountrySelect id="co-country" error={errors.country} onChange={() => errors.country && setErrors((x) => ({ ...x, country: undefined }))} />
                 </div>
                 <div className="st-span-2">
-                  <Field id="co-notes" label="Order notes">
+                  <Field id="co-notes" label={t('checkout.notes')} optionalLabel={optionalLabel}>
                     <textarea rows="3" {...props('notes')} />
                   </Field>
                 </div>
               </div>
               <div className="st-actions">
-                <Link href="/cart" className="st-link-sm">← Back to cart</Link>
-                <button type="submit" className="btn btn-primary"><span>Review order</span></button>
+                <Link href="/cart" className="st-link-sm">
+                  <span className="dir-arrow" aria-hidden="true">←</span> {t('checkout.backToCart')}
+                </Link>
+                <button type="submit" className="btn btn-primary"><span>{t('checkout.reviewOrder')}</span></button>
               </div>
             </form>
           ) : (
             <div key="checkout-step-2" className="st-panel">
-              <h2>Review your order</h2>
+              <h2>{t('checkout.reviewHeading')}</h2>
               <div className="st-review-grid">
                 <div>
-                  <h3>Customer</h3>
+                  <h3>{t('checkout.customer')}</h3>
                   <p>
                     <span className="st-addr-line">{form.fullName}</span>
                     {form.company ? <span className="st-addr-line">{form.company}</span> : null}
-                    <span className="st-addr-line">{form.email}</span>
-                    <span className="st-addr-line">{form.phone}</span>
+                    <span className="st-addr-line ltr" dir="ltr">{form.email}</span>
+                    <span className="st-addr-line ltr" dir="ltr">{form.phone}</span>
                   </p>
                 </div>
                 <div>
-                  <h3>Ship to</h3>
+                  <h3>{t('checkout.shipTo')}</h3>
                   <p>
                     <span className="st-addr-line">{form.address}</span>
                     <span className="st-addr-line">{form.city}{form.postalCode ? `, ${form.postalCode}` : ''}</span>
@@ -267,25 +295,27 @@ export default function CheckoutClient() {
                   </p>
                 </div>
               </div>
-              {form.notes ? <p className="st-review-notes"><strong>Notes:</strong> <span>{form.notes}</span></p> : null}
+              {form.notes ? <p className="st-review-notes"><strong>{t('checkout.notesLabel')}</strong> <span>{form.notes}</span></p> : null}
               <ul className="st-lines st-lines--compact">
                 {items.map((it) => {
-                  const d = describeLine(it);
+                  const d = describeLine(it, 'MT', locale);
                   return (
                     <li key={it.key} className="st-line">
                       <div className="st-line-img"><img src={it.product.image} alt="" /></div>
                       <div className="st-line-info">
                         <span className="st-line-name">{it.product.name}</span>
                         <span className="st-line-qty">{d.qtyHeadline}</span>
-                        <span className="st-line-unit">{d.unitPriceText}</span>
+                        <span className="st-line-unit">
+                          <span dir="ltr" className="ltr">{d.unitPriceMoney}</span> / {d.unitLabelDisplay}
+                        </span>
                       </div>
-                      <strong className="st-line-total">{formatMoney(it.lineTotal)}</strong>
+                      <strong className="st-line-total ltr" dir="ltr">{formatMoney(it.lineTotal)}</strong>
                     </li>
                   );
                 })}
               </ul>
               <p className="st-demo-note">
-                You will be redirected to the Fiuu Hosted Payment Page to complete your payment securely in MYR (Malaysian Ringgit).
+                {t('checkout.fiuuRedirectNote')}
               </p>
 
               <div className={`st-consent${errors.accepted_terms ? ' has-error' : ''}`}>
@@ -300,7 +330,7 @@ export default function CheckoutClient() {
                       setAcceptedTerms(next);
                       if (next) {
                         setErrors((x) => ({ ...x, accepted_terms: undefined }));
-                        if (failure === TERMS_ERROR_MSG) setFailure('');
+                        if (failure === termsErrorMsg) setFailure('');
                       }
                     }}
                     aria-invalid={errors.accepted_terms ? 'true' : undefined}
@@ -308,17 +338,18 @@ export default function CheckoutClient() {
                     required
                   />
                   <label htmlFor="co-accept-terms">
-                    I have read and agree to the{' '}
-                    <a href="/refund-policy" target="_blank" rel="noopener noreferrer">Refund &amp; Return Policy</a>,{' '}
-                    <a href="/terms" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and{' '}
-                    <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+                    {t.rich('checkout.consentLabel', {
+                      refund: (chunks) => <Link href="/refund-policy" target="_blank" rel="noopener noreferrer">{chunks}</Link>,
+                      terms: (chunks) => <Link href="/terms" target="_blank" rel="noopener noreferrer">{chunks}</Link>,
+                      privacy: (chunks) => <Link href="/privacy" target="_blank" rel="noopener noreferrer">{chunks}</Link>,
+                    })}
                   </label>
                 </div>
                 {errors.accepted_terms ? (
                   <p className="st-error" id="co-accept-terms-err" role="alert">{errors.accepted_terms}</p>
                 ) : !acceptedTerms ? (
                   <p className="st-hint" id="co-accept-terms-hint">
-                    Please confirm your agreement to our policies to enable payment.
+                    {t('checkout.consentHint')}
                   </p>
                 ) : null}
               </div>
@@ -326,7 +357,7 @@ export default function CheckoutClient() {
               {failure ? <p className="st-error st-error--block" role="alert">{failure}</p> : null}
               <div className="st-actions">
                 <button type="button" className="st-link-btn" onClick={() => setStep(1)} disabled={submitting}>
-                  <span>← Edit details</span>
+                  <span><span className="dir-arrow" aria-hidden="true">←</span> {t('checkout.editDetails')}</span>
                 </button>
                 <button
                   type="button"
@@ -334,29 +365,29 @@ export default function CheckoutClient() {
                   onClick={placeOrder}
                   disabled={submitting || !gatewayStatus.configured || !acceptedTerms}
                 >
-                  <span>{submitting ? 'Redirecting to Fiuu…' : 'Place order & Pay'}</span>
+                  <span>{submitting ? t('checkout.redirecting') : t('checkout.placeOrder')}</span>
                 </button>
               </div>
             </div>
           )}
 
           <aside className="st-panel st-summary">
-            <h2>Order summary</h2>
+            <h2>{t('checkout.orderSummary')}</h2>
             <ul className="st-mini">
               {items.map((it) => {
-                const d = describeLine(it);
+                const d = describeLine(it, 'MT', locale);
                 return (
                   <li key={it.key}>
                     <span>
                       <strong>{it.product.name}</strong>
                       <span className="st-mini-qty">{d.shortQty}</span>
                     </span>
-                    <span>{formatMoney(it.lineTotal)}</span>
+                    <span dir="ltr" className="ltr">{formatMoney(it.lineTotal)}</span>
                   </li>
                 );
               })}
             </ul>
-            <p className="st-summary-country"><span>Destination:</span> <strong>{countryName || 'Not selected'}</strong></p>
+            <p className="st-summary-country"><span>{t('checkout.destination')}</span> <strong>{countryName || t('checkout.notSelected')}</strong></p>
             <OrderTotals totals={totals} />
           </aside>
         </div>

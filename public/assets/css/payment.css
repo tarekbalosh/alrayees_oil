@@ -119,13 +119,13 @@
 .success-page-wrapper::before {
     background: #4CAF50;
     top: -200px;
-    left: -200px;
+    inset-inline-start: -200px;
 }
 
 .success-page-wrapper::after {
     background: var(--gold-500, #d4af37);
     bottom: -200px;
-    right: -200px;
+    inset-inline-end: -200px;
 }
 
 .success-card {
