@@ -9,6 +9,7 @@ import DataTable from './ui/DataTable';
 import StatusBadge from './ui/StatusBadge';
 import Drawer from './ui/Drawer';
 import Toast from './ui/Toast';
+import { useAdminI18n } from './AdminI18nProvider';
 import {
   IconAlert,
   IconClock,
@@ -24,12 +25,12 @@ import { STORE_CURRENCY, formatCurrency, formatInteger } from '../../config/curr
 import { describeLine } from '../../lib/storeClient.js';
 
 const PRESETS = [
-  { id: 'today', label: 'Today' },
-  { id: '7d', label: '7 days' },
-  { id: '30d', label: '30 days' },
-  { id: 'this_month', label: 'This month' },
-  { id: 'all', label: 'All time' },
-  { id: 'custom', label: 'Custom' },
+  { id: 'today', labelEn: 'Today', labelAr: 'اليوم' },
+  { id: '7d', labelEn: '7 days', labelAr: '7 أيام' },
+  { id: '30d', labelEn: '30 days', labelAr: '30 يوماً' },
+  { id: 'this_month', labelEn: 'This month', labelAr: 'هذا الشهر' },
+  { id: 'all', labelEn: 'All time', labelAr: 'كل الوقت' },
+  { id: 'custom', labelEn: 'Custom', labelAr: 'مخصص' },
 ];
 
 function fmtDateTime(iso) {
@@ -58,6 +59,7 @@ function renderCurrencyBuckets(buckets, fallbackCurrency = STORE_CURRENCY) {
 }
 
 export default function PaymentsClient() {
+  const { lang, L } = useAdminI18n();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
 
@@ -261,17 +263,17 @@ export default function PaymentsClient() {
 
   return (
     <AdminShell
-      title="Payments"
-      subtitle="Read-only Fiuu payment ledger, webhook event timeline & reconciliation alerts"
+      title={L('Payments', 'المدفوعات')}
+      subtitle={L('Read-only Fiuu payment ledger, webhook event timeline & reconciliation alerts', 'سجل مدفوعات Fiuu للقراءة فقط، أحداث Webhook، وتنبيهات المطابقة')}
       topbarActions={
         <>
           <StatusBadge
-            label={fiuuEnv === 'production' ? 'Fiuu Production' : 'Fiuu Sandbox'}
+            label={fiuuEnv === 'production' ? L('Fiuu Production', 'Fiuu إنتاج') : L('Fiuu Sandbox', 'Fiuu تجريبي')}
             tone={fiuuEnv === 'production' ? 'green' : 'amber'}
             dot
             title="Current FIUU_ENV gateway mode"
           />
-          <StatusBadge label="Read-only" tone="gray" title="Statuses are updated strictly by signed Fiuu webhooks" />
+          <StatusBadge label={L('Read-only', 'للقراءة فقط')} tone="gray" title="Statuses are updated strictly by signed Fiuu webhooks" />
           <button
             type="button"
             className="adm-btn"
@@ -279,15 +281,15 @@ export default function PaymentsClient() {
             onClick={handleExportCsv}
           >
             <IconDownload size={15} />
-            <span>Export CSV</span>
+            <span>{L('Export CSV', 'تصدير CSV')}</span>
           </button>
         </>
       }
     >
       {/* Period Selector Bar */}
-      <section className="adm-filter-bar" aria-label="Payment period selector">
+      <section className="adm-filter-bar" aria-label={L('Payment period selector', 'تحديد فترة المدفوعات')}>
         <div className="adm-filter-group">
-          <div className="adm-seg-group" role="group" aria-label="Date range preset">
+          <div className="adm-seg-group" role="group" aria-label={L('Date range preset', 'الفترة الزمنية')}>
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -296,7 +298,7 @@ export default function PaymentsClient() {
                 aria-pressed={range === p.id}
                 onClick={() => { setRange(p.id); setPage(1); }}
               >
-                {p.label}
+                {lang === 'ar' ? p.labelAr : p.labelEn}
               </button>
             ))}
           </div>
@@ -305,15 +307,15 @@ export default function PaymentsClient() {
               <input
                 type="date"
                 className="adm-input"
-                aria-label="Start date"
+                aria-label={L('Start date', 'تاريخ البداية')}
                 value={customFrom}
                 onChange={(e) => { setCustomFrom(e.target.value); setPage(1); }}
               />
-              <span className="adm-muted" style={{ display: 'inline' }}>to</span>
+              <span className="adm-muted" style={{ display: 'inline' }}>{L('to', 'إلى')}</span>
               <input
                 type="date"
                 className="adm-input"
-                aria-label="End date"
+                aria-label={L('End date', 'تاريخ النهاية')}
                 value={customTo}
                 onChange={(e) => { setCustomTo(e.target.value); setPage(1); }}
               />
@@ -327,14 +329,14 @@ export default function PaymentsClient() {
           disabled={loading}
         >
           <IconRefresh size={14} />
-          <span>Refresh</span>
+          <span>{L('Refresh', 'تحديث')}</span>
         </button>
       </section>
 
       {error ? (
         <div className="adm-error-box" role="alert">
           <span>{error}</span>
-          <button type="button" className="adm-btn adm-btn--sm" onClick={loadPayments}>Retry</button>
+          <button type="button" className="adm-btn adm-btn--sm" onClick={loadPayments}>{L('Retry', 'إعادة المحاولة')}</button>
         </div>
       ) : null}
 

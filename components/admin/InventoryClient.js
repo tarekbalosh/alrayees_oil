@@ -5,12 +5,14 @@ import AdminShell from './AdminShell';
 import DataTable from './ui/DataTable';
 import StatusBadge from './ui/StatusBadge';
 import Toast from './ui/Toast';
+import { useAdminI18n } from './AdminI18nProvider';
 import { IconInventory } from './ui/AdminIcons';
 import { categories, stockState, formatStock, kgToMt, mtToKg } from '../../lib/admin';
 
 const CAT_LABELS = Object.fromEntries(categories.map((c) => [c.id, c.label]));
 
 export default function InventoryClient() {
+  const { L } = useAdminI18n();
   const [rows, setRows] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -171,7 +173,7 @@ export default function InventoryClient() {
   const columns = [
     {
       key: 'name',
-      label: 'Product',
+      label: L('Product', 'المنتج'),
       sortable: true,
       render: (p) => (
         <div className="adm-prod-cell">
@@ -185,26 +187,26 @@ export default function InventoryClient() {
     },
     {
       key: 'stock_qty',
-      label: 'Current Stock',
+      label: L('Current Stock', 'المخزون الحالي'),
       sortable: true,
       render: (p) => <strong className="adm-num">{formatStock(p)}</strong>,
     },
     {
       key: 'threshold',
-      label: 'Alert Threshold',
+      label: L('Alert Threshold', 'حد التنبيه'),
       render: (p) =>
         p.unit === 'L'
-          ? `${p.lowStockThreshold} containers`
+          ? `${p.lowStockThreshold} ${L('containers', 'عبوة')}`
           : `${kgToMt(p.lowStockThreshold)} MT`,
     },
     {
       key: 'health',
-      label: 'Health',
+      label: L('Health', 'الحالة'),
       render: (p) => {
         const st = stockState(p);
         return (
           <StatusBadge
-            label={st === 'out' ? 'Out of Stock' : st === 'low' ? 'Low Stock' : 'In Stock'}
+            label={st === 'out' ? L('Out of Stock', 'نفذ المخزون') : st === 'low' ? L('Low Stock', 'مخزون منخفض') : L('In Stock', 'متوفر')}
             tone={st === 'out' ? 'red' : st === 'low' ? 'amber' : 'green'}
             dot
           />
@@ -213,20 +215,20 @@ export default function InventoryClient() {
     },
     {
       key: 'adjust',
-      label: 'Quick Adjust',
+      label: L('Quick Adjust', 'تعديل سريع'),
       render: (p) => renderControls(p),
     },
   ];
 
   return (
     <AdminShell
-      title="Inventory"
-      subtitle="Live container counts (oils) and metric tons (bulk commodities)"
+      title={L('Inventory', 'المخزون')}
+      subtitle={L('Live container counts (oils) and metric tons (bulk commodities)', 'إدارة الكميات المباشرة للزيوت والسلع السائبة')}
     >
       {error ? (
         <div className="adm-error-box" role="alert">
           <span>{error}</span>
-          <button type="button" className="adm-btn adm-btn--sm" onClick={loadInventory}>Retry</button>
+          <button type="button" className="adm-btn adm-btn--sm" onClick={loadInventory}>{L('Retry', 'إعادة المحاولة')}</button>
         </div>
       ) : null}
 
@@ -235,26 +237,26 @@ export default function InventoryClient() {
           <input
             type="search"
             className="adm-input adm-search"
-            aria-label="Search inventory"
-            placeholder="Search products…"
+            aria-label={L('Search inventory', 'بحث في المخزون')}
+            placeholder={L('Search products…', 'ابحث عن منتج…')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           <select
             className="adm-select"
-            aria-label="Filter by stock health"
+            aria-label={L('Filter by stock health', 'تصفية حسب حالة المخزون')}
             value={healthFilter}
             onChange={(e) => { setHealthFilter(e.target.value); setPage(1); }}
           >
-            <option value="all">All Stock Levels</option>
-            <option value="alerts">Low &amp; Out of Stock</option>
-            <option value="low">Low Stock Only</option>
-            <option value="out">Out of Stock Only</option>
+            <option value="all">{L('All Stock Levels', 'كل مستويات المخزون')}</option>
+            <option value="alerts">{L('Low & Out of Stock', 'منخفض ومنتهي')}</option>
+            <option value="low">{L('Low Stock Only', 'منخفض فقط')}</option>
+            <option value="out">{L('Out of Stock Only', 'نفذ المخزون فقط')}</option>
           </select>
         </div>
 
         <DataTable
-          ariaLabel="Inventory control"
+          ariaLabel={L('Inventory control', 'إدارة المخزون')}
           columns={columns}
           rows={rows}
           rowKey="slug"
@@ -268,8 +270,8 @@ export default function InventoryClient() {
           totalPages={totalPages}
           onPageChange={setPage}
           emptyIcon={<IconInventory size={20} />}
-          emptyTitle="No inventory items found"
-          emptyDescription="Adjust your search or stock health filter."
+          emptyTitle={L('No inventory items found', 'لا توجد عناصر مخزون مطابقة')}
+          emptyDescription={L('Adjust your search or stock health filter.', 'عدّل البحث أو فلتر حالة المخزون.')}
           renderMobileCard={(p) => {
             const st = stockState(p);
             return (

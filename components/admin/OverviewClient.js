@@ -9,6 +9,7 @@ import StatusBadge from './ui/StatusBadge';
 import EmptyState from './ui/EmptyState';
 import Toast from './ui/Toast';
 import ProductModal from './ProductModal';
+import { useAdminI18n } from './AdminI18nProvider';
 import {
   IconRevenue,
   IconOrders,
@@ -22,12 +23,12 @@ import { STORE_CURRENCY, formatCurrency, formatInteger } from '../../config/curr
 import { CATEGORIES } from '../../lib/storeClient.js';
 
 const PRESETS = [
-  { id: 'today', label: 'Today' },
-  { id: '7d', label: '7 days' },
-  { id: '30d', label: '30 days' },
-  { id: 'this_month', label: 'This month' },
-  { id: 'all', label: 'All time' },
-  { id: 'custom', label: 'Custom' },
+  { id: 'today', labelEn: 'Today', labelAr: 'اليوم' },
+  { id: '7d', labelEn: '7 days', labelAr: '7 أيام' },
+  { id: '30d', labelEn: '30 days', labelAr: '30 يوماً' },
+  { id: 'this_month', labelEn: 'This month', labelAr: 'هذا الشهر' },
+  { id: 'all', labelEn: 'All time', labelAr: 'كل الوقت' },
+  { id: 'custom', labelEn: 'Custom', labelAr: 'مخصص' },
 ];
 
 function renderMultiCurrency(entries, fallbackCurrency = STORE_CURRENCY) {
@@ -51,6 +52,7 @@ function renderMultiCurrency(entries, fallbackCurrency = STORE_CURRENCY) {
 
 export default function OverviewClient() {
   const router = useRouter();
+  const { lang, L } = useAdminI18n();
   const [range, setRange] = useState('30d');
   const [customFrom, setCustomFrom] = useState('');
   const [customTo, setCustomTo] = useState('');
@@ -189,8 +191,8 @@ export default function OverviewClient() {
 
   return (
     <AdminShell
-      title="Overview"
-      subtitle="Paid revenue, order pipeline, and live inventory health"
+      title={L('Overview', 'نظرة عامة')}
+      subtitle={L('Paid revenue, order pipeline, and live inventory health', 'الإيرادات المدفوعة، حالة الطلبات، وصحة المخزون المباشرة')}
       badges={{
         '/admin/orders': metrics?.pendingOrders || 0,
         '/admin/inventory': alertCount,
@@ -199,7 +201,7 @@ export default function OverviewClient() {
         <>
           {data?.fiuuEnv ? (
             <StatusBadge
-              label={data.fiuuEnv === 'production' ? 'Fiuu Production' : 'Fiuu Sandbox'}
+              label={data.fiuuEnv === 'production' ? L('Fiuu Production', 'Fiuu إنتاج') : L('Fiuu Sandbox', 'Fiuu تجريبي')}
               tone={data.fiuuEnv === 'production' ? 'green' : 'amber'}
               dot
               title="Active Fiuu gateway environment (FIUU_ENV)"
@@ -211,15 +213,15 @@ export default function OverviewClient() {
             onClick={openAddProduct}
           >
             <IconPlus size={16} />
-            <span>Add Product</span>
+            <span>{L('Add Product', 'إضافة منتج')}</span>
           </button>
         </>
       }
     >
       {/* Period & Test Data Filter Bar */}
-      <section className="adm-filter-bar" aria-label="Overview filters">
+      <section className="adm-filter-bar" aria-label={L('Overview filters', 'فلاتر النظرة العامة')}>
         <div className="adm-filter-group">
-          <div className="adm-seg-group" role="group" aria-label="Date range preset">
+          <div className="adm-seg-group" role="group" aria-label={L('Date range preset', 'الفترة الزمنية')}>
             {PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -228,7 +230,7 @@ export default function OverviewClient() {
                 aria-pressed={range === p.id}
                 onClick={() => setRange(p.id)}
               >
-                {p.label}
+                {lang === 'ar' ? p.labelAr : p.labelEn}
               </button>
             ))}
           </div>

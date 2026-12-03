@@ -7,6 +7,7 @@ import StatusBadge from './ui/StatusBadge';
 import ConfirmDialog from './ui/ConfirmDialog';
 import Toast from './ui/Toast';
 import ProductModal from './ProductModal';
+import { useAdminI18n } from './AdminI18nProvider';
 import { IconPlus, IconProducts } from './ui/AdminIcons';
 import { categories, stockState, formatStock } from '../../lib/admin';
 import { formatCurrency } from '../../config/currency.js';
@@ -14,6 +15,7 @@ import { formatCurrency } from '../../config/currency.js';
 const CAT_LABELS = Object.fromEntries(categories.map((c) => [c.id, c.label]));
 
 export default function ProductsClient() {
+  const { L } = useAdminI18n();
   const [rows, setRows] = useState([]);
   const [allSlugs, setAllSlugs] = useState([]);
   const [total, setTotal] = useState(0);
@@ -145,7 +147,7 @@ export default function ProductsClient() {
   const columns = [
     {
       key: 'name',
-      label: 'Product',
+      label: L('Product', 'المنتج'),
       sortable: true,
       render: (p) => (
         <div className="adm-prod-cell">
@@ -159,13 +161,13 @@ export default function ProductsClient() {
     },
     {
       key: 'category',
-      label: 'Category',
+      label: L('Category', 'الفئة'),
       sortable: true,
       render: (p) => <StatusBadge label={CAT_LABELS[p.category] || p.category} tone="gray" />,
     },
     {
       key: 'unit_price',
-      label: 'Unit Price',
+      label: L('Unit Price', 'سعر الوحدة'),
       sortable: true,
       align: 'right',
       render: (p) => (
@@ -177,7 +179,7 @@ export default function ProductsClient() {
     },
     {
       key: 'stock_qty',
-      label: 'Stock',
+      label: L('Stock', 'المخزون'),
       sortable: true,
       render: (p) => {
         const st = stockState(p);
@@ -191,22 +193,22 @@ export default function ProductsClient() {
     },
     {
       key: 'status',
-      label: 'Visibility',
+      label: L('Visibility', 'الحالة'),
       render: (p) => (
         <StatusBadge
-          label={p.status === 'active' ? 'Active' : p.status === 'draft' ? 'Draft' : 'Out of Stock'}
+          label={p.status === 'active' ? L('Active', 'نشط') : p.status === 'draft' ? L('Draft', 'مسودة') : L('Out of Stock', 'نفذ المخزون')}
           tone={p.status === 'active' ? 'green' : p.status === 'draft' ? 'gray' : 'red'}
         />
       ),
     },
     {
       key: 'actions',
-      label: 'Actions',
+      label: L('Actions', 'إجراءات'),
       align: 'right',
       render: (p) => (
         <div style={{ display: 'inline-flex', gap: '0.4rem' }}>
-          <button type="button" className="adm-btn adm-btn--sm" onClick={() => setModalProduct(p)}>Edit</button>
-          <button type="button" className="adm-btn adm-btn--sm adm-btn--danger" onClick={() => setDeleteTarget(p)}>Delete</button>
+          <button type="button" className="adm-btn adm-btn--sm" onClick={() => setModalProduct(p)}>{L('Edit', 'تعديل')}</button>
+          <button type="button" className="adm-btn adm-btn--sm adm-btn--danger" onClick={() => setDeleteTarget(p)}>{L('Delete', 'حذف')}</button>
         </div>
       ),
     },
@@ -214,19 +216,19 @@ export default function ProductsClient() {
 
   return (
     <AdminShell
-      title="Products"
-      subtitle="Add, edit, price, and organize your export catalogue"
+      title={L('Products', 'المنتجات')}
+      subtitle={L('Add, edit, price, and organize your export catalogue', 'إضافة وتعديل وتسعير وتنظيم كتالوج المنتجات')}
       topbarActions={
         <button type="button" className="adm-btn adm-btn--gold" onClick={() => setModalProduct(null)}>
           <IconPlus size={16} />
-          <span>Add Product</span>
+          <span>{L('Add Product', 'إضافة منتج')}</span>
         </button>
       }
     >
       {error ? (
         <div className="adm-error-box" role="alert">
           <span>{error}</span>
-          <button type="button" className="adm-btn adm-btn--sm" onClick={loadProducts}>Retry</button>
+          <button type="button" className="adm-btn adm-btn--sm" onClick={loadProducts}>{L('Retry', 'إعادة المحاولة')}</button>
         </div>
       ) : null}
 
@@ -235,37 +237,37 @@ export default function ProductsClient() {
           <input
             type="search"
             className="adm-input adm-search"
-            aria-label="Search products"
-            placeholder="Search products by name or slug…"
+            aria-label={L('Search products', 'بحث في المنتجات')}
+            placeholder={L('Search products by name or slug…', 'ابحث بالاسم أو المعرف…')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           <select
             className="adm-select"
-            aria-label="Filter by category"
+            aria-label={L('Filter by category', 'تصفية حسب الفئة')}
             value={category}
             onChange={(e) => { setCategory(e.target.value); setPage(1); }}
           >
-            <option value="all">All Categories</option>
+            <option value="all">{L('All Categories', 'كل الفئات')}</option>
             {categories.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
           </select>
           <select
             className="adm-select"
-            aria-label="Filter by status"
+            aria-label={L('Filter by status', 'تصفية حسب الحالة')}
             value={status}
             onChange={(e) => { setStatus(e.target.value); setPage(1); }}
           >
-            <option value="all">All Statuses</option>
-            <option value="active">Active</option>
-            <option value="draft">Draft (Hidden)</option>
-            <option value="alerts">Low &amp; Out of Stock</option>
-            <option value="low">Low Stock Only</option>
-            <option value="out">Out of Stock Only</option>
+            <option value="all">{L('All Statuses', 'كل الحالات')}</option>
+            <option value="active">{L('Active', 'نشط')}</option>
+            <option value="draft">{L('Draft (Hidden)', 'مسودة (مخفي)')}</option>
+            <option value="alerts">{L('Low & Out of Stock', 'مخزون منخفض ومنتهي')}</option>
+            <option value="low">{L('Low Stock Only', 'مخزون منخفض فقط')}</option>
+            <option value="out">{L('Out of Stock Only', 'نفذ المخزون فقط')}</option>
           </select>
         </div>
 
         <DataTable
-          ariaLabel="Products catalogue"
+          ariaLabel={L('Products catalogue', 'كتالوج المنتجات')}
           columns={columns}
           rows={rows}
           rowKey="slug"
@@ -279,8 +281,8 @@ export default function ProductsClient() {
           totalPages={totalPages}
           onPageChange={setPage}
           emptyIcon={<IconProducts size={20} />}
-          emptyTitle="No products match these filters"
-          emptyDescription="Adjust your search or add a new product to the database catalogue."
+          emptyTitle={L('No products match these filters', 'لا توجد منتجات مطابقة للتصفية')}
+          emptyDescription={L('Adjust your search or add a new product to the database catalogue.', 'عدّل البحث أو أضف منتجاً جديداً إلى الكتالوج.')}
           renderMobileCard={(p) => {
             const st = stockState(p);
             return (
@@ -323,9 +325,9 @@ export default function ProductsClient() {
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
-        title="Delete product?"
-        message={deleteTarget ? `Remove "${deleteTarget.name}" (${deleteTarget.slug}) from the live catalogue? This action cannot be undone.` : ''}
-        confirmLabel="Delete Product"
+        title={L('Delete product?', 'حذف المنتج؟')}
+        message={deleteTarget ? L(`Remove "${deleteTarget.name}" (${deleteTarget.slug}) from the live catalogue? This action cannot be undone.`, `هل تريد إزالة "${deleteTarget.name}" (${deleteTarget.slug}) من الكتالوج؟ لا يمكن التراجع عن هذا الإجراء.`) : ''}
+        confirmLabel={L('Delete Product', 'حذف المنتج')}
         busy={deleting}
         onConfirm={confirmDelete}
         onCancel={() => setDeleteTarget(null)}

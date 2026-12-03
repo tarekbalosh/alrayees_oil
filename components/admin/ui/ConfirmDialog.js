@@ -2,18 +2,22 @@
 
 import { useEffect, useRef } from 'react';
 import { IconClose } from './AdminIcons';
+import { useAdminI18n } from '../AdminI18nProvider';
 
 export default function ConfirmDialog({
   open,
   title,
   message,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   tone = 'danger',
   busy = false,
   onConfirm,
   onCancel,
 }) {
+  const { L } = useAdminI18n();
+  const resolvedConfirm = confirmLabel || L('Confirm', 'تأكيد');
+  const resolvedCancel = cancelLabel || L('Cancel', 'إلغاء');
   const cancelRef = useRef(null);
 
   useEffect(() => {
@@ -42,14 +46,14 @@ export default function ConfirmDialog({
       <div className="adm-modal adm-modal--sm">
         <div className="adm-modal-head">
           <h2 id="adm-confirm-title">{title}</h2>
-          <button type="button" className="adm-close" aria-label="Close" disabled={busy} onClick={onCancel}>
+          <button type="button" className="adm-close" aria-label={L('Close', 'إغلاق')} disabled={busy} onClick={onCancel}>
             <IconClose size={18} />
           </button>
         </div>
         <p id="adm-confirm-desc" className="adm-confirm-msg">{message}</p>
         <div className="adm-modal-foot">
           <button ref={cancelRef} type="button" className="adm-btn" disabled={busy} onClick={onCancel}>
-            {cancelLabel}
+            {resolvedCancel}
           </button>
           <button
             type="button"
@@ -57,7 +61,7 @@ export default function ConfirmDialog({
             disabled={busy}
             onClick={onConfirm}
           >
-            {busy ? 'Working…' : confirmLabel}
+            {busy ? L('Working…', 'جاري التنفيذ…') : resolvedConfirm}
           </button>
         </div>
       </div>

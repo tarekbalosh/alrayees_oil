@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useAdminI18n } from './AdminI18nProvider';
 import {
   IconOverview,
   IconProducts,
@@ -16,15 +17,16 @@ import {
   IconChevronLeft,
   IconChevronRight,
   IconClose,
+  IconGlobe,
 } from './ui/AdminIcons';
 
 const NAV_ITEMS = [
-  { href: '/admin', label: 'Overview', icon: IconOverview, exact: true },
-  { href: '/admin/products', label: 'Products', icon: IconProducts },
-  { href: '/admin/inventory', label: 'Inventory', icon: IconInventory },
-  { href: '/admin/orders', label: 'Orders', icon: IconOrders },
-  { href: '/admin/payments', label: 'Payments', icon: IconPayments },
-  { href: '/admin/settings', label: 'Settings', icon: IconSettings },
+  { href: '/admin', labelEn: 'Overview', labelAr: 'نظرة عامة', icon: IconOverview, exact: true },
+  { href: '/admin/products', labelEn: 'Products', labelAr: 'المنتجات', icon: IconProducts },
+  { href: '/admin/inventory', labelEn: 'Inventory', labelAr: 'المخزون', icon: IconInventory },
+  { href: '/admin/orders', labelEn: 'Orders', labelAr: 'الطلبات', icon: IconOrders },
+  { href: '/admin/payments', labelEn: 'Payments', labelAr: 'المدفوعات', icon: IconPayments },
+  { href: '/admin/settings', labelEn: 'Settings', labelAr: 'الإعدادات', icon: IconSettings },
 ];
 
 export default function AdminShell({
@@ -35,6 +37,7 @@ export default function AdminShell({
   children,
 }) {
   const pathname = usePathname();
+  const { lang, isRtl, toggleLang, L } = useAdminI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [tabletExpanded, setTabletExpanded] = useState(false);
 
@@ -75,7 +78,7 @@ export default function AdminShell({
 
       <aside
         className={`adm-sidebar${mobileOpen ? ' is-open' : ''}`}
-        aria-label="Admin navigation"
+        aria-label={L('Admin navigation', 'التنقل في لوحة الإدارة')}
       >
         <div className="adm-brand">
           <img
@@ -84,45 +87,48 @@ export default function AdminShell({
             className="adm-brand-logo"
           />
           <div className="adm-brand-text">
-            <strong>Al Rayees</strong>
-            <small>Admin Console</small>
+            <strong>{L('Al Rayees', 'الريس')}</strong>
+            <small>{L('Admin Console', 'لوحة الإدارة')}</small>
           </div>
           <button
             type="button"
             className="adm-tablet-toggle"
-            aria-label={tabletExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
-            title={tabletExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
+            aria-label={tabletExpanded ? L('Collapse sidebar', 'طي القائمة') : L('Expand sidebar', 'توسيع القائمة')}
+            title={tabletExpanded ? L('Collapse sidebar', 'طي القائمة') : L('Expand sidebar', 'توسيع القائمة')}
             onClick={() => setTabletExpanded((v) => !v)}
           >
-            {tabletExpanded ? <IconChevronLeft size={16} /> : <IconChevronRight size={16} />}
+            {tabletExpanded
+              ? (isRtl ? <IconChevronRight size={16} /> : <IconChevronLeft size={16} />)
+              : (isRtl ? <IconChevronLeft size={16} /> : <IconChevronRight size={16} />)}
           </button>
           <button
             type="button"
             className="adm-mobile-close"
-            aria-label="Close navigation menu"
+            aria-label={L('Close navigation menu', 'إغلاق القائمة')}
             onClick={() => setMobileOpen(false)}
           >
             <IconClose size={18} />
           </button>
         </div>
 
-        <nav className="adm-nav" aria-label="Primary admin sections">
+        <nav className="adm-nav" aria-label={L('Primary admin sections', 'الأقسام الرئيسية')}>
           {NAV_ITEMS.map((item) => {
             const active = isActive(item);
             const Icon = item.icon;
             const badgeCount = badges[item.href] || 0;
+            const label = lang === 'ar' ? item.labelAr : item.labelEn;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`adm-nav-btn${active ? ' is-active' : ''}`}
                 aria-current={active ? 'page' : undefined}
-                title={item.label}
+                title={label}
               >
                 <span className="adm-nav-icon" aria-hidden="true">
                   <Icon size={18} />
                 </span>
-                <span className="adm-nav-label">{item.label}</span>
+                <span className="adm-nav-label">{label}</span>
                 {badgeCount > 0 ? (
                   <span
                     className={`adm-nav-badge${item.href === '/admin/inventory' ? ' adm-nav-badge--warn' : ''}`}
@@ -136,21 +142,25 @@ export default function AdminShell({
         </nav>
 
         <div className="adm-sidebar-foot">
-          <Link href="/products" className="adm-side-link" title="Open Storefront">
+          <Link
+            href={lang === 'ar' ? '/ar/products' : '/en/products'}
+            className="adm-side-link"
+            title={L('Open Storefront', 'فتح المتجر')}
+          >
             <span className="adm-side-link-inner">
               <IconExternal size={16} />
-              <span className="adm-nav-label">Open Storefront</span>
+              <span className="adm-nav-label">{L('Open Storefront', 'فتح المتجر')}</span>
             </span>
           </Link>
           <button
             type="button"
             className="adm-side-link adm-side-link--signout"
-            title="Sign Out"
+            title={L('Sign Out', 'تسجيل الخروج')}
             onClick={handleSignOut}
           >
             <span className="adm-side-link-inner">
               <IconSignOut size={16} />
-              <span className="adm-nav-label">Sign Out</span>
+              <span className="adm-nav-label">{L('Sign Out', 'تسجيل الخروج')}</span>
             </span>
           </button>
         </div>
@@ -162,7 +172,7 @@ export default function AdminShell({
             <button
               type="button"
               className="adm-menu-btn"
-              aria-label="Open navigation menu"
+              aria-label={L('Open navigation menu', 'فتح قائمة التنقل')}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((o) => !o)}
             >
@@ -173,7 +183,20 @@ export default function AdminShell({
               {subtitle ? <p>{subtitle}</p> : null}
             </div>
           </div>
-          {topbarActions ? <div className="adm-topbar-actions">{topbarActions}</div> : null}
+
+          <div className="adm-topbar-actions">
+            {topbarActions}
+            <button
+              type="button"
+              className="adm-lang-toggle"
+              onClick={toggleLang}
+              aria-label={L('Switch to Arabic', 'التبديل إلى الإنجليزية')}
+              title={L('Switch to Arabic', 'التبديل إلى الإنجليزية')}
+            >
+              <IconGlobe size={15} />
+              <span>{lang === 'ar' ? 'English' : 'العربية'}</span>
+            </button>
+          </div>
         </header>
 
         <main className="adm-content" id="admin-main-content">

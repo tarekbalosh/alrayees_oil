@@ -2,6 +2,7 @@
 
 import EmptyState from './EmptyState';
 import { IconChevronLeft, IconChevronRight } from './AdminIcons';
+import { useAdminI18n } from '../AdminI18nProvider';
 
 export default function DataTable({
   columns,
@@ -19,12 +20,15 @@ export default function DataTable({
   totalPages = 1,
   onPageChange,
   emptyIcon,
-  emptyTitle = 'No records found',
-  emptyDescription = 'Try adjusting your search or filter criteria.',
+  emptyTitle,
+  emptyDescription,
   emptyAction,
   renderMobileCard,
   ariaLabel = 'Data table',
 }) {
+  const { L } = useAdminI18n();
+  const resolvedEmptyTitle = emptyTitle || L('No records found', 'لا توجد سجلات');
+  const resolvedEmptyDesc = emptyDescription || L('Try adjusting your search or filter criteria.', 'جرّب تعديل معايير البحث أو التصفية.');
   const fromIdx = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const toIdx = Math.min(total, page * pageSize);
 
@@ -64,8 +68,8 @@ export default function DataTable({
     return (
       <EmptyState
         icon={emptyIcon}
-        title={emptyTitle}
-        description={emptyDescription}
+        title={resolvedEmptyTitle}
+        description={resolvedEmptyDesc}
         action={emptyAction}
       />
     );
@@ -175,9 +179,9 @@ export default function DataTable({
       ) : null}
 
       {onPageChange && total > 0 ? (
-        <nav className="adm-pagination" aria-label="Pagination">
+        <nav className="adm-pagination" aria-label={L('Pagination', 'التنقل بين الصفحات')}>
           <span className="adm-pagination-info">
-            Showing <strong>{fromIdx}–{toIdx}</strong> of <strong>{total.toLocaleString('en-US')}</strong>
+            {L('Showing', 'عرض')} <strong>{fromIdx}–{toIdx}</strong> {L('of', 'من')} <strong>{total.toLocaleString('en-US')}</strong>
           </span>
           <div className="adm-pagination-controls">
             <button
@@ -185,22 +189,22 @@ export default function DataTable({
               className="adm-btn adm-btn--sm"
               disabled={page <= 1}
               onClick={() => onPageChange(page - 1)}
-              aria-label="Previous page"
+              aria-label={L('Previous page', 'الصفحة السابقة')}
             >
               <IconChevronLeft size={15} />
-              <span>Prev</span>
+              <span>{L('Prev', 'السابق')}</span>
             </button>
             <span className="adm-pagination-page">
-              Page {page} / {totalPages}
+              {L('Page', 'صفحة')} {page} / {totalPages}
             </span>
             <button
               type="button"
               className="adm-btn adm-btn--sm"
               disabled={page >= totalPages}
               onClick={() => onPageChange(page + 1)}
-              aria-label="Next page"
+              aria-label={L('Next page', 'الصفحة التالية')}
             >
-              <span>Next</span>
+              <span>{L('Next', 'التالي')}</span>
               <IconChevronRight size={15} />
             </button>
           </div>

@@ -1,4 +1,5 @@
 import RootShell from '../../components/RootShell';
+import { AdminI18nProvider } from '../../components/admin/AdminI18nProvider';
 
 export const metadata = {
   title: 'Admin Dashboard | Al Rayees SDN BHD',
@@ -138,13 +139,13 @@ export default function AdminLayout({ children }) {
         { href: 'https://fonts.googleapis.com', crossOrigin: false },
         { href: 'https://fonts.gstatic.com', crossOrigin: true },
       ]}
-      fonts="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      css={['/assets/css/variables.css', '/assets/css/reset.css', '/assets/css/admin.css?v=20261129-3']}
+      fonts="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      css={['/assets/css/variables.css', '/assets/css/reset.css', '/assets/css/admin.css?v=20261203-3']}
       scripts={[]}
     >
-      <div id="admin-root" translate="no" className="notranslate">
+      <AdminI18nProvider>
         {children}
-      </div>
+      </AdminI18nProvider>
       <script dangerouslySetInnerHTML={{ __html: ADMIN_BOOTSTRAP_SCRIPT }} />
     </RootShell>
   );

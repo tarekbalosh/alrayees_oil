@@ -8,6 +8,7 @@ import DataTable from './ui/DataTable';
 import StatusBadge from './ui/StatusBadge';
 import Drawer from './ui/Drawer';
 import Toast from './ui/Toast';
+import { useAdminI18n } from './AdminI18nProvider';
 import { IconDownload, IconExternal, IconOrders } from './ui/AdminIcons';
 import { formatCurrency } from '../../config/currency.js';
 import { describeLine } from '../../lib/storeClient.js';
@@ -27,6 +28,7 @@ function fmtDateTime(iso) {
 }
 
 export default function OrdersClient() {
+  const { L } = useAdminI18n();
   const searchParams = useSearchParams();
   const initialOrderParam = searchParams.get('order') || '';
 
@@ -189,26 +191,26 @@ export default function OrdersClient() {
   const columns = [
     {
       key: 'order_number',
-      label: 'Order #',
+      label: L('Order #', 'رقم الطلب'),
       sortable: true,
       render: (o) => (
         <div>
           <span className="adm-mono"><strong>{o.orderNumber}</strong></span>
           <div style={{ marginTop: '0.2rem', display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-            {o.isTest ? <StatusBadge label="Sandbox" tone="gold" /> : null}
+            {o.isTest ? <StatusBadge label={L('Sandbox', 'تجريبي')} tone="gold" /> : null}
           </div>
         </div>
       ),
     },
     {
       key: 'created_at',
-      label: 'Created',
+      label: L('Created', 'التاريخ'),
       sortable: true,
       render: (o) => <span className="adm-muted" style={{ color: '#243b31' }}>{fmtDateTime(o.createdAt)}</span>,
     },
     {
       key: 'customer',
-      label: 'Customer',
+      label: L('Customer', 'العميل'),
       render: (o) => (
         <div>
           <strong>{o.customerName}</strong>
@@ -218,7 +220,7 @@ export default function OrdersClient() {
     },
     {
       key: 'destination',
-      label: 'Destination',
+      label: L('Destination', 'الوجهة'),
       render: (o) => (
         <div>
           <span>{o.countryName}</span>
@@ -228,24 +230,24 @@ export default function OrdersClient() {
     },
     {
       key: 'status',
-      label: 'Order / Payment',
+      label: L('Order / Payment', 'الطلب / الدفع'),
       sortable: true,
       render: (o) => (
         <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
           <StatusBadge label={o.status.toUpperCase()} tone={ORDER_STATUS_TONES[o.status] || 'gray'} />
-          <StatusBadge label={`Pay: ${o.paymentStatus}`} tone={o.paymentTone} />
+          <StatusBadge label={`${L('Pay:', 'الدفع:')} ${o.paymentStatus}`} tone={o.paymentTone} />
         </div>
       ),
     },
     {
       key: 'total_amount',
-      label: 'Total',
+      label: L('Total', 'الإجمالي'),
       sortable: true,
       align: 'right',
       render: (o) => (
         <div className="adm-num">
           <strong>{formatCurrency(o.totalAmount, o.currency)}</strong>
-          <span className="adm-muted">{o.currency} · {o.itemsCount} item{o.itemsCount === 1 ? '' : 's'}</span>
+          <span className="adm-muted">{o.currency} · {o.itemsCount} {L(o.itemsCount === 1 ? 'item' : 'items', 'عنصر')}</span>
         </div>
       ),
     },
@@ -253,8 +255,8 @@ export default function OrdersClient() {
 
   return (
     <AdminShell
-      title="Orders"
-      subtitle="Live PostgreSQL orders synced with Fiuu payment confirmations"
+      title={L('Orders', 'الطلبات')}
+      subtitle={L('Live PostgreSQL orders synced with Fiuu payment confirmations', 'الطلبات المباشرة المتزامنة مع تأكيدات الدفع عبر Fiuu')}
       topbarActions={
         <button
           type="button"
@@ -263,14 +265,14 @@ export default function OrdersClient() {
           onClick={handleExportCsv}
         >
           <IconDownload size={15} />
-          <span>Export CSV</span>
+          <span>{L('Export CSV', 'تصدير CSV')}</span>
         </button>
       }
     >
       {error ? (
         <div className="adm-error-box" role="alert">
           <span>{error}</span>
-          <button type="button" className="adm-btn adm-btn--sm" onClick={loadOrders}>Retry</button>
+          <button type="button" className="adm-btn adm-btn--sm" onClick={loadOrders}>{L('Retry', 'إعادة المحاولة')}</button>
         </div>
       ) : null}
 
