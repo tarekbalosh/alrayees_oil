@@ -72,7 +72,7 @@ export function buildCompanyLegalConfig(overrides = {}) {
   return {
     companyName: overrides.companyName ?? readEnv('COMPANY_LEGAL_NAME', 'Al Rayees SDN BHD'),
     storeName: overrides.storeName ?? readEnv('COMPANY_STORE_NAME', 'Al Rayees SDN BHD'),
-    ssmNumber: overrides.ssmNumber ?? readEnv('COMPANY_SSM_NUMBER', '202501016344 (1618413-W)'),
+    ssmNumber: overrides.ssmNumber ?? readEnv('COMPANY_SSM_NUMBER', '202401023963 (1569812-A)'),
     email: primaryEmail,
     refundEmail: overrides.refundEmail ?? (refundEmailEnv || primaryEmail),
     refundEmailNeedsReview: !refundEmailEnv,

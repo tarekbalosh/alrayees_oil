@@ -550,7 +550,7 @@ export default async function Page() {
           <br />
           {" "}{t('trust.regNoLabel')}{" "}
           <strong style={{ color: "var(--navy-700)" }} dir="ltr">
-            202501016344 (1618413-W)
+            202401023963 (1569812-A)
           </strong>
         </p>
         <a href="/assets/images/al_rayess_ssm.png" target="_blank" rel="noopener" className="btn btn-navy">

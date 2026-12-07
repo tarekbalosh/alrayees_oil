@@ -14,7 +14,7 @@ import {
 test('COMPANY_LEGAL_CONFIG stays synced with data/pricing.js currency and required company details', () => {
   assert.equal(COMPANY_LEGAL_CONFIG.currencyCode, CURRENCY);
   assert.equal(COMPANY_LEGAL_CONFIG.companyName, 'Al Rayees SDN BHD');
-  assert.equal(COMPANY_LEGAL_CONFIG.ssmNumber, '202501016344 (1618413-W)');
+  assert.equal(COMPANY_LEGAL_CONFIG.ssmNumber, '202401023963 (1569812-A)');
   assert.ok(LEGAL_POLICIES_VERSION.length >= 8);
 
   const report = validateLegalConfig(COMPANY_LEGAL_CONFIG);
